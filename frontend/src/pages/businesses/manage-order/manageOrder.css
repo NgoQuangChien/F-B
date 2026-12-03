@@ -1,0 +1,1252 @@
+/* ==========================================
+   TRANG QUẢN LÝ ĐƠN HÀNG
+========================================== */
+
+.business-order-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 24px;
+    background: #f7f7f8;
+    color: #292929;
+    box-sizing: border-box;
+}
+
+.business-order-page * {
+    box-sizing: border-box;
+}
+
+.business-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.business-order-header h2 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.business-order-header p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+/* ==========================================
+   THỐNG KÊ
+========================================== */
+
+.business-order-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.business-order-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-height: 105px;
+    padding: 20px;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+}
+
+.business-order-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 10px;
+    font-size: 20px;
+}
+
+.business-order-stat-icon.total {
+    color: #3478c7;
+    background: #eaf3ff;
+}
+
+.business-order-stat-icon.pending {
+    color: #d58a17;
+    background: #fff5df;
+}
+
+.business-order-stat-icon.preparing {
+    color: #c23b22;
+    background: #fff0ec;
+}
+
+.business-order-stat-icon.rejected {
+    color: #d64b4b;
+    background: #ffeded;
+}
+
+.business-order-stat-card span {
+    display: block;
+    margin-bottom: 7px;
+    color: #777;
+    font-size: 13px;
+}
+
+.business-order-stat-card strong {
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* ==========================================
+   TÌM KIẾM VÀ LỌC THANH TOÁN
+========================================== */
+
+.business-order-filter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+}
+
+.business-order-search {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    gap: 10px;
+    min-width: 180px;
+    height: 42px;
+    padding: 0 13px;
+    border: 1px solid #dedede;
+    border-radius: 7px;
+    color: #888;
+}
+
+.business-order-search:focus-within {
+    border-color: #c23b22;
+}
+
+.business-order-search input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    color: #333;
+    font-size: 13px;
+    background: transparent;
+}
+
+.business-order-filter select {
+    width: 210px;
+    height: 42px;
+    padding: 0 10px;
+    border: 1px solid #dedede;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #444;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.business-order-filter select:focus {
+    border-color: #c23b22;
+}
+
+/* ==========================================
+   TAB LỌC TRẠNG THÁI ĐƠN HÀNG
+========================================== */
+
+.business-order-status-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    margin: 0 0 20px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 1px solid #e5e5e5;
+    scrollbar-width: thin;
+}
+
+.business-order-status-tabs button {
+    position: relative;
+    flex-shrink: 0;
+    padding: 12px 2px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #777;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s ease;
+}
+
+.business-order-status-tabs button:hover {
+    color: #c23b22;
+    background: transparent;
+}
+
+.business-order-status-tabs button.active {
+    color: #c23b22;
+    background: transparent;
+    font-weight: 600;
+}
+
+/* Đường gạch chân tab đang chọn */
+.business-order-status-tabs button.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: #c23b22;
+    border-radius: 3px 3px 0 0;
+}
+
+.business-order-status-tabs button:focus-visible {
+    outline: 2px solid #c23b22;
+    outline-offset: -2px;
+}
+
+/* ==========================================
+   DANH SÁCH ĐƠN HÀNG
+========================================== */
+
+.business-order-list {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+}
+
+.business-order-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.business-order-list-heading h3 {
+    margin: 0;
+    font-size: 17px;
+}
+
+.business-order-list-heading span {
+    color: #888;
+    font-size: 13px;
+}
+
+.business-order-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.business-order-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.business-order-table th {
+    padding: 14px 13px;
+    background: #fafafa;
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.business-order-table td {
+    padding: 15px 13px;
+    border-top: 1px solid #f0f0f0;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.business-order-table tbody tr:hover {
+    background: #fffaf8;
+}
+
+.business-order-code {
+    color: #c23b22;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.business-order-customer {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 125px;
+}
+
+.business-order-customer strong {
+    font-size: 13px;
+}
+
+.business-order-customer span {
+    color: #888;
+    font-size: 12px;
+}
+
+.business-order-price {
+    color: #c23b22;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   NHÃN TRẠNG THÁI
+========================================== */
+
+.business-order-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 9px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.business-order-badge.pending-payment,
+.business-order-badge.pending-confirmation,
+.business-order-badge.unpaid {
+    color: #a66b0b;
+    background: #fff4dc;
+}
+
+.business-order-badge.preparing,
+.business-order-badge.paid {
+    color: #2372b9;
+    background: #eaf4ff;
+}
+
+.business-order-badge.rejected,
+.business-order-badge.cancelled,
+.business-order-badge.payment-failed,
+.business-order-badge.failed {
+    color: #c43e3e;
+    background: #ffeded;
+}
+
+.business-order-badge.refunding,
+.business-order-badge.refund-pending {
+    color: #9a5aaf;
+    background: #f7edfb;
+}
+
+.business-order-badge.refunded {
+    color: #26834d;
+    background: #e9f8ef;
+}
+
+.business-order-badge.ready {
+    background: #e0f2fe;
+    color: #0369a1;
+}
+
+.business-order-badge.completed {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* ==========================================
+   NÚT THAO TÁC
+========================================== */
+
+.business-order-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.business-order-actions button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 31px;
+    height: 31px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.business-order-view-btn {
+    color: #3478c7;
+    background: #eaf3ff;
+}
+
+.business-order-accept-btn {
+    color: #27834c;
+    background: #e9f8ef;
+}
+
+.business-order-reject-btn {
+    color: #d04444;
+    background: #ffeded;
+}
+
+.business-order-actions button:hover {
+    filter: brightness(0.95);
+    transform: translateY(-1px);
+}
+
+.business-order-actions button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.business-order-ready-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: none;
+    border-radius: 6px;
+    background: #2563eb;
+    color: #fff;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.business-order-ready-btn:hover {
+    background: #1d4ed8;
+}
+
+.business-order-ready-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   KHÔNG CÓ DỮ LIỆU
+========================================== */
+
+.business-order-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 65px 20px;
+    color: #999;
+    text-align: center;
+}
+
+.business-order-empty svg {
+    margin-bottom: 15px;
+    font-size: 38px;
+}
+
+.business-order-empty h3 {
+    margin: 0 0 8px;
+    color: #555;
+    font-size: 16px;
+}
+
+.business-order-empty p {
+    margin: 0;
+    font-size: 13px;
+}
+
+.business-order-empty button {
+    margin-top: 15px;
+    padding: 9px 16px;
+    border: none;
+    border-radius: 6px;
+    background: #c23b22;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ==========================================
+   OVERLAY VÀ MODAL
+========================================== */
+
+.business-order-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.48);
+}
+
+.business-order-modal,
+.business-order-reject-modal {
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.18);
+}
+
+.business-order-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 22px;
+    border-bottom: 1px solid #eee;
+}
+
+.business-order-modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.business-order-modal-header span {
+    display: block;
+    margin-top: 6px;
+    color: #c23b22;
+    font-size: 12px;
+}
+
+.business-order-modal-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: #f3f3f3;
+    color: #555;
+    cursor: pointer;
+}
+
+.business-order-modal-header button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.business-order-modal-body {
+    max-height: calc(90vh - 145px);
+    overflow-y: auto;
+    padding: 20px 22px;
+}
+
+.business-order-detail-status {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.business-order-detail-status div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 9px;
+}
+
+.business-order-detail-status div > span {
+    color: #777;
+    font-size: 12px;
+}
+
+/* ==========================================
+   THÔNG TIN CHI TIẾT
+========================================== */
+
+.business-order-detail-section {
+    padding: 17px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.business-order-detail-section:last-child {
+    border-bottom: none;
+}
+
+.business-order-detail-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    font-size: 14px;
+}
+
+.business-order-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 11px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.business-order-info-row svg {
+    width: 14px;
+    margin-top: 2px;
+    color: #c23b22;
+    flex-shrink: 0;
+}
+
+.business-order-note {
+    padding: 10px 12px;
+    margin: 10px 0 0;
+    border-radius: 6px;
+    background: #fff8f4;
+    color: #795b4d;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   DANH SÁCH MÓN ĂN
+========================================== */
+
+.business-order-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+}
+
+.business-order-item {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 12px;
+    border-bottom: 1px dashed #eee;
+}
+
+.business-order-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.business-order-item > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.business-order-item > div strong {
+    font-size: 13px;
+}
+
+.business-order-item > div span,
+.business-order-item > div small {
+    color: #888;
+    font-size: 12px;
+}
+
+.business-order-item > strong {
+    color: #c23b22;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   TỔNG TIỀN
+========================================== */
+
+.business-order-money-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 11px;
+    color: #666;
+    font-size: 13px;
+}
+
+.business-order-money-row strong {
+    color: #333;
+}
+
+.business-order-money-row.total {
+    padding-top: 13px;
+    margin-top: 13px;
+    border-top: 1px solid #eee;
+    font-size: 15px;
+}
+
+.business-order-money-row.total strong:last-child {
+    color: #c23b22;
+    font-size: 18px;
+}
+
+/* ==========================================
+   LỊCH SỬ
+========================================== */
+
+.business-order-history {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding-left: 12px;
+    border-left: 2px solid #f0d5ce;
+}
+
+.business-order-history-item {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    position: relative;
+}
+
+.business-order-history-item::before {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: -18px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c23b22;
+}
+
+.business-order-history-item strong {
+    font-size: 13px;
+}
+
+.business-order-history-item span {
+    color: #666;
+    font-size: 12px;
+}
+
+.business-order-history-item small,
+.business-order-muted {
+    color: #999;
+    font-size: 11px;
+}
+
+/* ==========================================
+   CHÂN MODAL
+========================================== */
+
+.business-order-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    padding: 15px 22px;
+    border-top: 1px solid #eee;
+}
+
+.business-order-modal-footer button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 38px;
+    padding: 0 14px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.business-order-modal-accept {
+    color: #fff;
+    background: #27834c;
+}
+
+.business-order-modal-reject {
+    color: #fff;
+    background: #d04444;
+}
+
+.business-order-modal-close {
+    color: #555;
+    background: #eee;
+}
+
+.business-order-modal-footer button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   MODAL TỪ CHỐI
+========================================== */
+
+.business-order-reject-modal {
+    max-width: 450px;
+}
+
+.business-order-reject-body {
+    padding: 20px 22px;
+}
+
+.business-order-reject-body p {
+    margin: 0 0 12px;
+    color: #666;
+    font-size: 13px;
+}
+
+.business-order-reject-body textarea {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.business-order-reject-body textarea:focus {
+    border-color: #c23b22;
+}
+
+.business-order-reject-body textarea:disabled {
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.business-order-refund-warning {
+    padding: 11px;
+    margin-top: 12px;
+    border-radius: 6px;
+    background: #fff5e6;
+    color: #9a6416;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media (max-width: 1100px) {
+    .business-order-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .business-order-filter {
+        flex-wrap: wrap;
+    }
+
+    .business-order-search {
+        flex-basis: 100%;
+    }
+
+    .business-order-filter select {
+        flex: 1;
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 600px) {
+    .business-order-page {
+        padding: 14px;
+    }
+
+    .business-order-header h2 {
+        font-size: 21px;
+    }
+
+    .business-order-statistics {
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+    }
+
+    .business-order-stat-card {
+        min-height: 90px;
+        gap: 10px;
+        padding: 12px;
+    }
+
+    .business-order-stat-icon {
+        width: 38px;
+        height: 38px;
+        font-size: 16px;
+    }
+
+    .business-order-stat-card span {
+        font-size: 11px;
+    }
+
+    .business-order-stat-card strong {
+        font-size: 20px;
+    }
+
+    .business-order-filter {
+        padding: 12px;
+    }
+
+    .business-order-filter select {
+        flex-basis: 100%;
+        width: 100%;
+    }
+
+    .business-order-status-tabs {
+        margin-bottom: 14px;
+    }
+
+    .business-order-detail-status {
+        grid-template-columns: 1fr;
+    }
+
+    .business-order-modal-footer {
+        flex-wrap: wrap;
+        padding: 12px;
+    }
+
+    .business-order-modal-footer button {
+        flex: 1;
+    }
+}
+
+
+/* ==========================================
+   BỘ ĐẾM THỜI GIAN XÁC NHẬN ĐƠN
+========================================== */
+
+.business-order-status-cell {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 7px;
+}
+
+.order-countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #16803c;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.order-countdown svg {
+    font-size: 12px;
+}
+
+.order-countdown.urgent {
+    color: #dc2626;
+    animation: countdown-warning 1s infinite alternate;
+}
+
+.order-countdown-expired {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #dc2626;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.order-countdown-invalid {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #888;
+    font-size: 12px;
+}
+
+@keyframes countdown-warning {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0.55;
+    }
+}
+
+/* Bộ đếm trong phần chi tiết đơn hàng */
+
+.business-order-detail-status > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+}
+
+
+
+/* ==========================================
+   FONT CHỮ VÀ GIAO DIỆN TRANG
+========================================== */
+
+.business-order-page {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #292929;
+}
+
+.business-order-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.business-order-header h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    color: #292929;
+}
+
+.business-order-header button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 13px;
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    background: #fff;
+    color: #444;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.business-order-header button:hover {
+    border-color: #c23b22;
+    color: #c23b22;
+}
+
+.business-order-header button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   DANH SÁCH YÊU CẦU XÁC MINH
+========================================== */
+
+.business-verification-list {
+    width: 100%;
+    margin-bottom: 20px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid #ededed;
+    border-radius: 10px;
+}
+
+.business-verification-list .business-order-list-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.business-verification-list .business-order-list-heading h3 {
+    margin: 0 0 7px;
+    color: #292929;
+    font-size: 17px;
+}
+
+.business-verification-list .business-order-list-heading p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.business-verification-list .business-order-list-heading > div:last-child {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-shrink: 0;
+}
+
+.business-verification-list .business-order-list-heading > div:last-child span {
+    color: #888;
+    font-size: 12px;
+}
+
+.business-verification-list .business-order-list-heading button {
+    min-height: 34px;
+    padding: 0 12px;
+    border: 1px solid #dedede;
+    border-radius: 6px;
+    background: #fff;
+    color: #444;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.business-verification-list .business-order-list-heading button:hover {
+    color: #c23b22;
+    border-color: #c23b22;
+}
+
+.business-verification-items {
+    display: flex;
+    flex-direction: column;
+}
+
+.business-verification-card {
+    padding: 20px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+    transition: background 0.2s ease;
+}
+
+.business-verification-card:last-child {
+    border-bottom: none;
+}
+
+.business-verification-card:hover {
+    background: #fffdfc;
+}
+
+.business-verification-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 16px;
+}
+
+.business-verification-card-header h4 {
+    margin: 0 0 8px;
+    color: #292929;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.business-verification-card-header > div > span {
+    color: #777;
+    font-size: 12px;
+}
+
+.business-verification-status {
+    display: inline-flex;
+    align-items: center;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff4dc;
+    color: #a66b0b;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.business-verification-section {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+    padding: 14px;
+    border-radius: 7px;
+    background: #fafafa;
+}
+
+.business-verification-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.business-verification-info svg {
+    flex-shrink: 0;
+    width: 14px;
+    margin-top: 3px;
+    color: #888;
+}
+
+.business-verification-reply {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 15px;
+}
+
+.business-verification-reply button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 0 15px;
+    border: none;
+    border-radius: 6px;
+    background: #c23b22;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.business-verification-reply button:hover {
+    background: #a92f19;
+}
+
+.business-verification-reply button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   RESPONSIVE YÊU CẦU XÁC MINH
+========================================== */
+
+@media (max-width: 600px) {
+    .business-verification-list .business-order-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 15px;
+    }
+
+    .business-verification-card {
+        padding: 15px;
+    }
+
+    .business-verification-card-header {
+        flex-direction: column;
+    }
+
+    .business-verification-list .business-order-list-heading > div:last-child {
+        width: 100%;
+        justify-content: space-between;
+    }
+}
+
+/* Số lượng yêu cầu xác minh trên tab */
+.business-order-status-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.business-verification-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #c23b22;
+    color: #fff;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+}

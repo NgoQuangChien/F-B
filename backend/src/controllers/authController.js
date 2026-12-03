@@ -4,6 +4,7 @@ const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 
 
+// TẠO TOKEN KHI NGƯỜI DÙNG ĐĂNG NHẬP ĐỂ XÁC THỰC NGƯỜI DÙNG TRUY CẬP VÀO CÁC CHỨC NĂNG THEO QUYỀN NGƯỜI DÙNG
 const generateAccessToken = (user, roles) => {
     return jwt.sign(
         {
@@ -20,10 +21,13 @@ const generateAccessToken = (user, roles) => {
 };
 
 const authController = {
+
+    // THỰC HIỆN ĐĂNG KÝ
     register: async (req, res) => {
         try {
             const {fullname, email, password } = req.body;
 
+            // LOẠI BỎ KHOẢNG TRẮNG ĐẦU VÀ CUỐI DỮ LIỆU
             const normalizedFullname = fullname.trim();
             const normalizedEmail = email.trim();
             const normalizedPassword = password.trim();
@@ -61,6 +65,7 @@ const authController = {
                 });
             }
 
+            // KIỂM TRA EMAIL TỒN TẠI CHƯA
             const existingUser = await authModel.getUserByEmail(normalizedEmail);
 
             if (existingUser) {
@@ -69,6 +74,7 @@ const authController = {
                 });
             }
 
+            // MÃ HÓA MẬT KHẨU
             const hashedPassword = await bcrypt.hash(normalizedPassword, 10);
 
             const defaultAvatar = process.env.DEFAULT_AVATAR_URL;
@@ -77,6 +83,7 @@ const authController = {
                 console.error("Chưa có avatar");
             }
 
+            // THÊM MỚI NGƯỜI DÙNG
             const userId = await authModel.createUser({
                 fullname: normalizedFullname,
                 email: normalizedEmail,
@@ -84,6 +91,7 @@ const authController = {
                 avatar: defaultAvatar,
             });
 
+            // GÁN ROLE NGƯỜI DÙNG
             const roleAdded = await authModel.addUserRole(userId, "user");
 
             if (!roleAdded) {
@@ -105,10 +113,12 @@ const authController = {
     },
 
     
+    // THỰC HIỆN ĐĂNG NHẬP
     login: async (req, res) => {
         try {
             const { email, password } = req.body;
 
+            // LOẠI BỎ KHOẢNG TRẮNG ĐẦU VÀ CUỐI DỮ LIỆU
             const normalizedEmail = email.trim();
             const normalizedPassword = password.trim();
 
@@ -118,7 +128,7 @@ const authController = {
                 });
             }
 
-            // 1. Tìm tài khoản theo email
+            // TÌM TÀI KHOẢN THEO EMAIL
             const user = await authModel.getUserByEmail(normalizedEmail);
 
             if (!user) {
@@ -127,7 +137,7 @@ const authController = {
                 });
             }
 
-            // 2. Kiểm tra mật khẩu
+            // KIỂM TRA MẬT KHẨU
             const isPasswordCorrect = await bcrypt.compare(
                 normalizedPassword,
                 user.password
@@ -139,10 +149,10 @@ const authController = {
                 });
             }
 
-            // 3. Lấy danh sách quyền của tài khoản
+            // lẤY CÁC ROLE CỦA TÀI KHOẢN VỪA ĐĂNG NHẬP
             const roles = await authModel.getUserRoles(user.userId);
 
-            // 4. Kiểm tra trạng thái nhân viên quản lý
+            // KIỂM TRA TRẠNG THÁI TÀI KHOẢN NHÂN VIÊN QUẢN LÝ
             const isManager = roles.some(
                 role => role.roleName === "manage"
             );
@@ -161,10 +171,10 @@ const authController = {
                 }
             }
 
-            // 5. Tạo access token sau khi đã kiểm tra hợp lệ
+            // TẠO TOKEN
             const accessToken = generateAccessToken(user, roles);
 
-            // 6. Loại bỏ mật khẩu khỏi thông tin trả về
+            // LẤY TẤT CẢ THÔNG TIN CỦA USER TRỪ MẬT KHẨU
             const { password: userPassword, ...otherInfo } = user;
 
             return res.status(200).json({

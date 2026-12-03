@@ -305,9 +305,6 @@ function ManageEmployee() {
             <div className="employees-header">
                 <div>
                     <h1>Quản lý nhân viên</h1>
-                    <p>
-                        Quản lý tài khoản và thông tin nhân viên của quán.
-                    </p>
                 </div>
 
                 <button
@@ -547,9 +544,6 @@ function ManageEmployee() {
                             <div>
                                 <h2>Thêm nhân viên</h2>
 
-                                <p>
-                                    Tạo tài khoản đăng nhập cho nhân viên quản lý quán.
-                                </p>
                             </div>
 
                             <button
@@ -631,11 +625,6 @@ function ManageEmployee() {
                                 />
                             </div>
 
-                            <div className="employees-form-note">
-                                Tài khoản được tạo sẽ có quyền quản lý quán
-                                hiện tại. Nhân viên có thể sử dụng email và
-                                mật khẩu này để đăng nhập.
-                            </div>
 
                             <div className="employees-modal-actions">
 

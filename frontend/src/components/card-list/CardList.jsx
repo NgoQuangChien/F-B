@@ -8,7 +8,7 @@ function CardList({ business = [] }) {
         <div className="card-list">
             {business.map((business) => (
                 <CardInfoBranch
-                    key={business.id}
+                    key={business.businessId}
                     business={business}
                 />
             ))}

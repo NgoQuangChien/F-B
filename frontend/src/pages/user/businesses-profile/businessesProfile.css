@@ -1,54 +1,128 @@
 
+/* =====================================================
+   CONTAINER
+===================================================== */
 .bus-profile-container {
     display: flex;
     justify-content: center;
-    align-items: center;
-    gap: 80px;
-    padding-left: 15px;
-    padding-bottom: 20px;
-    margin: 40px;
+    align-items: flex-start;
+    padding: 20px;
+    margin: 30px auto;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .bus-profile-form {
+    width: 100%;
+    max-width: 750px;
     border: 1px solid #181818;
     border-radius: 10px;
-    padding: 30px;
+    padding: 30px 40px;
+    background-color: #fff;
+    box-sizing: border-box;
 }
 
+/* =====================================================
+   TIÊU ĐỀ
+===================================================== */
 .bus-title {
     font-size: 24px;
     font-weight: bold;
     text-align: center;
+    margin: 0 0 25px;
+    color: #c23b22;
 }
 
+.bus-section-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #c23b22;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 10px;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.bus-section-note {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+    margin: -5px 0 15px;
+}
+
+.bus-loading-note {
+    font-size: 14px;
+    color: #777;
+    padding: 10px 0;
+}
+
+/* =====================================================
+   INPUT
+===================================================== */
 .bus-group-input {
     display: flex;
     flex-direction: column;
-    margin-bottom: 10px;
+    margin-bottom: 15px;
+    width: 100%;
 }
 
 .bus-group-input label {
     font-size: 16px;
     font-weight: bold;
-    margin-top: 15px;
-    margin-bottom: 5px;
-    color: #000000;
+    margin-top: 10px;
+    margin-bottom: 7px;
+    color: #000;
 }
 
 .bus-input-item {
-    width: 600px;
-    height: 40px;
+    width: 100%;
+    min-height: 42px;
     font-size: 16px;
     border-radius: 5px;
-    border: 1px solid #000000;
-    
+    border: 1px solid #aaa;
+    padding: 9px 12px;
+    box-sizing: border-box;
+    outline: none;
+    background-color: #fff;
 }
 
+.bus-input-item:focus {
+    border-color: #c23b22;
+    box-shadow: 0 0 0 2px rgba(194, 59, 34, 0.1);
+}
 
-/* Input chọn file */
+.bus-input-item::placeholder {
+    color: #999;
+    font-size: 14px;
+}
+
+/* =====================================================
+   TEXTAREA
+===================================================== */
+.bus-textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   TỌA ĐỘ
+===================================================== */
+.bus-coordinates {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+/* =====================================================
+   INPUT CHỌN FILE
+===================================================== */
 .bus-group-input .bus-input-item[type="file"] {
     width: 100%;
-    height: 60px;
+    min-height: 60px;
     padding: 12px;
     border: 1px dashed #ccc;
     border-radius: 8px;
@@ -59,7 +133,6 @@
     cursor: pointer;
 }
 
-/* Nút chọn ảnh */
 .bus-group-input .bus-input-item[type="file"]::file-selector-button {
     padding: 9px 16px;
     margin-right: 12px;
@@ -72,28 +145,162 @@
     transition: background-color 0.2s;
 }
 
-/* Hiệu ứng hover */
 .bus-group-input .bus-input-item[type="file"]::file-selector-button:hover {
     background-color: #a82f1a;
 }
 
-/* Khi rê chuột vào vùng chọn ảnh */
 .bus-group-input .bus-input-item[type="file"]:hover {
     border-color: #c23b22;
     background-color: #fff8f6;
 }
 
+/* =====================================================
+   LOẠI HÌNH KINH DOANH
+===================================================== */
+.bus-type-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
 
-/* Khung chứa các ảnh */
+.bus-checkbox-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    min-height: 30px;
+    font-size: 15px;
+    color: #333;
+    cursor: pointer;
+}
+
+.bus-checkbox-item input {
+    width: 17px;
+    height: 17px;
+    margin: 0;
+    accent-color: #c23b22;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.bus-checkbox-item span {
+    line-height: 1.4;
+}
+
+.bus-other-checkbox {
+    margin-top: 13px;
+    font-weight: 600;
+}
+
+.bus-other-type-input {
+    margin-top: 5px;
+}
+
+/* =====================================================
+   TÀI KHOẢN NGÂN HÀNG
+   CHỈ MỘT TÀI KHOẢN
+===================================================== */
+.bus-bank-card {
+    padding: 18px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: #fafafa;
+}
+
+.bus-bank-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-bottom: 10px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.bus-bank-card-header h4 {
+    margin: 0;
+    font-size: 16px;
+    color: #c23b22;
+}
+
+/* =====================================================
+   GHI CHÚ ẢNH
+===================================================== */
+.bus-image-note {
+    font-size: 13px;
+    color: #777;
+    margin: 0 0 10px;
+    line-height: 1.5;
+}
+
+.bus-image-count {
+    font-size: 13px;
+    color: #c23b22;
+    font-weight: 600;
+    text-align: right;
+    margin: 8px 0 0;
+}
+
+/* =====================================================
+   XEM TRƯỚC ẢNH HỒ SƠ
+   - Ảnh đại diện
+   - Giấy phép kinh doanh
+   - CCCD mặt trước
+   - CCCD mặt sau
+===================================================== */
+.bus-single-image-preview {
+    position: relative;
+    width: 180px;
+    height: 180px;
+    margin-top: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    background-color: #f5f5f5;
+}
+
+.bus-single-image-preview img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.bus-single-image-preview .bus-remove-image {
+    z-index: 2;
+}
+
+.bus-single-image-name {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 7px 30px 7px 8px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    background-color: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 12px;
+}
+
+/* =====================================================
+   XEM TRƯỚC ẢNH THƯ VIỆN
+===================================================== */
 .bus-image-preview {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
     gap: 12px;
-    margin-top: 12px;
+    margin-top: 15px;
 }
 
-/* Khung từng ảnh */
 .bus-image-item {
+    position: relative;
     width: 100%;
     aspect-ratio: 1 / 1;
     border-radius: 8px;
@@ -102,39 +309,160 @@
     background-color: #f5f5f5;
 }
 
+.bus-image-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* =====================================================
+   NÚT XÓA ẢNH
+===================================================== */
+.bus-remove-image {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 27px;
+    height: 27px;
+    border: none;
+    border-radius: 50%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.bus-remove-image:hover {
+    background-color: #c23b22;
+}
+
+.bus-image-number {
+    position: absolute;
+    left: 5px;
+    bottom: 5px;
+    padding: 3px 8px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.65);
+    color: #fff;
+    font-size: 12px;
+}
+
+.bus-cccd-preview {
+    width: 350px;
+    height: 220px;
+    max-width: 100%;
+}
+
+/* =====================================================
+   NÚT ĐĂNG KÝ
+===================================================== */
+.bus-submit-group {
+    margin-top: 25px;
+    margin-bottom: 0;
+}
+
 .btn-dk {
+    width: 100%;
+    min-height: 48px;
     font-size: 18px;
-    border-radius: 10px;
-    margin-top: 20px;
-    width: 610px;
-    height: 45px;
+    font-weight: bold;
+    border-radius: 8px;
     border: none;
     background-color: #c23b22;
     color: #fff;
     cursor: pointer;
+    transition: background-color 0.2s;
 }
 
+.btn-dk:hover {
+    background-color: #a82f1a;
+}
 
-/* Giao diện mobile */
-@media (max-width: 600px) {
-    .bus-hours-header,
-    .bus-hours-row {
-        grid-template-columns: 60px minmax(0, 1fr) minmax(0, 1fr) 55px;
-        gap: 5px;
-        padding: 10px 6px;
+.btn-dk:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.bus-edit-notice {
+    padding: 12px 15px;
+    margin-bottom: 20px;
+    border-left: 4px solid #2563eb;
+    border-radius: 5px;
+    color: #1e40af;
+    background: #eff6ff;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* =====================================================
+   RESPONSIVE TABLET
+===================================================== */
+@media (max-width: 768px) {
+    .bus-profile-container {
+        padding: 10px;
+        margin: 15px auto;
     }
 
-    .bus-hours-header {
-        font-size: 11px;
+    .bus-profile-form {
+        padding: 25px 20px;
     }
 
-    .bus-day,
-    .bus-closed {
-        font-size: 12px;
+    .bus-title {
+        font-size: 21px;
     }
 
-    .bus-group-time input[type="time"] {
-        padding: 8px 2px;
-        font-size: 12px;
+    .bus-coordinates {
+        gap: 12px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE MOBILE
+===================================================== */
+@media (max-width: 480px) {
+    .bus-profile-form {
+        padding: 20px 15px;
+    }
+
+    .bus-title {
+        font-size: 19px;
+    }
+
+    .bus-group-input label {
+        font-size: 14px;
+    }
+
+    .bus-input-item {
+        font-size: 14px;
+    }
+
+    .bus-coordinates {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .bus-type-list {
+        grid-template-columns: 1fr;
+    }
+
+    .bus-image-preview {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bus-single-image-preview {
+        width: 150px;
+        height: 150px;
+    }
+
+    .bus-bank-card {
+        padding: 13px;
+    }
+
+    .btn-dk {
+        font-size: 16px;
     }
 }

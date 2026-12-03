@@ -1,3 +1,4 @@
+
 const { pool } = require("../configs/database");
 
 const favoriteModel = {
@@ -35,21 +36,42 @@ const favoriteModel = {
         return rows.length > 0;
     },
 
-    // Lấy danh sách quán yêu thích
+    // Lấy danh sách quán yêu thích kèm loại hình kinh doanh
     getFavorites: async (userId) => {
         const sql = `
-            SELECT 
+            SELECT
                 b.*,
                 f.favoriteId,
-                f.createdAt AS favoritedAt
+                f.createdAt AS favoritedAt,
+
+                GROUP_CONCAT(
+                    DISTINCT bt.businessTypeName
+                    ORDER BY bt.businessTypeName ASC
+                    SEPARATOR ', '
+                ) AS businessType
+
             FROM Favorites f
-            JOIN Businesses b 
+
+            JOIN Businesses b
                 ON f.businessId = b.businessId
+
+            LEFT JOIN businesstypemappings btm
+                ON b.businessId = btm.businessId
+
+            LEFT JOIN businesstypes bt
+                ON btm.businessTypeId = bt.businessTypeId
+
             WHERE f.userId = ?
+
+            GROUP BY
+                f.favoriteId,
+                b.businessId
+
             ORDER BY f.createdAt DESC
         `;
 
         const [rows] = await pool.query(sql, [userId]);
+
         return rows;
     }
 };

@@ -2,13 +2,11 @@
 /* Bố cục tổng thể */
 .evaluate-layout {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) 280px;
+    grid-template-columns: minmax(0, 1fr) 320px;
     gap: 40px;
-
     align-items: start;
     padding: 24px 30px;
     box-sizing: border-box;
-
     width: 100%;
     overflow: visible;
     background-color: #ffffff;
@@ -17,18 +15,8 @@
 /* Danh sách đánh giá */
 .evaluate-list {
     min-width: 0;
-
-    /* Cuộn theo toàn bộ trang */
     height: auto;
     overflow: visible;
-
-    /* Ẩn thanh cuộn nếu có */
-    scrollbar-width: none;
-    -ms-overflow-style: none;
-}
-
-.evaluate-list::-webkit-scrollbar {
-    display: none;
 }
 
 /* Từng đánh giá */
@@ -42,10 +30,16 @@
 
 .evaluate-avatar {
     flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     width: 46px;
     height: 46px;
     border-radius: 50%;
-    background-color: #d9d9d9;
+    background-color: #e9e2d8;
+    color: #7c3b2c;
+    font-size: 18px;
+    font-weight: 700;
 }
 
 .evaluate-info {
@@ -58,6 +52,7 @@
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
+    position: relative;
 }
 
 .evaluate-name {
@@ -71,11 +66,23 @@
     font-size: 12px;
 }
 
-.evaluate-stars {
+.evaluate-rating-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     margin-top: 5px;
+}
+
+.evaluate-stars {
     color: #ffc928;
     font-size: 17px;
     letter-spacing: 2px;
+}
+
+.evaluate-item-average {
+    color: #777;
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .evaluate-content {
@@ -86,25 +93,46 @@
     overflow-wrap: anywhere;
 }
 
-/* Ảnh đánh giá */
-.evaluate-image-placeholder {
+/* Chi tiết từng tiêu chí */
+.evaluate-details {
     display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 200px;
-    height: 120px;
-
+    flex-direction: column;
+    gap: 7px;
+    margin: 12px 0;
+    padding: 12px 14px;
+    background-color: #faf9f6;
     border-radius: 8px;
-    background-color: #ebe9e4;
-    color: #333;
-    font-size: 13px;
 }
 
+.evaluate-detail-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    color: #555;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.evaluate-detail-rating {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+    color: #d49a12;
+    font-weight: 600;
+}
+
+.evaluate-detail-rating svg {
+    font-size: 11px;
+}
+
+/* Ảnh đánh giá */
 .evaluate-images {
     display: flex;
     flex-wrap: wrap;
     gap: 10px;
+    margin-top: 12px;
 }
 
 .evaluate-images img {
@@ -112,23 +140,164 @@
     height: 85px;
     object-fit: cover;
     border-radius: 8px;
+    cursor: pointer;
+}
+
+/* Phản hồi của quán */
+.evaluate-reply {
+    margin-top: 14px;
+    padding: 13px 15px;
+    border-left: 3px solid #c23b22;
+    border-radius: 5px;
+    background-color: #faf7f3;
+}
+
+.evaluate-reply-title {
+    color: #9f321e;
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+
+.evaluate-reply p {
+    margin: 0;
+    color: #444;
+    font-size: 14px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.evaluate-reply-date {
+    display: block;
+    margin-top: 7px;
+    color: #888;
+    font-size: 11px;
+}
+
+/* Menu ba chấm */
+.evaluate-menu {
+    position: relative;
+    margin-left: auto;
+}
+
+.evaluate-menu-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    color: #777;
+    cursor: pointer;
+}
+
+.evaluate-menu-button:hover {
+    background-color: #f0eeeb;
+    color: #333;
+}
+
+.evaluate-menu-dropdown {
+    position: absolute;
+    top: 34px;
+    right: 0;
+    z-index: 20;
+    min-width: 165px;
+    padding: 5px;
+    background-color: #fff;
+    border: 1px solid #e5e1db;
+    border-radius: 8px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.evaluate-menu-dropdown button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 5px;
+    background: transparent;
+    color: #333;
+    text-align: left;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.evaluate-menu-dropdown button:hover {
+    background-color: #f7f3ee;
+}
+
+/* Form trả lời */
+.evaluate-reply-form {
+    margin-top: 14px;
+    padding: 14px;
+    border: 1px solid #e2ded7;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.evaluate-reply-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 90px;
+    padding: 10px;
+    border: 1px solid #d8d4cc;
+    border-radius: 6px;
+    outline: none;
+    resize: vertical;
+    box-sizing: border-box;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.evaluate-reply-form textarea:focus {
+    border-color: #c23b22;
+}
+
+.evaluate-reply-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.evaluate-cancel-button,
+.evaluate-submit-button {
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.evaluate-cancel-button {
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #555;
+}
+
+.evaluate-submit-button {
+    border: 1px solid #c23b22;
+    background: #c23b22;
+    color: #fff;
+}
+
+.evaluate-submit-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 /* Sidebar điểm đánh giá */
 .evaluate-sidebar {
     position: sticky;
     top: 20px;
-
     align-self: start;
     width: 100%;
     min-height: 220px;
     box-sizing: border-box;
-
     padding: 24px 20px;
     border: 1px solid #99958d;
     border-radius: 14px;
-
-    background-color: #faf7ef;
+    background-color: #ffffff;
     z-index: 10;
 }
 
@@ -145,10 +314,8 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
-    min-height: 130px;
+    min-height: 160px;
     padding: 16px 10px;
-
     border: 1px solid #99958d;
     border-radius: 12px;
     box-sizing: border-box;
@@ -173,9 +340,159 @@
 }
 
 .evaluate-rating-box p {
-    margin: 8px 0 0;
+    margin: 8px 0 14px;
     color: #666;
     font-size: 13px;
 }
 
+/* Nút viết đánh giá */
+.evaluate-create-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 7px;
+    background-color: #c23b22;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
 
+.evaluate-create-button:hover {
+    background-color: #a82f19;
+}
+
+/* Trạng thái tải dữ liệu */
+.evaluate-message {
+    padding: 35px 15px;
+    color: #777;
+    text-align: center;
+    font-size: 14px;
+}
+
+/* Phân trang */
+.evaluate-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;
+    padding: 22px 10px;
+    color: #555;
+    font-size: 13px;
+}
+
+.evaluate-pagination button {
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    color: #444;
+    cursor: pointer;
+}
+
+.evaluate-pagination button:hover:not(:disabled) {
+    border-color: #c23b22;
+    color: #c23b22;
+}
+
+.evaluate-pagination button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .evaluate-layout {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 16px;
+    }
+
+    .evaluate-sidebar {
+        position: static;
+        grid-row: 1;
+    }
+
+    .evaluate-item {
+        padding: 16px 0;
+        gap: 12px;
+    }
+
+    .evaluate-detail-item {
+        font-size: 12px;
+    }
+}
+
+
+/* Avatar người đánh giá */
+.evaluate-avatar {
+    width: 45px;
+    height: 45px;
+    min-width: 45px;
+    border-radius: 50%;
+    overflow: hidden;
+}
+
+.evaluate-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+/* Phần thông tin người trả lời */
+.evaluate-reply-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.evaluate-reply-avatar {
+    width: 35px;
+    height: 35px;
+    min-width: 35px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.evaluate-reply-title {
+    font-weight: 600;
+    margin-bottom: 3px;
+}
+
+.evaluate-reply-date {
+    font-size: 12px;
+    color: #888;
+}
+
+/* Thống kê theo tiêu chí */
+.evaluate-question-summary {
+    margin-top: 20px;
+}
+
+.evaluate-question-summary h4 {
+    margin-bottom: 12px;
+}
+
+.evaluate-question-summary-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.evaluate-question-summary-item span {
+    font-size: 13px;
+}
+
+.evaluate-question-summary-item strong {
+    white-space: nowrap;
+    color: #c23b22;
+}

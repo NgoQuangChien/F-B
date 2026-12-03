@@ -10,21 +10,53 @@ import {
 import favoriteApi from "../../../api/favoriteApi";
 import "./favorite.css";
 
+// Lấy tên các loại hình kinh doanh của quán
+const getBusinessTypeName = (item) => {
+    // Trường hợp API trả về businessTypes dạng mảng
+    if (
+        Array.isArray(item.businessTypes) &&
+        item.businessTypes.length > 0
+    ) {
+        return item.businessTypes
+            .map((type) => {
+                // Nếu phần tử là object
+                if (typeof type === "object" && type !== null) {
+                    return type.businessTypeName;
+                }
+
+                // Nếu phần tử là chuỗi
+                return type;
+            })
+            .filter(Boolean)
+            .join(", ");
+    }
+
+    // Trường hợp API trả về businessType dạng chuỗi
+    if (item.businessType) {
+        return item.businessType;
+    }
+
+    return "Chưa cập nhật loại hình";
+};
+
 function Favorite() {
     const [favorites, setFavorites] = useState([]);
     const [loading, setLoading] = useState(true);
     const [openMenuId, setOpenMenuId] = useState(null);
 
-    // Ref theo dõi khu vực menu
     const menuRef = useRef(null);
 
     // Lấy danh sách quán yêu thích
     const fetchFavorites = async () => {
         try {
+            setLoading(true);
+
             const res = await favoriteApi.getFavorites();
+
             setFavorites(res.data.data || []);
         } catch (error) {
             console.error("Lỗi lấy danh sách yêu thích:", error);
+            setFavorites([]);
         } finally {
             setLoading(false);
         }
@@ -34,7 +66,7 @@ function Favorite() {
         fetchFavorites();
     }, []);
 
-    // Đóng menu khi click bên ngoài menu đang mở
+    // Đóng menu khi click bên ngoài
     useEffect(() => {
         const handleClickOutside = (event) => {
             if (
@@ -57,7 +89,7 @@ function Favorite() {
 
     // Mở / đóng menu ba chấm
     const handleToggleMenu = (favoriteId) => {
-        setOpenMenuId(prev =>
+        setOpenMenuId((prev) =>
             prev === favoriteId ? null : favoriteId
         );
     };
@@ -67,9 +99,9 @@ function Favorite() {
         try {
             await favoriteApi.removeFavorite(businessId);
 
-            setFavorites(prev =>
+            setFavorites((prev) =>
                 prev.filter(
-                    item =>
+                    (item) =>
                         Number(item.businessId) !== Number(businessId)
                 )
             );
@@ -81,6 +113,7 @@ function Favorite() {
         }
     };
 
+    // Đang tải dữ liệu
     if (loading) {
         return (
             <div className="favorite-loading">
@@ -98,10 +131,13 @@ function Favorite() {
                 </div>
             </div>
 
+            {/* Chưa có quán yêu thích */}
             {favorites.length === 0 ? (
                 <div className="favorite-empty">
                     <FaHeart />
+
                     <h3>Chưa có địa điểm yêu thích</h3>
+
                     <p>
                         Hãy khám phá và lưu lại những quán ăn,
                         địa điểm giải trí mà bạn yêu thích nhé!
@@ -110,11 +146,12 @@ function Favorite() {
             ) : (
                 <div className="favorite-list">
 
-                    {favorites.map(item => (
+                    {favorites.map((item) => (
                         <div
                             className="favorite-card"
                             key={item.favoriteId}
                         >
+
                             {/* Ảnh quán */}
                             <div className="favorite-card-image">
                                 <img
@@ -136,23 +173,26 @@ function Favorite() {
 
                                 <h3>{item.businessName}</h3>
 
+                                {/* Địa chỉ */}
                                 <div className="favorite-card-address">
                                     <FaMapMarkerAlt />
+
                                     <span>
                                         {item.address ||
                                             "Chưa cập nhật địa chỉ"}
                                     </span>
                                 </div>
 
+                                {/* Loại hình và đánh giá */}
                                 <div className="favorite-card-details">
 
                                     <span className="favorite-type">
-                                        {item.businessType ||
-                                            "Chưa cập nhật"}
+                                        {getBusinessTypeName(item)}
                                     </span>
 
                                     <span className="favorite-rating">
                                         <FaStar />
+
                                         {item.rating ?? "Chưa có đánh giá"}
                                     </span>
 

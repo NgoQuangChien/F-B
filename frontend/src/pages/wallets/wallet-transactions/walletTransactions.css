@@ -1,0 +1,473 @@
+
+/* Trang lịch sử giao dịch */
+.wallet-transactions-page {
+    width: 100%;
+    padding: 24px;
+    background: #ffffff;
+    min-height: 100%;
+    box-sizing: border-box;
+}
+
+/* Phần tiêu đề trang */
+.wallet-transactions-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.wallet-transactions-header h2 {
+    margin: 0 0 8px;
+    color: #1e293b;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.wallet-transactions-header p {
+    margin: 0;
+    color: #64748b;
+    font-size: 14px;
+}
+
+/* Nút làm mới */
+.wallet-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 17px;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wallet-refresh-btn:hover:not(:disabled) {
+    color: #ffffff;
+    background: #2563eb;
+    border-color: #2563eb;
+}
+
+.wallet-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Khung tìm kiếm và bộ lọc */
+.wallet-transaction-filters {
+    margin-bottom: 20px;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* Thanh tìm kiếm */
+.wallet-filter-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    margin-bottom: 16px;
+    padding: 0 12px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.wallet-filter-search > svg {
+    flex-shrink: 0;
+    color: #94a3b8;
+}
+
+.wallet-filter-search input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0;
+    color: #334155;
+    background: transparent;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.wallet-filter-search input::placeholder {
+    color: #94a3b8;
+}
+
+.wallet-filter-search button {
+    flex-shrink: 0;
+    padding: 10px 18px;
+    color: #ffffff;
+    background: #f85050;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease;
+}
+
+.wallet-filter-search button:hover {
+    background: #1d4ed8;
+}
+
+/* Các bộ lọc loại giao dịch và thời gian */
+.wallet-filter-options {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr 1fr 1fr;
+    gap: 12px;
+}
+
+.wallet-filter-options select,
+.wallet-filter-options input {
+    width: 100%;
+    min-width: 0;
+    height: 42px;
+    padding: 0 12px;
+    color: #334155;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    outline: none;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wallet-filter-options select:focus,
+.wallet-filter-options input:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Thông báo lỗi khi gọi API */
+.wallet-transactions-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+    padding: 14px 16px;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.wallet-transactions-error > svg {
+    flex-shrink: 0;
+}
+
+.wallet-transactions-error span {
+    flex: 1;
+}
+
+.wallet-transactions-error button {
+    padding: 7px 12px;
+    color: #b91c1c;
+    background: #ffffff;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.wallet-transactions-error button:hover {
+    background: #fee2e2;
+}
+
+/* Khung chứa bảng giao dịch */
+.wallet-transaction-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+}
+
+/* Bảng giao dịch */
+.wallet-transaction-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+/* Tiêu đề các cột */
+.wallet-transaction-table thead {
+    background: #f8fafc;
+}
+
+.wallet-transaction-table th {
+    padding: 16px;
+    color: #475569;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Nội dung các dòng giao dịch */
+.wallet-transaction-table td {
+    padding: 16px;
+    color: #334155;
+    border-bottom: 1px solid #f1f5f9;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.wallet-transaction-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.wallet-transaction-table tbody tr:hover {
+    background: #f8fafc;
+}
+
+/* Mã giao dịch */
+.wallet-transaction-table td:first-child {
+    color: #2563eb;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Nội dung giao dịch */
+.wallet-transaction-description {
+    max-width: 240px;
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+/* Tiền vào */
+.wallet-amount-in {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #16a34a;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Tiền ra */
+.wallet-amount-out {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #dc2626;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Trạng thái giao dịch */
+.wallet-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Giao dịch thành công */
+.wallet-status-completed {
+    color: #15803d;
+    background: #dcfce7;
+}
+
+/* Giao dịch đang chờ hoặc đang xử lý */
+.wallet-status-pending,
+.wallet-status-processing {
+    color: #b45309;
+    background: #fef3c7;
+}
+
+/* Giao dịch thất bại hoặc bị hủy */
+.wallet-status-failed,
+.wallet-status-cancelled {
+    color: #b91c1c;
+    background: #fee2e2;
+}
+
+/* Nút xem chi tiết giao dịch */
+.wallet-view-detail-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #2563eb;
+    background: #eff6ff;
+    border: none;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wallet-view-detail-btn:hover {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+/* Thông báo trong bảng khi không có dữ liệu hoặc đang tải */
+.wallet-table-message {
+    height: 150px;
+    color: #64748b !important;
+    text-align: center;
+    font-size: 14px !important;
+}
+
+/* Biểu tượng xoay khi đang tải dữ liệu */
+.wallet-loading-icon {
+    margin-right: 9px;
+    animation: wallet-spin 1s linear infinite;
+}
+
+@keyframes wallet-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Khu vực phân trang */
+.wallet-pagination {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-top: 18px;
+    padding: 14px 18px;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.wallet-pagination > span {
+    color: #64748b;
+    font-size: 13px;
+}
+
+.wallet-pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.wallet-pagination > div span {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.wallet-pagination button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    color: #2563eb;
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 7px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.wallet-pagination button:hover:not(:disabled) {
+    color: #ffffff;
+    background: #2563eb;
+}
+
+.wallet-pagination button:disabled {
+    color: #94a3b8;
+    background: #f1f5f9;
+    border-color: #e2e8f0;
+    cursor: not-allowed;
+}
+
+/* Giao diện máy tính bảng */
+@media (max-width: 992px) {
+    .wallet-transactions-page {
+        padding: 18px;
+    }
+
+    .wallet-filter-options {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 576px) {
+    .wallet-transactions-page {
+        padding: 12px;
+    }
+
+    .wallet-transactions-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .wallet-transactions-header h2 {
+        font-size: 21px;
+    }
+
+    .wallet-refresh-btn {
+        width: 100%;
+    }
+
+    .wallet-transaction-filters {
+        padding: 14px;
+    }
+
+    .wallet-filter-search {
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 10px;
+    }
+
+    .wallet-filter-search input {
+        flex: 1;
+        width: calc(100% - 35px);
+    }
+
+    .wallet-filter-search button {
+        width: 100%;
+    }
+
+    .wallet-filter-options {
+        grid-template-columns: 1fr;
+    }
+
+    .wallet-transactions-error {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+
+    .wallet-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 13px;
+    }
+
+    .wallet-pagination > div {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

@@ -1,12 +1,11 @@
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 import shipperApi from "../../../api/shipperApi";
 import businessApi from "../../../api/businessApi";
 
 import {
     FaStore,
-    FaIdCard,
     FaSearch,
     FaEye,
     FaTimes,
@@ -15,19 +14,30 @@ import {
     FaMapMarkerAlt,
     FaSyncAlt,
     FaExternalLinkAlt,
-    FaMotorcycle
+    FaMotorcycle,
+
 } from "react-icons/fa";
 
 import "./profileModeration.css";
 
-// Lấy dữ liệu từ response API
-const getResponseData = (response) => {
-    const data = response?.data?.data ?? response?.data;
+// =====================================================
+// HÀM HỖ TRỢ
+// =====================================================
 
-    return Array.isArray(data) ? data : [];
+const getResponseData = (response) => {
+    const data =
+        response?.data?.data ??
+        response?.data?.result ??
+        response?.data;
+
+    if (Array.isArray(data)) return data;
+
+    if (Array.isArray(data?.businesses)) return data.businesses;
+    if (Array.isArray(data?.shippers)) return data.shippers;
+
+    return [];
 };
 
-// Hiển thị ngày tháng
 const formatDate = (date) => {
     if (!date) return "Chưa cập nhật";
 
@@ -40,24 +50,123 @@ const formatDate = (date) => {
     return parsedDate.toLocaleDateString("vi-VN");
 };
 
-// Hiển thị giá trị không bị trống
 const displayValue = (value) => {
-    return value !== undefined && value !== null && value !== ""
-        ? value
-        : "Chưa cập nhật";
+    if (
+        value === undefined ||
+        value === null ||
+        value === ""
+    ) {
+        return "Chưa cập nhật";
+    }
+
+    return value;
 };
 
-// Lấy tên hồ sơ quán
+const getOpenStatus = (status) => {
+    if (status === "open") return "Đang mở cửa";
+    if (status === "closed") return "Đã đóng cửa";
+
+    return displayValue(status);
+};
+
 const getBusinessName = (business) => {
-    return business.businessName || "Chưa có tên quán";
+    return business?.businessName || "Chưa có tên quán";
 };
 
-// Lấy tên shipper
 const getShipperName = (shipper) => {
-    return shipper.shipperName || "Chưa có tên";
+    return (
+        shipper?.shipperName ||
+        shipper?.fullname ||
+        "Chưa có tên"
+    );
 };
 
-// Hiển thị ảnh giấy tờ
+const getBusinessTypeName = (type) => {
+    if (typeof type === "string") return type;
+
+    return (
+        type?.typeName ||
+        type?.businessTypeName ||
+        type?.categoryName ||
+        type?.name ||
+        "Chưa xác định"
+    );
+};
+
+// =====================================================
+// CHUẨN HÓA TÀI KHOẢN NGÂN HÀNG
+// =====================================================
+
+const getPaymentAccount = (profile) => {
+    let account =
+        profile?.paymentAccount ??
+        profile?.paymentAccounts ??
+        profile?.businessPaymentAccount ??
+        profile?.payment_account ??
+        null;
+
+    if (typeof account === "string") {
+        try {
+            account = JSON.parse(account);
+        } catch (error) {
+            console.error(
+                "Lỗi phân tích tài khoản ngân hàng:",
+                error
+            );
+
+            return null;
+        }
+    }
+
+    if (
+        account &&
+        typeof account === "object" &&
+        !Array.isArray(account)
+    ) {
+        if (account.paymentAccount) {
+            account = account.paymentAccount;
+        } else if (account.data) {
+            account = account.data;
+        }
+    }
+
+    if (Array.isArray(account)) {
+        account = account[0] || null;
+    }
+
+    if (
+        !account ||
+        typeof account !== "object" ||
+        Object.keys(account).length === 0
+    ) {
+        return null;
+    }
+
+    return account;
+};
+
+// =====================================================
+// COMPONENT HIỂN THỊ THÔNG TIN
+// =====================================================
+
+function InfoItem({ label, value }) {
+    return (
+        <div className="mb-info-item">
+            <span className="mb-info-label">
+                {label}
+            </span>
+
+            <strong>
+                {displayValue(value)}
+            </strong>
+        </div>
+    );
+}
+
+// =====================================================
+// HIỂN THỊ ẢNH HỒ SƠ
+// =====================================================
+
 function DocumentItem({ title, image }) {
     return (
         <div className="mb-document-item">
@@ -70,14 +179,17 @@ function DocumentItem({ title, image }) {
                     rel="noopener noreferrer"
                     className="mb-document-link"
                 >
-                    <img src={image} alt={title} />
+                    <img
+                        src={image}
+                        alt={title}
+                    />
+
                     <span>
-                        Xem ảnh <FaExternalLinkAlt />
+                        Xem ảnh
                     </span>
                 </a>
             ) : (
                 <div className="mb-document-empty">
-                    <FaIdCard />
                     <span>Chưa cung cấp hình ảnh</span>
                 </div>
             )}
@@ -85,46 +197,202 @@ function DocumentItem({ title, image }) {
     );
 }
 
+// =====================================================
+// HIỂN THỊ LOẠI HÌNH KINH DOANH
+// =====================================================
+
+function BusinessTypeList({ types }) {
+    if (!Array.isArray(types) || types.length === 0) {
+        return (
+            <p className="mb-no-data">
+                Chưa có thông tin loại hình kinh doanh.
+            </p>
+        );
+    }
+
+    return (
+        <div className="mb-type-list">
+            {types.map((type, index) => (
+                <span
+                    className="mb-type-item"
+                    key={
+                        type?.businessTypeId ||
+                        type?.typeId ||
+                        index
+                    }
+                >
+                    {getBusinessTypeName(type)}
+                </span>
+            ))}
+        </div>
+    );
+}
+
+// =====================================================
+// HIỂN THỊ TÀI KHOẢN NGÂN HÀNG
+// =====================================================
+
+function PaymentAccountList({ profile }) {
+    const account = getPaymentAccount(profile);
+
+    if (!account) {
+        return (
+            <p className="mb-no-data">
+                Chưa đăng ký tài khoản ngân hàng.
+            </p>
+        );
+    }
+
+    return (
+        <div className="mb-payment-list">
+            <div className="mb-payment-item">
+
+                <div className="mb-payment-header">
+                    <strong>
+                        {displayValue(account.bankName)}
+                    </strong>
+
+                    <span className="mb-default-account">
+                        Tài khoản nhận tiền
+                    </span>
+                </div>
+
+                <div className="mb-payment-info">
+                    <p>
+                        <span>Mã ngân hàng</span>
+                        <strong>
+                            {displayValue(account.bankCode)}
+                        </strong>
+                    </p>
+
+                    <p>
+                        <span>Số tài khoản</span>
+                        <strong>
+                            {displayValue(account.accountNumber)}
+                        </strong>
+                    </p>
+
+                    <p>
+                        <span>Chủ tài khoản</span>
+                        <strong>
+                            {displayValue(account.accountHolder)}
+                        </strong>
+                    </p>
+
+                    {account.bankBranch && (
+                        <p>
+                            <span>Chi nhánh ngân hàng</span>
+                            <strong>
+                                {account.bankBranch}
+                            </strong>
+                        </p>
+                    )}
+                </div>
+            </div>
+        </div>
+    );
+}
+
+// =====================================================
+// HIỂN THỊ ẢNH THƯ VIỆN
+// =====================================================
+
+function BusinessGallery({ images }) {
+    if (!Array.isArray(images) || images.length === 0) {
+        return (
+            <p className="mb-no-data">
+                Chưa có ảnh thư viện.
+            </p>
+        );
+    }
+
+    return (
+        <div className="mb-gallery-grid">
+            {images.map((image, index) => {
+                const imageUrl =
+                    typeof image === "string"
+                        ? image
+                        : image?.imageUrl;
+
+                if (!imageUrl) return null;
+
+                return (
+                    <a
+                        key={image?.imageId || index}
+                        href={imageUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="mb-gallery-item"
+                    >
+                        <img
+                            src={imageUrl}
+                            alt={`Ảnh quán ${index + 1}`}
+                        />
+                    </a>
+                );
+            })}
+        </div>
+    );
+}
+
+// =====================================================
+// COMPONENT CHÍNH
+// =====================================================
+
 function ProfileModeration() {
-    // Tab đang hiển thị
     const [activeTab, setActiveTab] = useState("business");
 
-    // Danh sách hồ sơ
     const [businesses, setBusinesses] = useState([]);
     const [shippers, setShippers] = useState([]);
 
-    // Trạng thái tải dữ liệu
     const [loading, setLoading] = useState(false);
     const [processing, setProcessing] = useState(false);
 
-    // Tìm kiếm
     const [searchTerm, setSearchTerm] = useState("");
 
-    // Hồ sơ đang xem chi tiết
     const [selectedBusiness, setSelectedBusiness] = useState(null);
     const [selectedShipper, setSelectedShipper] = useState(null);
 
-    // Từ chối hồ sơ
     const [showRejectForm, setShowRejectForm] = useState(false);
     const [rejectionReason, setRejectionReason] = useState("");
 
-    // Thông báo lỗi
     const [error, setError] = useState("");
 
-    // Lấy danh sách hồ sơ đang chờ duyệt
-    const fetchPendingProfiles = async () => {
+    // =================================================
+    // LẤY DANH SÁCH HỒ SƠ CHỜ DUYỆT
+    // =================================================
+
+    const fetchPendingProfiles = useCallback(async () => {
         setLoading(true);
         setError("");
 
         try {
-            const [businessResult, shipperResult] = await Promise.allSettled([
-                businessApi.getPendingBusinesses(),
-                shipperApi.getPendingShippers()
-            ]);
+            const [businessResult, shipperResult] =
+                await Promise.allSettled([
+                    businessApi.getPendingBusinesses(),
+                    shipperApi.getPendingShippers()
+                ]);
+
+            const errors = [];
 
             if (businessResult.status === "fulfilled") {
-                setBusinesses(getResponseData(businessResult.value));
+                const businessData = getResponseData(
+                    businessResult.value
+                );
+
+                console.log(
+                    "DANH SÁCH HỒ SƠ QUÁN:",
+                    businessData
+                );
+
+                setBusinesses(businessData);
             } else {
+                setBusinesses([]);
+
+                errors.push(
+                    "Không thể tải danh sách hồ sơ quán."
+                );
+
                 console.error(
                     "Lỗi lấy danh sách hồ sơ quán:",
                     businessResult.reason
@@ -132,33 +400,47 @@ function ProfileModeration() {
             }
 
             if (shipperResult.status === "fulfilled") {
-                setShippers(getResponseData(shipperResult.value));
+                setShippers(
+                    getResponseData(shipperResult.value)
+                );
             } else {
+                setShippers([]);
+
+                errors.push(
+                    "Không thể tải danh sách hồ sơ shipper."
+                );
+
                 console.error(
                     "Lỗi lấy danh sách hồ sơ shipper:",
                     shipperResult.reason
                 );
             }
 
-            if (
-                businessResult.status === "rejected" &&
-                shipperResult.status === "rejected"
-            ) {
-                setError("Không thể tải danh sách hồ sơ. Vui lòng thử lại.");
+            if (errors.length > 0) {
+                setError(errors.join(" "));
             }
         } catch (error) {
-            console.error("Lỗi tải danh sách hồ sơ:", error);
-            setError("Đã xảy ra lỗi khi tải danh sách hồ sơ.");
+            console.error(
+                "Lỗi tải danh sách hồ sơ:",
+                error
+            );
+
+            setError(
+                "Đã xảy ra lỗi khi tải danh sách hồ sơ."
+            );
         } finally {
             setLoading(false);
         }
-    };
+    }, []);
 
     useEffect(() => {
         fetchPendingProfiles();
-    }, []);
+    }, [fetchPendingProfiles]);
 
-    // Tìm kiếm hồ sơ quán
+    // =================================================
+    // TÌM KIẾM HỒ SƠ QUÁN
+    // =================================================
+
     const filteredBusinesses = useMemo(() => {
         const keyword = searchTerm.trim().toLowerCase();
 
@@ -167,20 +449,26 @@ function ProfileModeration() {
         return businesses.filter((business) => {
             const searchData = [
                 business.businessName,
-                business.name,
                 business.fullname,
-                business.phone,
+                business.accountEmail,
                 business.email,
-                business.address
+                business.phone,
+                business.address,
+                business.citizenId
             ];
 
             return searchData.some((value) =>
-                String(value || "").toLowerCase().includes(keyword)
+                String(value || "")
+                    .toLowerCase()
+                    .includes(keyword)
             );
         });
     }, [businesses, searchTerm]);
 
-    // Tìm kiếm hồ sơ shipper
+    // =================================================
+    // TÌM KIẾM HỒ SƠ SHIPPER
+    // =================================================
+
     const filteredShippers = useMemo(() => {
         const keyword = searchTerm.trim().toLowerCase();
 
@@ -189,51 +477,58 @@ function ProfileModeration() {
         return shippers.filter((shipper) => {
             const searchData = [
                 shipper.shipperName,
-                shipper.fullName,
+                shipper.fullname,
                 shipper.phone,
                 shipper.email,
+                shipper.accountEmail,
                 shipper.citizenId,
-                shipper.licensePlate
+                shipper.licensePlate,
+                shipper.vehicleType
             ];
 
             return searchData.some((value) =>
-                String(value || "").toLowerCase().includes(keyword)
+                String(value || "")
+                    .toLowerCase()
+                    .includes(keyword)
             );
         });
     }, [shippers, searchTerm]);
 
-    // Mở chi tiết hồ sơ quán
+    // =================================================
+    // MỞ / ĐÓNG CHI TIẾT
+    // =================================================
+
+    const resetReviewForm = () => {
+        setShowRejectForm(false);
+        setRejectionReason("");
+    };
+
     const openBusinessDetail = (business) => {
         setSelectedShipper(null);
         setSelectedBusiness(business);
-
-        setShowRejectForm(false);
-        setRejectionReason("");
+        resetReviewForm();
     };
 
-    // Mở chi tiết hồ sơ shipper
     const openShipperDetail = (shipper) => {
         setSelectedBusiness(null);
         setSelectedShipper(shipper);
-
-        setShowRejectForm(false);
-        setRejectionReason("");
+        resetReviewForm();
     };
 
-    // Đóng modal
     const closeDetail = () => {
         if (processing) return;
 
         setSelectedBusiness(null);
         setSelectedShipper(null);
-
-        setShowRejectForm(false);
-        setRejectionReason("");
+        resetReviewForm();
     };
 
-    // Xử lý duyệt hồ sơ quán
+    // =================================================
+    // DUYỆT / TỪ CHỐI HỒ SƠ QUÁN
+    // =================================================
+
     const handleReviewBusiness = async (status) => {
-        if (!selectedBusiness) return;
+        if (!selectedBusiness || processing) return;
 
         const businessId = selectedBusiness.businessId;
 
@@ -242,7 +537,10 @@ function ProfileModeration() {
             return;
         }
 
-        if (status === "rejected" && !rejectionReason.trim()) {
+        if (
+            status === "rejected" &&
+            !rejectionReason.trim()
+        ) {
             alert("Vui lòng nhập lý do từ chối hồ sơ.");
             return;
         }
@@ -265,7 +563,6 @@ function ProfileModeration() {
                         : null
             });
 
-            // Xóa hồ sơ khỏi danh sách đang chờ
             setBusinesses((prev) =>
                 prev.filter(
                     (item) => item.businessId !== businessId
@@ -280,10 +577,12 @@ function ProfileModeration() {
 
             setSelectedBusiness(null);
             setSelectedShipper(null);
-            setShowRejectForm(false);
-            setRejectionReason("");
+            resetReviewForm();
         } catch (error) {
-            console.error("Lỗi duyệt hồ sơ quán:", error);
+            console.error(
+                "Lỗi duyệt hồ sơ quán:",
+                error
+            );
 
             alert(
                 error.response?.data?.message ||
@@ -294,9 +593,12 @@ function ProfileModeration() {
         }
     };
 
-    // Xử lý duyệt hồ sơ shipper
+    // =================================================
+    // DUYỆT / TỪ CHỐI HỒ SƠ SHIPPER
+    // =================================================
+
     const handleReviewShipper = async (status) => {
-        if (!selectedShipper) return;
+        if (!selectedShipper || processing) return;
 
         const shipperId = selectedShipper.shipperId;
 
@@ -305,7 +607,10 @@ function ProfileModeration() {
             return;
         }
 
-        if (status === "rejected" && !rejectionReason.trim()) {
+        if (
+            status === "rejected" &&
+            !rejectionReason.trim()
+        ) {
             alert("Vui lòng nhập lý do từ chối hồ sơ.");
             return;
         }
@@ -328,7 +633,6 @@ function ProfileModeration() {
                         : null
             });
 
-            // Xóa hồ sơ khỏi danh sách đang chờ
             setShippers((prev) =>
                 prev.filter(
                     (item) => item.shipperId !== shipperId
@@ -343,10 +647,12 @@ function ProfileModeration() {
 
             setSelectedBusiness(null);
             setSelectedShipper(null);
-            setShowRejectForm(false);
-            setRejectionReason("");
+            resetReviewForm();
         } catch (error) {
-            console.error("Lỗi duyệt hồ sơ shipper:", error);
+            console.error(
+                "Lỗi duyệt hồ sơ shipper:",
+                error
+            );
 
             alert(
                 error.response?.data?.message ||
@@ -357,7 +663,10 @@ function ProfileModeration() {
         }
     };
 
-    // Chọn đúng loại hồ sơ để xử lý
+    // =================================================
+    // XỬ LÝ THEO LOẠI HỒ SƠ ĐANG CHỌN
+    // =================================================
+
     const handleReview = (status) => {
         if (selectedBusiness) {
             handleReviewBusiness(status);
@@ -366,12 +675,19 @@ function ProfileModeration() {
         }
     };
 
-    // Hiển thị modal chi tiết
+    // =================================================
+    // MODAL CHI TIẾT HỒ SƠ
+    // =================================================
+
     const renderDetailModal = () => {
-        if (!selectedBusiness && !selectedShipper) return null;
+        if (!selectedBusiness && !selectedShipper) {
+            return null;
+        }
 
         const isBusiness = Boolean(selectedBusiness);
-        const profile = selectedBusiness || selectedShipper;
+
+        const profile =
+            selectedBusiness || selectedShipper;
 
         return (
             <div
@@ -380,8 +696,11 @@ function ProfileModeration() {
             >
                 <div
                     className="mb-detail-modal"
-                    onClick={(event) => event.stopPropagation()}
+                    onClick={(event) =>
+                        event.stopPropagation()
+                    }
                 >
+                    {/* HEADER */}
                     <div className="mb-modal-header">
                         <div>
                             <h3>
@@ -400,110 +719,104 @@ function ProfileModeration() {
                             className="mb-close-btn"
                             onClick={closeDetail}
                             disabled={processing}
+                            aria-label="Đóng"
                         >
                             <FaTimes />
                         </button>
                     </div>
 
                     <div className="mb-modal-content">
-                        {/* THÔNG TIN CƠ BẢN */}
+
+                        {/* =================================
+                            1. THÔNG TIN CƠ BẢN
+                        ================================= */}
+
                         <div className="mb-detail-section">
                             <h4>Thông tin cơ bản</h4>
 
                             <div className="mb-info-grid">
-                                <div className="mb-info-item">
-                                    <span>
-                                        {isBusiness
+                                <InfoItem
+                                    label={
+                                        isBusiness
                                             ? "Tên quán"
-                                            : "Họ và tên"}
-                                    </span>
-
-                                    <strong>
-                                        {isBusiness
+                                            : "Họ và tên"
+                                    }
+                                    value={
+                                        isBusiness
                                             ? getBusinessName(profile)
-                                            : getShipperName(profile)}
-                                    </strong>
-                                </div>
+                                            : getShipperName(profile)
+                                    }
+                                />
 
-                                <div className="mb-info-item">
-                                    <span>Số điện thoại</span>
-                                    <strong>
-                                        {displayValue(profile.phone)}
-                                    </strong>
-                                </div>
+                                <InfoItem
+                                    label="Số điện thoại"
+                                    value={profile.phone}
+                                />
 
-                                <div className="mb-info-item">
-                                    <span>Email</span>
-                                    <strong>
-                                        {displayValue(
-                                            profile.email || profile.accountEmail
-                                        )}
-                                    </strong>
-                                </div>
+                                <InfoItem
+                                    label="Email hồ sơ"
+                                    value={profile.email}
+                                />
 
-                                <div className="mb-info-item">
-                                    <span>Ngày đăng ký</span>
-                                    <strong>
-                                        {formatDate(profile.createdAt)}
-                                    </strong>
-                                </div>
+                                <InfoItem
+                                    label="Email tài khoản"
+                                    value={profile.accountEmail}
+                                />
+
+                                <InfoItem
+                                    label="Ngày đăng ký"
+                                    value={formatDate(profile.createdAt)}
+                                />
 
                                 {isBusiness ? (
                                     <>
-                                        <div className="mb-info-item">
-                                            <span>Người đại diện</span>
-                                            <strong>
-                                                {displayValue(profile.fullname)}
-                                            </strong>
-                                        </div>
+                                        <InfoItem
+                                            label="Người đại diện"
+                                            value={profile.fullname}
+                                        />
 
-                                        <div className="mb-info-item">
-                                            <span>Địa chỉ</span>
-                                            <strong>
-                                                {displayValue(profile.address)}
-                                            </strong>
-                                        </div>
+                                        <InfoItem
+                                            label="Địa chỉ"
+                                            value={profile.address}
+                                        />
 
-                                        <div className="mb-info-item">
-                                            <span>Trạng thái kinh doanh</span>
-                                            <strong>
-                                                {displayValue(profile.openStatus)}
-                                            </strong>
-                                        </div>
 
-                                        <div className="mb-info-item">
-                                            <span>Mã số giấy tờ</span>
-                                            <strong>
-                                                {displayValue(profile.citizenId)}
-                                            </strong>
-                                        </div>
+                                        <InfoItem
+                                            label="Số CCCD"
+                                            value={profile.citizenId}
+                                        />
+
+                                        <InfoItem
+                                            label="Mã hồ sơ quán"
+                                            value={profile.businessId}
+                                        />
                                     </>
                                 ) : (
                                     <>
-                                        <div className="mb-info-item">
-                                            <span>Số CCCD</span>
-                                            <strong>
-                                                {displayValue(profile.citizenId)}
-                                            </strong>
-                                        </div>
+                                        <InfoItem
+                                            label="Số CCCD"
+                                            value={profile.citizenId}
+                                        />
 
-                                        <div className="mb-info-item">
-                                            <span>Loại phương tiện</span>
-                                            <strong>
-                                                {displayValue(profile.vehicleType)}
-                                            </strong>
-                                        </div>
+                                        <InfoItem
+                                            label="Loại phương tiện"
+                                            value={profile.vehicleType}
+                                        />
 
-                                        <div className="mb-info-item">
-                                            <span>Biển số xe</span>
-                                            <strong>
-                                                {displayValue(profile.licensePlate)}
-                                            </strong>
-                                        </div>
+                                        <InfoItem
+                                            label="Biển số xe"
+                                            value={profile.licensePlate}
+                                        />
+
+                                        <InfoItem
+                                            label="Mã hồ sơ shipper"
+                                            value={profile.shipperId}
+                                        />
                                     </>
                                 )}
                             </div>
 
+                            {/* ĐỊA CHỈ BẢN ĐỒ */}
                             {isBusiness && profile.addressLink && (
                                 <a
                                     href={profile.addressLink}
@@ -517,35 +830,81 @@ function ProfileModeration() {
                                 </a>
                             )}
 
-                            {isBusiness && profile.introduce && (
+                            {/* GIỚI THIỆU QUÁN */}
+                            {isBusiness && (
                                 <div className="mb-introduce">
                                     <span>Giới thiệu</span>
-                                    <p>{profile.introduce}</p>
+
+                                    <p>
+                                        {displayValue(profile.introduce)}
+                                    </p>
+                                </div>
+                            )}
+
+                            {/* THÔNG TIN PHƯƠNG TIỆN SHIPPER */}
+                            {!isBusiness && (
+                                <div className="mb-introduce">
+                                    <span>Thông tin phương tiện</span>
+
+                                    <p>
+                                        Loại phương tiện:{" "}
+                                        {displayValue(profile.vehicleType)}
+                                    </p>
+
+                                    <p>
+                                        Biển số xe:{" "}
+                                        {displayValue(profile.licensePlate)}
+                                    </p>
                                 </div>
                             )}
                         </div>
 
-                        {/* HÌNH ẢNH GIẤY TỜ */}
+                        {/* =================================
+                            2. LOẠI HÌNH KINH DOANH
+                        ================================= */}
+
+                        {isBusiness && (
+                            <div className="mb-detail-section">
+                                <h4>Loại hình kinh doanh</h4>
+
+                                <BusinessTypeList
+                                    types={
+                                        profile.businessTypes ||
+                                        profile.businessTypesList ||
+                                        []
+                                    }
+                                />
+                            </div>
+                        )}
+
+                        {/* =================================
+                            3. HÌNH ẢNH HỒ SƠ XÁC MINH
+                        ================================= */}
+
                         <div className="mb-detail-section">
-                            <h4>Hình ảnh giấy tờ xác minh</h4>
+                            <h4>Hình ảnh hồ sơ xác minh</h4>
 
                             <div className="mb-document-grid">
                                 {isBusiness ? (
                                     <>
                                         <DocumentItem
+                                            title="Ảnh đại diện quán"
+                                            image={profile.imageBusiness}
+                                        />
+
+                                        <DocumentItem
+                                            title="Giấy phép kinh doanh"
+                                            image={profile.businessLicenseImage}
+                                        />
+
+                                        <DocumentItem
                                             title="CCCD mặt trước"
-                                            image={
-                                                profile.imageCitizenBefore ||
-                                                profile.imageCitizenIdBefore
-                                            }
+                                            image={profile.imageCitizenBefore}
                                         />
 
                                         <DocumentItem
                                             title="CCCD mặt sau"
-                                            image={
-                                                profile.imageCitizenAfter ||
-                                                profile.imageCitizenIdAfter
-                                            }
+                                            image={profile.imageCitizenAfter}
                                         />
                                     </>
                                 ) : (
@@ -569,7 +928,42 @@ function ProfileModeration() {
                             </div>
                         </div>
 
-                        {/* FORM TỪ CHỐI */}
+                        {/* =================================
+                            4. TÀI KHOẢN NGÂN HÀNG
+                        ================================= */}
+
+                        {isBusiness && (
+                            <div className="mb-detail-section">
+                                <h4>Thông tin tài khoản ngân hàng</h4>
+
+                                <PaymentAccountList
+                                    profile={profile}
+                                />
+                            </div>
+                        )}
+
+                        {/* =================================
+                            5. ẢNH THƯ VIỆN QUÁN
+                        ================================= */}
+
+                        {isBusiness && (
+                            <div className="mb-detail-section">
+                                <h4>Hình ảnh thư viện quán</h4>
+
+                                <BusinessGallery
+                                    images={
+                                        profile.images ||
+                                        profile.businessImages ||
+                                        []
+                                    }
+                                />
+                            </div>
+                        )}
+
+                        {/* =================================
+                            6. LÝ DO TỪ CHỐI
+                        ================================= */}
+
                         {showRejectForm && (
                             <div className="mb-reject-section">
                                 <h4>Lý do từ chối hồ sơ</h4>
@@ -577,7 +971,9 @@ function ProfileModeration() {
                                 <textarea
                                     value={rejectionReason}
                                     onChange={(event) =>
-                                        setRejectionReason(event.target.value)
+                                        setRejectionReason(
+                                            event.target.value
+                                        )
                                     }
                                     placeholder="Nhập lý do từ chối hồ sơ..."
                                     rows={4}
@@ -592,7 +988,7 @@ function ProfileModeration() {
                         )}
                     </div>
 
-                    {/* NÚT XỬ LÝ */}
+                    {/* FOOTER */}
                     <div className="mb-modal-footer">
                         <button
                             type="button"
@@ -618,11 +1014,18 @@ function ProfileModeration() {
                         <button
                             type="button"
                             className="mb-approve-btn"
-                            onClick={() => handleReview("approved")}
-                            disabled={processing || showRejectForm}
+                            onClick={() =>
+                                handleReview("approved")
+                            }
+                            disabled={
+                                processing || showRejectForm
+                            }
                         >
                             <FaCheck />
-                            {processing ? "Đang xử lý..." : "Duyệt hồ sơ"}
+
+                            {processing
+                                ? "Đang xử lý..."
+                                : "Duyệt hồ sơ"}
                         </button>
                     </div>
                 </div>
@@ -630,16 +1033,17 @@ function ProfileModeration() {
         );
     };
 
+    // =================================================
+    // GIAO DIỆN CHÍNH
+    // =================================================
+
     return (
         <div className="manage-business">
+
             {/* TIÊU ĐỀ */}
             <div className="mb-page-header">
                 <div>
                     <h2>Kiểm duyệt hồ sơ</h2>
-                    <p>
-                        Quản lý và xét duyệt hồ sơ đăng ký của quán
-                        và người giao hàng.
-                    </p>
                 </div>
 
                 <button
@@ -648,17 +1052,24 @@ function ProfileModeration() {
                     onClick={fetchPendingProfiles}
                     disabled={loading}
                 >
-                    <FaSyncAlt className={loading ? "mb-spinning" : ""} />
+                    <FaSyncAlt
+                        className={
+                            loading ? "mb-spinning" : ""
+                        }
+                    />
                     Làm mới
                 </button>
             </div>
-
 
             {/* TAB */}
             <div className="mb-tabs">
                 <button
                     type="button"
-                    className={activeTab === "business" ? "mb-tab active" : "mb-tab"}
+                    className={
+                        activeTab === "business"
+                            ? "mb-tab active"
+                            : "mb-tab"
+                    }
                     onClick={() => {
                         setActiveTab("business");
                         setSearchTerm("");
@@ -671,7 +1082,11 @@ function ProfileModeration() {
 
                 <button
                     type="button"
-                    className={activeTab === "shipper" ? "mb-tab active" : "mb-tab"}
+                    className={
+                        activeTab === "shipper"
+                            ? "mb-tab active"
+                            : "mb-tab"
+                    }
                     onClick={() => {
                         setActiveTab("shipper");
                         setSearchTerm("");
@@ -742,52 +1157,69 @@ function ProfileModeration() {
 
                             <tbody>
                                 {filteredBusinesses.length > 0 ? (
-                                    filteredBusinesses.map((business, index) => (
-                                        <tr key={business.businessId || index}>
-                                            <td>{index + 1}</td>
+                                    filteredBusinesses.map(
+                                        (business, index) => (
+                                            <tr
+                                                key={
+                                                    business.businessId ||
+                                                    index
+                                                }
+                                            >
+                                                <td>{index + 1}</td>
 
-                                            <td>
-                                                <strong>
-                                                    {getBusinessName(business)}
-                                                </strong>
-                                            </td>
+                                                <td>
+                                                    <strong>
+                                                        {getBusinessName(business)}
+                                                    </strong>
+                                                </td>
 
-                                            <td>
-                                                {displayValue(business.fullname)}
-                                            </td>
+                                                <td>
+                                                    {displayValue(
+                                                        business.fullname
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                {displayValue(business.phone)}
-                                            </td>
+                                                <td>
+                                                    {displayValue(
+                                                        business.phone
+                                                    )}
+                                                </td>
 
-                                            <td className="mb-address-cell">
-                                                {displayValue(business.address)}
-                                            </td>
+                                                <td className="mb-address-cell">
+                                                    {displayValue(
+                                                        business.address
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                {formatDate(business.createdAt)}
-                                            </td>
+                                                <td>
+                                                    {formatDate(
+                                                        business.createdAt
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                <span className="mb-status pending">
-                                                    Chờ duyệt
-                                                </span>
-                                            </td>
+                                                <td>
+                                                    <span className="mb-status pending">
+                                                        Chờ duyệt
+                                                    </span>
+                                                </td>
 
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    className="mb-view-btn"
-                                                    onClick={() =>
-                                                        openBusinessDetail(business)
-                                                    }
-                                                >
-                                                    <FaEye />
-                                                    Chi tiết
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))
+                                                <td>
+                                                    <button
+                                                        type="button"
+                                                        className="mb-view-btn"
+                                                        onClick={() =>
+                                                            openBusinessDetail(
+                                                                business
+                                                            )
+                                                        }
+                                                    >
+                                                        <FaEye />
+                                                        Chi tiết
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        )
+                                    )
                                 ) : (
                                     <tr>
                                         <td colSpan="8">
@@ -819,56 +1251,75 @@ function ProfileModeration() {
 
                             <tbody>
                                 {filteredShippers.length > 0 ? (
-                                    filteredShippers.map((shipper, index) => (
-                                        <tr key={shipper.shipperId || index}>
-                                            <td>{index + 1}</td>
+                                    filteredShippers.map(
+                                        (shipper, index) => (
+                                            <tr
+                                                key={
+                                                    shipper.shipperId ||
+                                                    index
+                                                }
+                                            >
+                                                <td>{index + 1}</td>
 
-                                            <td>
-                                                <strong>
-                                                    {getShipperName(shipper)}
-                                                </strong>
-                                            </td>
+                                                <td>
+                                                    <strong>
+                                                        {getShipperName(shipper)}
+                                                    </strong>
+                                                </td>
 
-                                            <td>
-                                                {displayValue(shipper.phone)}
-                                            </td>
+                                                <td>
+                                                    {displayValue(
+                                                        shipper.phone
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                {displayValue(shipper.citizenId)}
-                                            </td>
+                                                <td>
+                                                    {displayValue(
+                                                        shipper.citizenId
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                {displayValue(shipper.vehicleType)}
-                                            </td>
+                                                <td>
+                                                    {displayValue(
+                                                        shipper.vehicleType
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                {displayValue(shipper.licensePlate)}
-                                            </td>
+                                                <td>
+                                                    {displayValue(
+                                                        shipper.licensePlate
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                {formatDate(shipper.createdAt)}
-                                            </td>
+                                                <td>
+                                                    {formatDate(
+                                                        shipper.createdAt
+                                                    )}
+                                                </td>
 
-                                            <td>
-                                                <span className="mb-status pending">
-                                                    Chờ duyệt
-                                                </span>
-                                            </td>
+                                                <td>
+                                                    <span className="mb-status pending">
+                                                        Chờ duyệt
+                                                    </span>
+                                                </td>
 
-                                            <td>
-                                                <button
-                                                    type="button"
-                                                    className="mb-view-btn"
-                                                    onClick={() =>
-                                                        openShipperDetail(shipper)
-                                                    }
-                                                >
-                                                    <FaEye />
-                                                    Chi tiết
-                                                </button>
-                                            </td>
-                                        </tr>
-                                    ))
+                                                <td>
+                                                    <button
+                                                        type="button"
+                                                        className="mb-view-btn"
+                                                        onClick={() =>
+                                                            openShipperDetail(
+                                                                shipper
+                                                            )
+                                                        }
+                                                    >
+                                                        <FaEye />
+                                                        Chi tiết
+                                                    </button>
+                                                </td>
+                                            </tr>
+                                        )
+                                    )
                                 ) : (
                                     <tr>
                                         <td colSpan="9">

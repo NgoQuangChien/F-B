@@ -1,47 +1,34 @@
-/* =========================================
-   THÔNG TIN QUÁN - RESPONSIVE LAYOUT
-========================================= */
-
-.info-businesses,
-.info-businesses * {
-    box-sizing: border-box;
-}
 
 .info-businesses {
     width: 100%;
     min-width: 0;
     min-height: 100vh;
-    padding: 28px clamp(14px, 3vw, 32px);
+    padding: 25px clamp(15px, 2.2vw, 20px);
     overflow-x: clip;
-    background: #f5f6f8;
+    background: #ffffff;
     color: #292929;
-    font-family: inherit;
-}
-
-.info-businesses button,
-.info-businesses input,
-.info-businesses textarea,
-.info-businesses select {
-    font: inherit;
+    box-sizing: border-box;
 }
 
 .info-businesses button {
-    transition: background .2s ease, color .2s ease, border-color .2s ease,
-        box-shadow .2s ease, transform .2s ease;
+    transition: background .2s ease, color .2s ease,
+    border-color .2s ease, box-shadow .2s ease,
+    transform .2s ease;
 }
-
 .info-businesses-header,
 .info-businesses-content {
     width: 100%;
     max-width: 1120px;
     margin-right: auto;
     margin-left: auto;
+    box-sizing: border-box;
 }
-
+/* =========================================
+   HEADER
+========================================= */
 .info-businesses-header {
     margin-bottom: 24px;
 }
-
 .info-businesses-header h1 {
     margin: 0 0 7px;
     color: #252525;
@@ -49,32 +36,30 @@
     font-weight: 750;
     line-height: 1.3;
 }
-
 .info-businesses-header p {
     margin: 0;
     color: #858585;
     font-size: 13px;
     line-height: 1.6;
 }
-
 .info-businesses-content {
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
-
+/* =========================================
+   SECTION
+========================================= */
 .info-section {
     width: 100%;
-    min-width: 0;
     padding: clamp(16px, 2.2vw, 25px);
     overflow: visible;
     border: 1px solid #e9ebef;
     border-radius: 13px;
     background: #fff;
     box-shadow: 0 3px 12px rgba(25, 35, 50, .035);
+    box-sizing: border-box;
 }
-
-/* Tiêu đề section */
 .info-section-title {
     display: flex;
     align-items: center;
@@ -85,23 +70,18 @@
     padding-bottom: 17px;
     border-bottom: 1px solid #eff0f2;
 }
-
 .info-section-title > svg {
-    flex: 0 0 40px;
-    width: 40px;
-    height: 40px;
-    padding: 11px;
+    width: 20px;
+    height: 20px;
     border-radius: 10px;
     background: #fff1eb;
     color: #e85d2a;
     font-size: 18px;
 }
-
 .info-section-title > div {
     flex: 1 1 180px;
     min-width: 0;
 }
-
 .info-section-title h3 {
     margin: 0 0 5px;
     color: #292929;
@@ -109,7 +89,6 @@
     font-weight: 700;
     line-height: 1.4;
 }
-
 .info-section-title p {
     margin: 0;
     color: #888;
@@ -117,7 +96,6 @@
     line-height: 1.55;
     overflow-wrap: anywhere;
 }
-
 .section-header-actions {
     display: flex;
     align-items: center;
@@ -126,7 +104,6 @@
     gap: 10px;
     margin-left: auto;
 }
-
 .section-saved {
     display: inline-flex;
     align-items: center;
@@ -136,7 +113,6 @@
     font-weight: 600;
     white-space: nowrap;
 }
-
 .section-edit-btn,
 .section-save-btn,
 .section-cancel-btn {
@@ -152,18 +128,15 @@
     cursor: pointer;
     white-space: nowrap;
 }
-
 .section-edit-btn {
     border: 1px solid #e85d2a;
     background: #fff;
     color: #df5728;
 }
-
 .section-edit-btn:hover {
     background: #e85d2a;
     color: #fff;
 }
-
 .section-actions {
     display: flex;
     align-items: center;
@@ -175,29 +148,26 @@
     padding-top: 17px;
     border-top: 1px solid #eff0f2;
 }
-
 .section-save-btn {
     border: 1px solid #e85d2a;
     background: #e85d2a;
     color: #fff;
 }
-
 .section-save-btn:hover {
     border-color: #cf4c1c;
     background: #cf4c1c;
 }
-
 .section-cancel-btn {
     border: 1px solid #ddd;
     background: #fff;
     color: #666;
 }
-
 .section-cancel-btn:hover {
     background: #f5f5f5;
 }
-
-/* Form thông tin cơ bản */
+/* =========================================
+   THÔNG TIN CƠ BẢN
+========================================= */
 .profile-fields {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -205,24 +175,21 @@
     width: 100%;
     min-width: 0;
 }
-
 .form-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
     min-width: 0;
 }
-
-.form-group label,
-.other-type-wrapper label {
+.form-group label {
     color: #444;
     font-size: 13px;
     font-weight: 650;
 }
 
+
 .profile-fields input,
 .profile-fields textarea,
-.other-type-input,
 .service-create-form input,
 .service-create-form select,
 .resource-create-form input {
@@ -239,49 +206,37 @@
     font-size: 13px;
     transition: border-color .2s, box-shadow .2s;
 }
-
 .profile-fields input:focus,
 .profile-fields textarea:focus,
-.other-type-input:focus,
 .service-create-form input:focus,
 .service-create-form select:focus,
 .resource-create-form input:focus {
     border-color: #e85d2a;
     box-shadow: 0 0 0 3px rgba(232, 93, 42, .09);
 }
-
 .profile-fields textarea {
     min-height: 105px;
     resize: vertical;
     line-height: 1.6;
 }
-
-.profile-fields .form-group p,
-.profile-coordinates .form-group p {
+.profile-fields .form-group p {
     min-height: 41px;
     margin: 0;
     padding: 11px 12px;
     border-radius: 7px;
-    background: #f7f8fa;
+    border: 1px solid #dfe1e5;
+    background: #ffffff;
     color: #555;
     font-size: 13px;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
-
 .profile-fields > .form-group:last-child {
     grid-column: 1 / -1;
 }
-
-.profile-coordinates {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 15px;
-    min-width: 0;
-}
-
-/* Ảnh đại diện */
+/* =========================================
+   ẢNH ĐẠI DIỆN
+========================================= */
 .business-avatar-upload {
     display: flex;
     align-items: center;
@@ -290,7 +245,6 @@
     width: 100%;
     min-width: 0;
 }
-
 .business-avatar-preview {
     display: flex;
     flex: 0 0 125px;
@@ -305,15 +259,12 @@
     color: #aaa;
     font-size: 35px;
 }
-
-.business-avatar-preview img,
-.business-card-image img {
+.business-avatar-preview img {
     display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
 }
-
 .avatar-upload-content {
     display: flex;
     flex-direction: column;
@@ -321,7 +272,6 @@
     gap: 10px;
     min-width: 0;
 }
-
 .upload-btn {
     position: relative;
     min-height: 38px;
@@ -337,18 +287,15 @@
     font-weight: 650;
     cursor: pointer;
 }
-
 .upload-btn:hover {
     background: #ffe3d7;
 }
-
 .avatar-upload-content p {
     margin: 0;
     color: #999;
     font-size: 12px;
     line-height: 1.5;
 }
-
 .remove-avatar-btn {
     padding: 5px 0;
     display: inline-flex;
@@ -360,51 +307,12 @@
     font-size: 12px;
     cursor: pointer;
 }
-
 .remove-avatar-btn:hover {
     color: #b52b27;
 }
-
-.business-card-preview {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 100%;
-    max-width: 310px;
-    margin-top: 24px;
-    padding: 14px;
-    border: 1px solid #eceef1;
-    border-radius: 10px;
-    background: #fff;
-}
-
-.business-card-preview > span,
-.business-card-preview small {
-    color: #888;
-    font-size: 11px;
-    line-height: 1.5;
-}
-
-.business-card-preview strong {
-    color: #333;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-.business-card-image {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 100%;
-    height: 150px;
-    overflow: hidden;
-    border-radius: 8px;
-    background: #f3f4f6;
-    color: #aaa;
-    font-size: 32px;
-}
-
-/* Thư viện ảnh */
+/* =========================================
+   THƯ VIỆN ẢNH
+========================================= */
 .business-gallery {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(min(145px, 100%), 1fr));
@@ -412,7 +320,6 @@
     width: 100%;
     margin-top: 8px;
 }
-
 .gallery-item,
 .gallery-add {
     position: relative;
@@ -422,11 +329,9 @@
     overflow: hidden;
     border-radius: 9px;
 }
-
 .gallery-item {
     background: #f3f4f6;
 }
-
 .gallery-item img {
     display: block;
     width: 100%;
@@ -434,11 +339,9 @@
     object-fit: cover;
     transition: transform .25s;
 }
-
 .gallery-item:hover img {
     transform: scale(1.04);
 }
-
 .gallery-item > button {
     position: absolute;
     top: 8px;
@@ -454,11 +357,9 @@
     color: #fff;
     cursor: pointer;
 }
-
 .gallery-item > button:hover {
     background: #d9534f;
 }
-
 .gallery-add {
     display: flex;
     flex-direction: column;
@@ -471,18 +372,15 @@
     font-size: 12px;
     cursor: pointer;
 }
-
 .gallery-add:hover {
     border-color: #e85d2a;
     background: #fff8f4;
     color: #e85d2a;
 }
-
 .gallery-add svg {
     color: #e85d2a;
     font-size: 22px;
 }
-
 .business-gallery > p {
     grid-column: 1 / -1;
     margin: 0;
@@ -490,55 +388,62 @@
     color: #999;
     font-size: 13px;
 }
-
-/* Giờ hoạt động */
+/* =========================================
+   GIỜ HOẠT ĐỘNG
+========================================= */
 .business-hours {
     display: flex;
     flex-direction: column;
     width: 100%;
     min-width: 0;
 }
-
 .business-hour-row {
     display: grid;
-    grid-template-columns: 125px 110px minmax(0, 1fr);
-    align-items: center;
-    gap: 14px;
+    grid-template-columns: 110px minmax(0, 1fr);
+    align-items: start;
+    gap: 15px;
     width: 100%;
     min-width: 0;
-    min-height: 58px;
-    padding: 12px 5px;
+    padding: 15px 5px;
     border-bottom: 1px solid #f0f0f0;
-    font-size: 13px;
 }
-
 .business-hour-row:last-child {
     border-bottom: 0;
 }
-
 .business-day {
+    padding-top: 12px;
     color: #333;
+    font-size: 13px;
     font-weight: 650;
 }
-
-.business-hour-row > span {
-    color: #666;
-    overflow-wrap: anywhere;
+.business-day-shifts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    min-width: 0;
 }
-
-.business-open-checkbox {
-    display: inline-flex;
+.business-shift {
+    display: flex;
     align-items: center;
-    gap: 7px;
+    flex-wrap: wrap;
+    gap: 15px;
+    min-width: 0;
+    padding: 11px 13px;
+    border: 1px solid #eceef1;
+    border-radius: 8px;
+    background: #fafbfc;
+}
+.business-shift-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 125px;
     color: #555;
     font-size: 12px;
+    font-weight: 650;
     cursor: pointer;
-    white-space: nowrap;
 }
-
-.business-open-checkbox input,
-.business-type-item input,
-.service-resource-checkbox input {
+.business-shift-title input {
     flex: 0 0 15px;
     width: 15px;
     height: 15px;
@@ -546,7 +451,6 @@
     accent-color: #e85d2a;
     cursor: pointer;
 }
-
 .business-time-inputs {
     display: flex;
     align-items: center;
@@ -554,98 +458,55 @@
     gap: 9px;
     min-width: 0;
 }
-
 .business-time-inputs input {
     width: 118px;
     min-width: 0;
-    min-height: 36px;
+    height: 20px;
     padding: 7px 9px;
     border: 1px solid #dedfe3;
     border-radius: 6px;
     outline: none;
+    background: #fff;
     color: #444;
     font-size: 12px;
+    transition: border-color .2s, box-shadow .2s;
 }
-
 .business-time-inputs input:focus {
     border-color: #e85d2a;
+    box-shadow: 0 0 0 3px rgba(232, 93, 42, .08);
 }
-
+.business-time-inputs input:disabled {
+    background: #f1f2f4;
+    color: #999;
+    cursor: not-allowed;
+}
 .business-time-inputs span {
     color: #888;
     font-size: 12px;
 }
-
 .closed-label {
-    color: #d9534f;
+    color: #999;
     font-size: 12px;
 }
-
-/* Loại hình kinh doanh */
-.business-types {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    width: 100%;
-    min-width: 0;
-}
-
-.business-type-item {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    min-width: 0;
-    min-height: 43px;
-    padding: 10px 12px;
-    border: 1px solid #eceef1;
-    border-radius: 7px;
-    background: #fff;
-    color: #555;
-    font-size: 13px;
-    cursor: pointer;
-    overflow-wrap: anywhere;
-    transition: background .2s, border-color .2s, color .2s;
-}
-
-.business-type-item:has(input:checked) {
-    border-color: #f0b49e;
-    background: #fff7f3;
-    color: #c94e24;
-}
-
-.business-type-item input:disabled {
-    cursor: default;
-}
-
-.other-type-wrapper {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    width: 100%;
-    max-width: 450px;
-    margin-top: 18px;
-}
-
-.other-type-input {
-    width: 100%;
-}
-
+/* =========================================
+   NỘI DUNG CHUNG
+========================================= */
 .info-section > p {
     color: #777;
     font-size: 13px;
     overflow-wrap: anywhere;
 }
-
-/* Form tạo dịch vụ */
+/* =========================================
+   FORM TẠO DỊCH VỤ
+========================================= */
 .service-create-form {
     width: 100%;
     min-width: 0;
     padding: 20px;
     border: 1px solid #eceef1;
     border-radius: 10px;
-    background: #fafbfc;
+    background: #ffffff;
 }
-
 .service-form-row {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(220px, .65fr);
@@ -653,16 +514,13 @@
     width: 100%;
     min-width: 0;
 }
-
 .service-create-form .form-group {
     margin-bottom: 4px;
 }
-
 .service-create-form input,
 .service-create-form select {
     width: 100%;
 }
-
 .service-resource-checkbox {
     display: flex;
     align-items: center;
@@ -673,7 +531,14 @@
     font-size: 12px;
     cursor: pointer;
 }
-
+.service-resource-checkbox input {
+    flex: 0 0 15px;
+    width: 15px;
+    height: 15px;
+    margin: 0;
+    accent-color: #e85d2a;
+    cursor: pointer;
+}
 .service-add-btn {
     display: inline-flex;
     align-items: center;
@@ -689,12 +554,12 @@
     font-weight: 650;
     cursor: pointer;
 }
-
 .service-add-btn:hover {
     background: #cf4c1c;
 }
-
-/* Danh sách dịch vụ */
+/* =========================================
+   DANH SÁCH DỊCH VỤ
+========================================= */
 .business-services-list {
     display: flex;
     flex-direction: column;
@@ -703,7 +568,6 @@
     min-width: 0;
     margin-top: 18px;
 }
-
 .business-service-card {
     width: 100%;
     min-width: 0;
@@ -712,7 +576,6 @@
     border-radius: 9px;
     background: #fff;
 }
-
 .business-service-header {
     display: flex;
     align-items: center;
@@ -721,7 +584,6 @@
     width: 100%;
     min-width: 0;
 }
-
 .service-info {
     display: flex;
     flex: 1 1 auto;
@@ -730,17 +592,14 @@
     min-width: 0;
     overflow-wrap: anywhere;
 }
-
 .service-info strong {
     color: #333;
     font-size: 14px;
 }
-
 .service-info small {
     color: #888;
     font-size: 12px;
 }
-
 .service-actions {
     display: flex;
     align-items: center;
@@ -748,7 +607,6 @@
     flex-wrap: wrap;
     gap: 8px;
 }
-
 .service-actions button,
 .resource-create-form button {
     display: inline-flex;
@@ -764,23 +622,21 @@
     font-size: 12px;
     cursor: pointer;
 }
-
 .service-actions button:hover {
     border-color: #e85d2a;
     color: #e85d2a;
 }
-
 .service-actions .delete-btn {
     width: 35px;
     color: #d9534f;
 }
-
 .service-actions .delete-btn:hover {
     border-color: #d9534f;
     background: #fff4f3;
 }
-
-/* Tài nguyên dịch vụ */
+/* =========================================
+   TÀI NGUYÊN DỊCH VỤ
+========================================= */
 .service-resources {
     width: 100%;
     min-width: 0;
@@ -788,7 +644,6 @@
     padding-top: 14px;
     border-top: 1px solid #eee;
 }
-
 .resource-tags {
     display: flex;
     align-items: center;
@@ -797,7 +652,6 @@
     width: 100%;
     min-width: 0;
 }
-
 .resource-tag {
     display: inline-flex;
     align-items: center;
@@ -811,7 +665,6 @@
     font-size: 12px;
     overflow-wrap: anywhere;
 }
-
 .resource-tag button {
     display: inline-flex;
     align-items: center;
@@ -823,16 +676,13 @@
     color: #bd4d27;
     cursor: pointer;
 }
-
 .resource-tag button:hover {
     color: #a52d13;
 }
-
 .resource-tags > small {
     color: #999;
     font-size: 12px;
 }
-
 .resource-create-form {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 140px auto;
@@ -841,12 +691,10 @@
     min-width: 0;
     margin-top: 15px;
 }
-
 .resource-create-form input {
     width: 100%;
     min-width: 0;
 }
-
 .resource-create-form button {
     padding: 8px 13px;
     border-color: #e85d2a;
@@ -854,11 +702,9 @@
     color: #fff;
     font-weight: 650;
 }
-
 .resource-create-form button:hover {
     background: #cf4c1c;
 }
-
 .empty-services {
     padding: 30px 15px;
     border: 1px dashed #ddd;
@@ -867,7 +713,6 @@
     text-align: center;
     font-size: 13px;
 }
-
 /* =========================================
    TABLET
 ========================================= */
@@ -875,30 +720,24 @@
     .info-businesses {
         padding: 22px 18px;
     }
-
     .info-section {
         padding: 20px;
     }
-
-    .business-types {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .business-hour-row {
-        grid-template-columns: 100px 95px minmax(0, 1fr);
-        gap: 10px;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 12px;
     }
-
+    .business-shift-title {
+        flex-basis: 110px;
+    }
     .resource-create-form {
         grid-template-columns: minmax(0, 1fr) 125px;
     }
-
     .resource-create-form button {
         grid-column: 1 / -1;
         justify-self: start;
     }
 }
-
 /* =========================================
    MOBILE
 ========================================= */
@@ -906,136 +745,2118 @@
     .info-businesses {
         padding: 14px 11px;
     }
-
     .info-businesses-header {
         margin-bottom: 17px;
     }
-
     .info-section {
         padding: 16px 14px;
         border-radius: 10px;
     }
-
     .info-section-title {
         align-items: flex-start;
         flex-wrap: wrap;
         gap: 10px;
         margin-bottom: 17px;
     }
-
     .info-section-title > svg {
         flex-basis: 36px;
         width: 36px;
         height: 36px;
         padding: 10px;
     }
-
     .info-section-title > div {
         flex: 1 1 calc(100% - 50px);
         min-width: 0;
     }
-
     .section-header-actions {
         justify-content: flex-end;
         width: 100%;
         margin-left: 0;
     }
-
     .profile-fields {
         grid-template-columns: minmax(0, 1fr);
         gap: 15px;
     }
-
-    .profile-fields > .form-group:last-child,
-    .profile-coordinates {
+    .profile-fields > .form-group:last-child {
         grid-column: auto;
     }
-
-    .profile-coordinates {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .business-hour-row {
         grid-template-columns: minmax(0, 1fr);
         gap: 9px;
-        padding: 14px 4px;
+        padding: 13px 4px;
     }
-
+    .business-day {
+        padding-top: 0;
+    }
+    .business-shift {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+        padding: 12px;
+    }
+    .business-shift-title {
+        flex-basis: auto;
+    }
     .business-time-inputs {
+        width: 100%;
         gap: 8px;
     }
-
     .business-time-inputs input {
         width: min(115px, 40%);
     }
-
-    .business-types {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 9px;
-    }
-
     .service-form-row,
     .resource-create-form {
         grid-template-columns: minmax(0, 1fr);
     }
-
     .resource-create-form button {
         grid-column: auto;
         justify-self: stretch;
     }
-
     .business-service-header {
         align-items: flex-start;
         flex-direction: column;
     }
-
     .service-actions {
         width: 100%;
     }
-
     .business-avatar-upload {
         align-items: flex-start;
         gap: 15px;
     }
-
     .business-gallery {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 10px;
     }
-
     .section-actions {
         gap: 8px;
     }
-
     .section-actions button {
         flex: 1 1 auto;
     }
 }
-
+/* =========================================
+   SMALL MOBILE
+========================================= */
 @media (max-width: 380px) {
     .info-section {
         padding: 13px 11px;
     }
-
-    .business-types {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
     .business-avatar-preview {
         flex-basis: 100px;
         width: 100px;
         height: 100px;
     }
-
     .section-actions {
         flex-direction: column-reverse;
     }
-
     .section-actions button {
         width: 100%;
     }
-
     .section-header-actions {
         justify-content: flex-start;
+    }
+}
+/* =====================================================
+   DỊCH VỤ & TÀI NGUYÊN - BỐ CỤC QUẢN LÝ MỚI
+===================================================== */
+.services-management-section .service-create-form {
+    margin-bottom: 24px;
+    padding: 20px;
+    border: 1px solid #f0d8ce;
+    background: #f9f9f9;
+}
+.services-management-section .management-subheading,
+.services-management-section .management-list-heading,
+.services-management-section .resource-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+}
+.services-management-section .management-subheading {
+    margin-bottom: 16px;
+}
+.services-management-section .management-subheading h4,
+.services-management-section .management-list-heading h4 {
+    margin: 0 0 4px;
+    color: #30343b;
+    font-size: 15px;
+    font-weight: 750;
+}
+.services-management-section .management-subheading p,
+.services-management-section .management-list-heading p,
+.services-management-section .resource-section-heading p {
+    margin: 0;
+    color: #858b95;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.services-management-section .service-form-row {
+    grid-template-columns: minmax(0, 1.3fr) minmax(220px, .7fr);
+}
+.services-management-section .service-options-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    margin: 16px 0 8px;
+}
+.services-management-section .service-options-row .service-resource-checkbox {
+    margin: 0;
+}
+.services-management-section .management-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 16px;
+}
+.services-management-section .management-list-heading {
+    margin: 6px 0 13px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eceef1;
+}
+.services-management-section .editing-hint {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #fff1eb;
+    color: #bd4d27;
+    font-size: 11px;
+    font-weight: 650;
+}
+.services-management-section .business-services-list {
+    margin-top: 0;
+    gap: 16px;
+}
+.services-management-section .business-service-card {
+    padding: 18px;
+    border: 1px solid #e7e9ed;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(25,35,50,.025);
+}
+.services-management-section .business-service-header {
+    align-items: flex-start;
+}
+.services-management-section .service-index {
+    display: flex;
+    flex: 0 0 36px;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    background: #fff1eb;
+    color: #c34b25;
+    font-size: 12px;
+    font-weight: 800;
+}
+.services-management-section .service-info {
+    gap: 10px;
+}
+.services-management-section .service-info > strong {
+    font-size: 15px;
+}
+.services-management-section .service-info > small {
+    line-height: 1.5;
+}
+.services-management-section .service-info .form-group {
+    gap: 6px;
+}
+.services-management-section .service-info input,
+.services-management-section .service-info textarea,
+.services-management-section .service-info select,
+.services-management-section .resource-editor input,
+.services-management-section .resource-editor select {
+    width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 10px;
+    border: 1px solid #dfe2e7;
+    border-radius: 7px;
+    background: #fff;
+    color: #333;
+    outline: none;
+    font-size: 13px;
+}
+
+.services-management-section .service-info textarea {
+    resize: vertical;
+}
+.services-management-section .service-info input:focus,
+.services-management-section .service-info textarea:focus,
+.services-management-section .service-info select:focus,
+.services-management-section .resource-editor input:focus,
+.services-management-section .resource-editor select:focus {
+    border-color: #e85d2a;
+    box-shadow: 0 0 0 3px rgba(232,93,42,.08);
+}
+.services-management-section .service-options-row.compact {
+    margin: 2px 0 0;
+    gap: 10px 18px;
+}
+.services-management-section .service-options-row.compact label {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #59616c;
+    font-size: 12px;
+}
+.services-management-section .service-options-row.compact input {
+    width: 15px;
+    min-height: auto;
+    height: 15px;
+    accent-color: #e85d2a;
+}
+.services-management-section .service-meta-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 3px;
+}
+.services-management-section .service-meta-list span,
+.services-management-section .resource-details span {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f4f6f8;
+    color: #69717c;
+    font-size: 11px;
+}
+.services-management-section .service-actions {
+    justify-content: flex-end;
+    min-width: 150px;
+}
+.services-management-section .service-actions button,
+.services-management-section .resource-row-actions button,
+.services-management-section .resource-add-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 34px;
+    padding: 7px 10px;
+    border: 1px solid #dfe2e7;
+    border-radius: 7px;
+    background: #fff;
+    color: #58616d;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.services-management-section .service-actions .action-save,
+.services-management-section .resource-add-toggle {
+    border-color: #f0c6b5;
+    color: #c34b25;
+}
+.services-management-section .service-actions .action-save:hover,
+.services-management-section .resource-add-toggle:hover {
+    background: #fff1eb;
+}
+.services-management-section .service-actions .action-delete,
+.services-management-section .resource-row-actions .action-delete {
+    color: #c34b4b;
+}
+.services-management-section .service-actions .action-delete:hover,
+.services-management-section .resource-row-actions .action-delete:hover {
+    border-color: #e5aaaa;
+    background: #fff5f5;
+}
+.services-management-section .service-resources {
+    margin-top: 18px;
+    padding: 16px 0 0;
+    border-top: 1px solid #eceef1;
+}
+.services-management-section .resource-section-heading {
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+.services-management-section .resource-section-heading h5,
+.services-management-section .resource-editor h5 {
+    margin: 0 0 5px;
+    color: #343a43;
+    font-size: 13px;
+    font-weight: 750;
+}
+.services-management-section .resource-add-toggle {
+    flex: 0 0 auto;
+    border-color: #e85d2a;
+    background: #e85d2a;
+    color: #fff;
+}
+.services-management-section .resource-add-toggle:hover {
+    background: #cf4c1c;
+    color: #fff;
+}
+.services-management-section .resource-list {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #eceef1;
+    border-radius: 9px;
+    overflow: hidden;
+}
+.services-management-section .resource-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    background: #fff;
+    border-bottom: 1px solid #eff0f2;
+}
+.services-management-section .resource-row:last-child {
+    border-bottom: 0;
+}
+.services-management-section .resource-number {
+    display: flex;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 7px;
+    background: #f4f6f8;
+    color: #7c8490;
+    font-size: 11px;
+    font-weight: 700;
+}
+.services-management-section .resource-main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+.services-management-section .resource-main > strong {
+    color: #343a43;
+    font-size: 13px;
+}
+.services-management-section .resource-main > small {
+    color: #89909a;
+    font-size: 11px;
+}
+.services-management-section .resource-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.services-management-section .resource-row-actions {
+    display: flex;
+    flex: 0 0 auto;
+    gap: 7px;
+}
+.services-management-section .resource-editor {
+    margin-top: 14px;
+    padding: 17px;
+    border: 1px solid #f0d8ce;
+    border-radius: 10px;
+    background: #fffaf7;
+}
+.services-management-section .resource-editor .management-subheading {
+    margin-bottom: 14px;
+}
+.services-management-section .resource-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0,1fr));
+    gap: 13px 15px;
+}
+.services-management-section .resource-description-field {
+    grid-column: 1 / -1;
+}
+.services-management-section .resource-editor .management-form-actions {
+    margin-top: 15px;
+    padding-top: 13px;
+    border-top: 1px solid #f0e3dd;
+}
+.services-management-section .empty-resources {
+    padding: 15px;
+    border: 1px dashed #e0e3e8;
+    border-radius: 8px;
+    background: #fafbfc;
+    color: #8b929c;
+    font-size: 12px;
+    text-align: center;
+}
+.services-management-section .empty-services {
+    margin-top: 10px;
+}
+@media (max-width: 760px) {
+    .services-management-section .service-form-row,
+    .services-management-section .resource-form-grid {
+        grid-template-columns: minmax(0,1fr);
+    }
+    .services-management-section .resource-description-field {
+        grid-column: auto;
+    }
+    .services-management-section .business-service-header {
+        flex-wrap: wrap;
+    }
+    .services-management-section .service-index {
+        flex-basis: 32px;
+        width: 32px;
+        height: 32px;
+    }
+    .services-management-section .service-actions {
+        width: 100%;
+        min-width: 0;
+        justify-content: flex-end;
+        padding-left: 44px;
+    }
+    .services-management-section .resource-section-heading {
+        flex-direction: column;
+    }
+    .services-management-section .resource-add-toggle {
+        align-self: flex-start;
+    }
+}
+@media (max-width: 520px) {
+    .services-management-section .business-service-card {
+        padding: 13px;
+    }
+    .services-management-section .resource-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+    .services-management-section .resource-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+        padding-left: 40px;
+    }
+    .services-management-section .service-actions {
+        padding-left: 0;
+    }
+    .services-management-section .management-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .services-management-section .management-form-actions {
+        justify-content: stretch;
+    }
+    .services-management-section .management-form-actions button {
+        width: 100%;
+    }
+}
+/* =====================================================
+   HIỂN THỊ DỊCH VỤ TRƯỚC - CHỌN DỊCH VỤ MỚI MỞ CẤU HÌNH
+===================================================== */
+.services-management-section .business-services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 0;
+}
+.services-management-section .business-service-card {
+    display: block;
+    width: 100%;
+    padding: 17px 18px;
+    border: 1px solid #e7e9ed;
+    border-radius: 12px;
+    background: #fff;
+    transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.services-management-section .business-service-card:has(.service-select-btn.is-selected) {
+    border-color: #e7a58a;
+    box-shadow: 0 0 0 3px rgba(194, 59, 34, .07);
+}
+.services-management-section .business-service-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 13px;
+    width: 100%;
+}
+.services-management-section .service-info {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+.services-management-section .service-info > strong {
+    display: block;
+    margin: 1px 0 5px;
+    color: #292f38;
+    font-size: 15px;
+    font-weight: 750;
+    line-height: 1.45;
+}
+.services-management-section .service-info > small {
+    display: block;
+    color: #858c96;
+    font-size: 12px;
+    line-height: 1.55;
+}
+.services-management-section .service-card-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 9px;
+    min-width: 150px;
+}
+.services-management-section .service-select-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    padding: 8px 13px;
+    border: 1px solid #c23b22;
+    border-radius: 7px;
+    background: #fff;
+    color: #b93620;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.services-management-section .service-select-btn:hover,
+.services-management-section .service-select-btn.is-selected {
+    background: #c23b22;
+    color: #fff;
+}
+.services-management-section .service-card-actions .service-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+}
+.services-management-section .service-card-actions .service-actions button {
+    min-height: 33px;
+    padding: 6px 9px;
+}
+.services-management-section .service-resources {
+    margin: 17px 0 0 49px;
+    padding: 17px 0 0;
+    border-top: 1px solid #eceef1;
+    animation: servicePanelIn .18s ease-out;
+}
+.services-management-section .resource-section-heading {
+    align-items: center;
+    margin-bottom: 13px;
+    padding: 13px 14px;
+    border: 1px solid #f0e1da;
+    border-radius: 9px;
+    background: #fffaf7;
+}
+.services-management-section .resource-section-heading h5 {
+    margin: 0 0 5px;
+    color: #303640;
+    font-size: 14px;
+    font-weight: 750;
+}
+.services-management-section .resource-section-heading p {
+    margin: 0;
+    color: #818995;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.services-management-section .resource-list {
+    border: 1px solid #e8eaee;
+    border-radius: 9px;
+    background: #fff;
+}
+.services-management-section .resource-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 13px 14px;
+}
+.services-management-section .resource-main > strong {
+    font-size: 13px;
+    line-height: 1.45;
+}
+.services-management-section .resource-row-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 0 0 auto;
+    gap: 7px;
+}
+.services-management-section .resource-row-actions button {
+    min-width: 68px;
+}
+.services-management-section .resource-add-toggle {
+    min-height: 36px;
+    padding: 8px 12px;
+}
+.services-management-section .resource-editor {
+    margin-top: 13px;
+    padding: 17px;
+    border: 1px solid #efd5c9;
+    border-radius: 10px;
+    background: #fffaf7;
+}
+@keyframes servicePanelIn {
+    from {
+        opacity: 0;
+        transform: translateY(-4px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 760px) {
+    .services-management-section .business-service-header {
+        flex-wrap: wrap;
+    }
+    .services-management-section .service-card-actions {
+        flex: 1 1 100%;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        min-width: 0;
+        padding-left: 45px;
+    }
+    .services-management-section .service-card-actions .service-actions {
+        width: auto;
+    }
+    .services-management-section .service-resources {
+        margin-left: 0;
+    }
+}
+@media (max-width: 520px) {
+    .services-management-section .business-service-card {
+        padding: 13px;
+    }
+    .services-management-section .service-card-actions {
+        align-items: stretch;
+        flex-direction: column;
+        padding-left: 0;
+    }
+    .services-management-section .service-select-btn {
+        width: 100%;
+    }
+    .services-management-section .service-card-actions .service-actions {
+        width: 100%;
+    }
+    .services-management-section .service-card-actions .service-actions button {
+        flex: 1 1 auto;
+    }
+    .services-management-section .resource-section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .services-management-section .resource-add-toggle {
+        align-self: flex-start;
+    }
+    .services-management-section .resource-row-actions {
+        width: 100%;
+        padding-left: 40px;
+    }
+}
+/* =====================================================
+   QUẢN LÝ DỊCH VỤ - BỐ CỤC GỌN VÀ CHỐNG TRÀN INPUT
+===================================================== */
+.services-management-section,
+.services-management-section * {
+    box-sizing: border-box;
+}
+.services-management-section {
+    min-width: 0;
+    overflow: hidden;
+}
+.services-management-section .business-services-list,
+.services-management-section .business-service-card,
+.services-management-section .business-service-header,
+.services-management-section .service-info,
+.services-management-section .service-edit-form,
+.services-management-section .service-resources,
+.services-management-section .resource-editor {
+    width: 100%;
+    min-width: 0;
+}
+.services-management-section .business-service-card {
+    padding: 18px;
+}
+.services-management-section .business-service-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+}
+.services-management-section .service-info {
+    flex: 1 1 420px;
+}
+.services-management-section .service-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+.services-management-section .service-edit-form .form-group {
+    min-width: 0;
+}
+.services-management-section .service-edit-form .form-group:nth-child(2) {
+    grid-column: 1 / -1;
+}
+
+.services-management-section .service-edit-form .service-deposit-form {
+    grid-column: 1 / -1;
+}
+
+.services-management-section .service-edit-form input,
+.services-management-section .service-edit-form textarea,
+.services-management-section .service-edit-form select,
+.services-management-section .service-create-form input,
+.services-management-section .service-create-form textarea,
+.services-management-section .service-create-form select,
+.services-management-section .resource-editor input,
+.services-management-section .resource-editor textarea,
+.services-management-section .resource-editor select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+.services-management-section .service-card-actions {
+    display: flex;
+    flex: 0 1 260px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: 8px;
+    min-width: 0;
+}
+.services-management-section .service-card-actions button,
+.services-management-section .resource-row-actions button {
+    max-width: 100%;
+    white-space: nowrap;
+}
+.services-management-section .service-meta-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 10px;
+}
+.services-management-section .service-meta-list span {
+    max-width: 100%;
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f5f6f8;
+    color: #656b75;
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+.services-management-section .service-edit-action,
+.services-management-section .service-select-btn,
+.services-management-section .resource-add-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 8px 11px;
+    border: 1px solid #e4e5e8;
+    border-radius: 7px;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.services-management-section .service-edit-action:hover,
+.services-management-section .service-select-btn:hover,
+.services-management-section .resource-add-toggle:hover {
+    border-color: #c23b22;
+    color: #c23b22;
+}
+.services-management-section .service-select-btn.is-selected {
+    border-color: #c23b22;
+    background: #fff4ef;
+    color: #c23b22;
+}
+.services-management-section .action-save,
+.services-management-section .action-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 36px;
+    padding: 8px 11px;
+    border: 1px solid #dfe1e5;
+    border-radius: 7px;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    cursor: pointer;
+}
+.services-management-section .action-save {
+    border-color: #c23b22;
+    background: #c23b22;
+    color: #fff;
+}
+.services-management-section .action-delete {
+    border-color: #f0d5d2;
+    color: #c43e36;
+}
+.services-management-section .resource-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    min-width: 0;
+}
+.services-management-section .resource-section-heading h5,
+.services-management-section .management-subheading h4,
+.services-management-section .management-subheading h5 {
+    margin: 0 0 5px;
+    color: #30343b;
+    font-size: 14px;
+}
+.services-management-section .resource-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 14px;
+}
+.services-management-section .resource-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #eceef1;
+    border-radius: 8px;
+    background: #fff;
+}
+.services-management-section .resource-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.services-management-section .resource-row-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.services-management-section .resource-editor {
+    margin-top: 15px;
+    padding: 16px;
+    border: 1px solid #f0d8ce;
+    border-radius: 9px;
+    background: #fffaf7;
+}
+.services-management-section .resource-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 14px;
+}
+.services-management-section .resource-description-field {
+    grid-column: 1 / -1;
+}
+.services-management-section .management-form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 16px;
+}
+.services-management-section .add-service-bottom {
+    margin-top: 18px;
+}
+.services-management-section .add-service-bottom-btn {
+    width: 100%;
+    min-height: 44px;
+}
+.services-management-section .service-create-form {
+    margin: 0 0 14px;
+    padding: 18px;
+}
+.services-management-section .empty-services,
+.services-management-section .empty-resources {
+    min-width: 0;
+    padding: 18px;
+    border: 1px dashed #dedfe3;
+    border-radius: 8px;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.services-management-section input,
+.services-management-section textarea,
+.services-management-section select {
+    max-width: 100%;
+    min-width: 0;
+}
+.services-management-section .form-group {
+    min-width: 0;
+}
+.services-management-section .form-group textarea {
+    resize: vertical;
+}
+@media (max-width: 760px) {
+    .services-management-section .business-service-header {
+        flex-direction: column;
+    }
+    .services-management-section .service-card-actions {
+        flex: 1 1 auto;
+        justify-content: flex-start;
+        width: 100%;
+    }
+}
+@media (max-width: 560px) {
+    .services-management-section .service-edit-form,
+    .services-management-section .resource-form-grid,
+    .services-management-section .service-form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .services-management-section .service-edit-form .form-group:nth-child(2),
+    .services-management-section .resource-description-field {
+        grid-column: auto;
+    }
+    .services-management-section .resource-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+    .services-management-section .resource-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .services-management-section .management-form-actions {
+        flex-direction: column-reverse;
+    }
+    .services-management-section .management-form-actions button {
+        width: 100%;
+    }
+}
+/* =====================================================
+   DIEU CHINH BO CUC DANH SACH DICH VU
+===================================================== */
+.services-management-section .management-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    margin: 18px 0 14px;
+    padding: 14px 16px;
+    border: 1px solid #f0e4df;
+    border-radius: 10px;
+    background: #fffaf7;
+}
+.services-management-section .management-list-heading > div {
+    min-width: 0;
+}
+.services-management-section .management-list-heading h4,
+.services-management-section .management-list-heading p {
+    margin: 0;
+}
+.services-management-section .management-list-heading p {
+    margin-top: 5px;
+    color: #858b95;
+    font-size: 12px;
+}
+.services-management-section .heading-add-service-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 38px;
+    padding: 8px 14px;
+}
+.services-management-section .business-services-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.services-management-section .business-service-card {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid #e7e9ed;
+    border-radius: 10px;
+    background: #fff;
+}
+.services-management-section .business-service-header {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 12px;
+    width: 100%;
+}
+.services-management-section .service-info {
+    flex: 1 1 auto;
+    width: 100%;
+}
+.services-management-section .service-card-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100%;
+    gap: 8px;
+}
+.services-management-section .service-name-select {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #30343b;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+.services-management-section .service-name-select:hover,
+.services-management-section .service-name-select.is-selected {
+    color: #c23b22;
+}
+.services-management-section .service-info > small {
+    display: block;
+    margin-top: 6px;
+    color: #777e88;
+    overflow-wrap: anywhere;
+}
+.services-management-section .service-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+.services-management-section .service-edit-form .form-group:nth-child(2) {
+    grid-column: auto;
+}
+.services-management-section .service-edit-form .form-group:nth-child(3) {
+    grid-column: 1 / -1;
+    max-width: 420px;
+}
+.services-management-section .service-resources {
+    width: 100%;
+    min-width: 0;
+    margin: 16px 0 0;
+    padding: 14px;
+    border: 1px solid #f0e5df;
+    border-radius: 9px;
+    background: #fffaf7;
+}
+.services-management-section .resource-section-heading {
+    width: 100%;
+}
+.services-management-section .resource-section-heading p {
+    margin: 4px 0 0;
+    color: #858b95;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.services-management-section .resource-add-toggle {
+    flex: 0 0 auto;
+}
+.services-management-section .service-create-form {
+    width: 100%;
+    min-width: 0;
+    margin-top: 14px;
+    padding: 18px;
+    border: 1px solid #f0d8ce;
+    border-radius: 10px;
+    background: #fdfdfd;
+}
+.services-management-section .service-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+}
+.services-management-section .service-form-row .form-group:last-child {
+    grid-column: 1 / -1;
+    max-width: 420px;
+}
+.services-management-section .add-service-bottom {
+    margin: 0;
+}
+.services-management-section .service-card-actions button {
+    width: auto;
+}
+@media (max-width: 600px) {
+    .services-management-section .management-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .services-management-section .heading-add-service-btn {
+        width: 100%;
+    }
+    .services-management-section .service-edit-form,
+    .services-management-section .service-form-row {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .services-management-section .service-edit-form .form-group:nth-child(3),
+    .services-management-section .service-form-row .form-group:last-child {
+        grid-column: auto;
+        max-width: none;
+    }
+    .services-management-section .service-card-actions {
+        flex-wrap: wrap;
+    }
+    .services-management-section .resource-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+/* =====================================================
+   QUAN LY DICH VU - CAC DIEU CHINH BO CUC MOI
+===================================================== */
+.services-management-section .management-list-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    margin: 18px 0 14px;
+    padding: 15px 16px;
+    border: 1px solid #f0e4df;
+    border-radius: 10px;
+    background: #fffaf7;
+}
+.services-management-section .management-list-heading > div {
+    min-width: 0;
+}
+.services-management-section .management-list-heading h4 {
+    margin: 0;
+    color: #30343b;
+    font-size: 15px;
+    font-weight: 750;
+}
+.services-management-section .management-list-heading p {
+    margin: 5px 0 0;
+    color: #858b95;
+    font-size: 12px;
+}
+.services-management-section .heading-add-service-btn {
+    flex: 0 0 auto;
+    width: auto;
+    min-height: 38px;
+    padding: 9px 14px;
+}
+.services-management-section .service-create-form {
+    width: 100%;
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: 18px;
+    border: 1px solid #f0d8ce;
+    border-radius: 10px;
+    background: #fffaf7;
+}
+.services-management-section .service-form-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 14px;
+}
+.services-management-section .service-form-row .form-group:last-child {
+    grid-column: 1 / -1;
+    max-width: 440px;
+}
+.services-management-section .service-create-form input,
+.services-management-section .service-create-form select,
+.services-management-section .service-edit-form input,
+.services-management-section .service-edit-form textarea,
+.services-management-section .service-create-form textarea,
+.services-management-section .service-edit-form select,
+.services-management-section .resource-modal input,
+.services-management-section .resource-modal select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    min-height: 40px;
+    padding: 9px 11px;
+    border: 1px solid #dfe2e7;
+    border-radius: 7px;
+    background: #fff;
+    color: #333;
+    font-size: 13px;
+}
+.services-management-section .service-create-form input:focus,
+.services-management-section .service-create-form select:focus,
+.services-management-section .service-edit-form input:focus,
+.services-management-section .service-edit-form textarea:focus,
+.services-management-section .service-edit-form select:focus,
+.services-management-section .resource-modal input:focus,
+.services-management-section .resource-modal select:focus {
+    border-color: #c23b22;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(194, 59, 34, 0.09);
+}
+.services-management-section .service-create-form .management-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 9px;
+    margin-top: 16px;
+}
+.services-management-section .business-service-card {
+    width: 100%;
+    min-width: 0;
+    padding: 16px;
+    border: 1px solid #e7e9ed;
+    border-radius: 10px;
+    background: #fff;
+}
+.services-management-section .business-service-header {
+    display: block;
+    width: 100%;
+    min-width: 0;
+}
+.services-management-section .service-info {
+    width: 100%;
+    min-width: 0;
+}
+.services-management-section .service-name-select {
+    display: inline-flex;
+    align-items: center;
+    max-width: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #30343b;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+.services-management-section .service-name-select:hover,
+.services-management-section .service-name-select.is-selected {
+    color: #c23b22;
+}
+.services-management-section .service-info > small {
+    display: block;
+    margin-top: 6px;
+    color: #777e88;
+    overflow-wrap: anywhere;
+}
+.services-management-section .service-edit-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+}
+.services-management-section .service-edit-form .form-group {
+    min-width: 0;
+}
+.services-management-section .service-edit-form .form-group:nth-child(2) {
+    grid-column: 1 / -1;
+}
+
+.services-management-section .service-edit-form textarea,
+.services-management-section .service-create-form textarea {
+    min-height: 60px;
+    resize: vertical;
+}
+
+
+
+.services-management-section .service-edit-form .form-group:nth-child(3) {
+    max-width: 440px;
+}
+
+.services-management-section .service-resources {
+    width: 100%;
+    min-width: 0;
+    margin: 16px 0 0;
+    padding: 15px;
+    border: 1px solid #f0e5df;
+    border-radius: 9px;
+    background: #fffaf7;
+}
+.services-management-section .resource-section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 13px;
+}
+.services-management-section .resource-section-heading > div {
+    min-width: 0;
+}
+.services-management-section .resource-section-heading h5 {
+    margin: 0 0 5px;
+    color: #30343b;
+    font-size: 14px;
+    font-weight: 750;
+}
+.services-management-section .resource-section-heading p {
+    margin: 0;
+    color: #858b95;
+    font-size: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+.services-management-section .resource-add-toggle {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 37px;
+    padding: 8px 12px;
+    border: 1px solid #e4e5e8;
+    border-radius: 7px;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+}
+.services-management-section .resource-add-toggle:hover {
+    border-color: #c23b22;
+    color: #c23b22;
+}
+.services-management-section .resource-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+}
+.services-management-section .resource-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #e8eaee;
+    border-radius: 8px;
+    background: #fff;
+}
+.services-management-section .resource-number {
+    display: flex;
+    flex: 0 0 30px;
+    align-items: center;
+    justify-content: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: #f2f4f7;
+    color: #657080;
+    font-size: 12px;
+    font-weight: 700;
+}
+.services-management-section .resource-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.services-management-section .resource-main > strong {
+    color: #30343b;
+    font-size: 13px;
+}
+.services-management-section .resource-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin-top: 7px;
+}
+.services-management-section .resource-details span {
+    padding: 5px 8px;
+    border-radius: 6px;
+    background: #f3f5f7;
+    color: #657080;
+    font-size: 11px;
+}
+.services-management-section .resource-main small {
+    display: block;
+    margin-top: 6px;
+    color: #858b95;
+    font-size: 11px;
+}
+.services-management-section .resource-row-actions {
+    display: flex;
+    flex: 0 0 auto;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+.services-management-section .resource-row-actions button,
+.services-management-section .service-management-actions button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 35px;
+    padding: 7px 10px;
+    border: 1px solid #dfe2e7;
+    border-radius: 7px;
+    background: #fff;
+    color: #555;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.services-management-section .resource-row-actions button:hover {
+    border-color: #c23b22;
+    color: #c23b22;
+}
+.services-management-section .resource-row-actions .action-delete,
+.services-management-section .service-management-actions .action-delete {
+    border-color: #f0d5d2;
+    color: #c43e36;
+}
+.services-management-section .service-management-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: 100%;
+    margin-top: 16px;
+    padding-top: 15px;
+    border-top: 1px solid #eee2dc;
+}
+.services-management-section .service-management-actions .action-save {
+    border-color: #c23b22;
+    background: #c23b22;
+    color: #fff;
+}
+.services-management-section .service-management-actions .action-save:hover {
+    border-color: #a92f1a;
+    background: #a92f1a;
+}
+.services-management-section .service-management-actions button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+/* Modal them va chinh sua tai nguyen */
+.services-management-section .resource-modal-backdrop {
+    position: fixed;
+    z-index: 999;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(20, 25, 32, 0.55);
+}
+.services-management-section .resource-modal {
+    width: 100%;
+    max-width: 900px;
+    max-height: min(90vh, 760px);
+    min-width: 0;
+    padding: 22px;
+    overflow-y: auto;
+    border: 1px solid #eceef1;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.22);
+}
+.services-management-section .resource-modal-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 15px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #eff0f2;
+}
+.services-management-section .resource-modal-header > div {
+    min-width: 0;
+}
+.services-management-section .resource-modal-header h4 {
+    margin: 0 0 5px;
+    color: #30343b;
+    font-size: 17px;
+    font-weight: 750;
+}
+.services-management-section .resource-modal-header p {
+    margin: 0;
+    color: #858b95;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.services-management-section .resource-modal-close {
+    display: inline-flex;
+    flex: 0 0 34px;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #687080;
+    cursor: pointer;
+}
+.services-management-section .resource-modal-close:hover {
+    border-color: #c23b22;
+    color: #c23b22;
+}
+.services-management-section .resource-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    width: 100%;
+    min-width: 0;
+    margin-top: 18px;
+}
+.services-management-section .resource-form-grid .form-group {
+    min-width: 0;
+}
+.services-management-section .resource-description-field {
+    grid-column: 1 / -1;
+}
+.services-management-section .resource-modal .management-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #eff0f2;
+}
+.services-management-section .empty-resources {
+    padding: 18px;
+    border: 1px dashed #dedfe3;
+    border-radius: 8px;
+    color: #888;
+    font-size: 13px;
+    line-height: 1.5;
+}
+@media (max-width: 650px) {
+    .services-management-section .management-list-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .services-management-section .heading-add-service-btn {
+        width: 100%;
+    }
+    .services-management-section .service-form-row,
+    .services-management-section .service-edit-form,
+    .services-management-section .resource-form-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+    .services-management-section .service-form-row .form-group:last-child,
+    .services-management-section .service-edit-form .form-group:nth-child(2),
+    .services-management-section .resource-description-field {
+        grid-column: auto;
+        max-width: none;
+    }
+    .services-management-section .resource-section-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .services-management-section .resource-add-toggle {
+        align-self: flex-start;
+    }
+    .services-management-section .resource-row {
+        align-items: flex-start;
+        flex-wrap: wrap;
+    }
+    .services-management-section .resource-row-actions {
+        width: 100%;
+        justify-content: flex-end;
+    }
+    .services-management-section .service-management-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .services-management-section .service-management-actions button {
+        width: 100%;
+    }
+    .services-management-section .resource-modal {
+        padding: 17px;
+    }
+    .services-management-section .resource-modal .management-form-actions {
+        flex-direction: column-reverse;
+    }
+    .services-management-section .resource-modal .management-form-actions button {
+        width: 100%;
+    }
+}
+
+
+/* =========================================================
+   NÚT CHỈNH SỬA TRỰC TIẾP TRÊN THẺ DỊCH VỤ
+   ========================================================= */
+
+.services-management-section .business-service-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    width: 100%;
+}
+
+.services-management-section .business-service-header .service-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.services-management-section .service-card-header-actions {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    flex-shrink: 0;
+}
+
+.services-management-section .service-card-edit-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    min-height: 36px;
+    padding: 8px 13px;
+    border: 1px solid #d9e0e8;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #465365;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease;
+}
+
+.services-management-section .service-card-edit-btn:hover {
+    border-color: #c23b22;
+    background: #fff6f3;
+    color: #c23b22;
+}
+
+.services-management-section .service-card-edit-btn:focus-visible {
+    outline: 2px solid #c23b22;
+    outline-offset: 2px;
+}
+
+@media (max-width: 600px) {
+    .services-management-section .business-service-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .services-management-section .service-card-header-actions {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .services-management-section .service-card-edit-btn {
+        width: 100%;
+    }
+}
+
+
+
+/* ---------- FORM THÊM DỊCH VỤ ---------- */
+.services-management-section .service-create-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: start;
+    column-gap: 20px;
+    row-gap: 16px;
+    width: 100%;
+    min-width: 0;
+    background-color: #ffffff;
+}
+
+/* Tiêu đề form nằm phía trên cả hai cột */
+.services-management-section .service-create-form > .management-subheading {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin: 0;
+}
+
+/* Cột trái: các trường thông tin dịch vụ */
+.services-management-section .service-create-form > .service-form-row {
+    grid-column: 1;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 18px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.services-management-section .service-create-form > .service-form-row > .form-group,
+.services-management-section .service-create-form > .service-form-row > .form-group:last-child {
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+/* Cột phải: cấu hình đặt cọc */
+.services-management-section .service-create-form > .service-deposit-form {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 17px;
+    border: 1px solid #f0d8ce;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.services-management-section .service-create-form > .service-deposit-form > .management-subheading {
+    display: block;
+    margin: 0 0 14px;
+}
+
+.services-management-section .service-create-form > .service-deposit-form > .service-form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.services-management-section .service-create-form > .service-deposit-form .form-group,
+.services-management-section .service-create-form > .service-deposit-form .form-group:last-child {
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+.services-management-section .deposit-form-note {
+    margin: 12px 0 0;
+    color: #858b95;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+/* Nút lưu/hủy nằm dưới cả hai cột */
+.services-management-section .service-create-form > .management-form-actions {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 9px;
+    width: 100%;
+    margin: 0;
+    padding-top: 15px;
+    border-top: 1px solid #f0e5df;
+}
+
+/* ---------- FORM CHỈNH SỬA DỊCH VỤ ---------- */
+.services-management-section .service-edit-form {
+    display: grid;
+    grid-template-columns: minmax(0, 1.15fr) minmax(280px, 0.85fr);
+    align-items: stretch;
+    gap: 14px 20px;
+    width: 100%;
+    min-width: 0;
+}
+
+/* Ba trường thông tin dịch vụ xếp dọc ở cột trái */
+.services-management-section .service-edit-form > .form-group {
+    grid-column: 1;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+.services-management-section .service-edit-form > .form-group:nth-child(1),
+.services-management-section .service-edit-form > .form-group:nth-child(2),
+.services-management-section .service-edit-form > .form-group:nth-child(3) {
+    grid-column: 1;
+    max-width: none;
+}
+
+/* Cấu hình đặt cọc chiếm cột phải, ngang chiều cao ba trường bên trái */
+.services-management-section .service-edit-form > .service-deposit-form {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+    align-self: stretch;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 17px;
+    border: 1px solid #f0d8ce;
+    border-radius: 10px;
+    background: #ffffff;
+}
+
+.services-management-section .service-edit-form > .service-deposit-form > .management-subheading {
+    display: block;
+    margin: 0 0 14px;
+}
+
+.services-management-section .service-edit-form > .service-deposit-form > .service-form-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 13px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+.services-management-section .service-edit-form > .service-deposit-form .form-group,
+.services-management-section .service-edit-form > .service-deposit-form .form-group:last-child {
+    grid-column: auto;
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    margin: 0;
+}
+
+.services-management-section .service-edit-form .deposit-form-note {
+    margin: 12px 0 0;
+    color: #858b95;
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+/* Input luôn co theo đúng chiều rộng của cột */
+.services-management-section .service-create-form input,
+.services-management-section .service-create-form textarea,
+.services-management-section .service-create-form select,
+.services-management-section .service-edit-form input,
+.services-management-section .service-edit-form textarea,
+.services-management-section .service-edit-form select {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+}
+
+/* ---------- RESPONSIVE: MÀN HÌNH HẸP CHUYỂN THÀNH 1 CỘT ---------- */
+@media (max-width: 760px) {
+    .services-management-section .service-create-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .services-management-section .service-create-form > .management-subheading,
+    .services-management-section .service-create-form > .service-form-row,
+    .services-management-section .service-create-form > .service-deposit-form,
+    .services-management-section .service-create-form > .management-form-actions {
+        grid-column: 1;
+        grid-row: auto;
+    }
+
+    .services-management-section .service-edit-form {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .services-management-section .service-edit-form > .form-group,
+    .services-management-section .service-edit-form > .form-group:nth-child(1),
+    .services-management-section .service-edit-form > .form-group:nth-child(2),
+    .services-management-section .service-edit-form > .form-group:nth-child(3),
+    .services-management-section .service-edit-form > .service-deposit-form {
+        grid-column: 1;
+        grid-row: auto;
+    }
+}
+
+
+/* =========================================
+   CẤU HÌNH ĐỐI TƯỢNG ĐẶT DỊCH VỤ
+========================================= */
+
+
+/* ==============================
+   CẤU HÌNH ĐẶT DỊCH VỤ
+============================== */
+
+.service-booking-config {
+    width: 100%;
+    max-width: 540px;
+    height: 220px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+/* Tiêu đề */
+.service-booking-config .management-subheading {
+    margin-bottom: 12px;
+}
+
+.service-booking-config .management-subheading h4 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* ==============================
+   DANH SÁCH CHECKBOX
+============================== */
+
+.service-config-options {
+    display: grid;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+/* Từng tùy chọn */
+.service-config-option {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 6px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 4px 0;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Ô checkbox */
+.service-config-option input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+
+    position: relative;
+    display: inline-block;
+
+    flex: 0 0 14px;
+    width: 14px;
+    min-width: 14px;
+    max-width: 14px;
+
+    height: 14px;
+    min-height: 14px;
+    max-height: 14px;
+
+    padding: 0;
+    margin: 0;
+
+    border: 1px solid #bbb;
+    border-radius: 3px;
+    background: #fff;
+
+    cursor: pointer;
+    box-sizing: border-box;
+}
+
+/* Checkbox được chọn */
+.service-config-option input[type="checkbox"]:checked {
+    background: #c23b22;
+    border-color: #c23b22;
+}
+
+/* Dấu tích */
+.service-config-option input[type="checkbox"]:checked::after {
+    content: "";
+    position: absolute;
+    left: 3px;
+    top: 0px;
+
+    width: 4px;
+    height: 8px;
+
+    border: solid #fff;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+}
+
+/* Nội dung checkbox */
+.service-config-option span {
+    flex: 1;
+    min-width: 0;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #444;
+    white-space: normal;
+}
+
+/* Hiệu ứng khi rê chuột */
+.service-config-option:hover span {
+    color: #c23b22;
+}
+
+/* ==============================
+   GHI CHÚ
+============================== */
+
+.service-config-note {
+    margin: 10px 0 0;
+    padding: 8px 10px;
+
+    border-radius: 6px;
+    background: #fff2ee;
+
+    color: #b83b25;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* ==============================
+   NHẬP ĐƠN VỊ TÀI NGUYÊN
+============================== */
+
+.resource-unit-config {
+    margin-top: 10px;
+    padding: 5px;
+    border: 1px solid #eee;
+    border-radius: 7px;
+    background: #fafafa;
+}
+
+.resource-unit-config label {
+    display: block;
+    margin-bottom: 5px;
+
+    font-size: 12px;
+    font-weight: 600;
+    color: #444;
+}
+
+.resource-unit-config input {
+    width: 100%;
+    height: 50px;
+
+
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+
+    font-size: 12px;
+    box-sizing: border-box;
+}
+
+.resource-unit-config input:focus {
+    border-color: #c23b22;
+}
+
+.resource-unit-config small {
+    display: block;
+    margin-top: 5px;
+
+    color: #888;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 480px) {
+    .service-config-options {
+        grid-template-columns: 1fr;
+        gap: 7px;
+    }
+
+    .service-config-option span {
+        font-size: 12px;
     }
 }

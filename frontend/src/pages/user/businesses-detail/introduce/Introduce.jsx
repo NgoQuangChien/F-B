@@ -7,7 +7,7 @@ import BranchImageModal from "../../../../components/branch-img-modal/BranchImgM
 import DinnerSet from "../../../../components/businesses-service/dinner-set/DinnerSet";
 
 import businessApi from "../../../../api/businessApi";
-
+import businessReviewApi from "../../../../api/businessReviewApi";
 
 import "./introduce.css";
 
@@ -21,7 +21,7 @@ function Introduce() {
     const [showAllImages, setShowAllImages] = useState(false);
     const [showDinnerSet, setShowDinnerSet] = useState(false);
 
-    // Lấy thông tin quán từ database
+    // LẤY THÔNG TIN QUÁN VÀ THỐNG KÊ ĐÁNH GIÁ
     useEffect(() => {
         let isMounted = true;
 
@@ -36,27 +36,65 @@ function Introduce() {
                 setLoading(true);
                 setError("");
 
-                const response =
+                // 1. Lấy thông tin quán.
+                const businessResponse =
                     await businessApi.getBusinessDetail(businessId);
 
-                console.log("Thông tin quán:", response.data);
+                console.log(
+                    "Thông tin quán:",
+                    businessResponse.data
+                );
 
-                const result = response.data?.data;
+                const result = businessResponse.data?.data;
 
                 const businessData = Array.isArray(result)
                     ? result[0]
                     : result?.business || result;
 
+                if (!businessData) {
+                    throw new Error("Không tìm thấy thông tin quán.");
+                }
+
+                // 2. Lấy thống kê đánh giá của quán.
+                const reviewResponse =
+                    await businessReviewApi.getReviewSummary(businessId);
+
+                console.log(
+                    "Thống kê đánh giá:",
+                    reviewResponse.data
+                );
+
+                const reviewSummary =
+                    reviewResponse.data?.data || {};
+
                 if (!isMounted) return;
 
-                setBusiness(businessData || null);
+                // 3. Kết hợp thông tin quán và thống kê đánh giá.
+                setBusiness({
+                    ...businessData,
+
+                    rating:
+                        Number(reviewSummary.averageRating) || 0,
+
+                    reviewCount:
+                        Number(reviewSummary.totalReviews) || 0,
+
+                    ratingDetails:
+                        Array.isArray(reviewSummary.questions)
+                            ? reviewSummary.questions
+                            : []
+                });
 
             } catch (err) {
-                console.error("Lỗi lấy thông tin quán:", err);
+                console.error(
+                    "Lỗi lấy thông tin quán:",
+                    err
+                );
 
                 if (isMounted) {
                     setError(
                         err.response?.data?.message ||
+                        err.message ||
                         "Không thể tải thông tin quán."
                     );
                 }
@@ -74,7 +112,7 @@ function Introduce() {
         };
     }, [businessId]);
 
-    // Trạng thái tải
+    // TRẠNG THÁI TẢI
     if (loading) {
         return (
             <div className="introduce-container">
@@ -83,7 +121,7 @@ function Introduce() {
         );
     }
 
-    // Trạng thái lỗi
+    // TRẠNG THÁI LỖI
     if (error || !business) {
         return (
             <div className="introduce-container">
@@ -93,7 +131,6 @@ function Introduce() {
     }
 
     // THÔNG TIN QUÁN
-
     const businessName =
         business.businessName || "Chưa cập nhật";
 
@@ -112,11 +149,10 @@ function Introduce() {
     const openStatus =
         business.openStatus || "Chưa cập nhật";
 
-    // Chuyển tọa độ từ string sang number
+    // CHUYỂN TỌA ĐỘ SANG NUMBER
     const latitude = Number(business.latitude);
     const longitude = Number(business.longitude);
 
-    // Kiểm tra tọa độ hợp lệ
     const hasCoordinates =
         Number.isFinite(latitude) &&
         Number.isFinite(longitude) &&
@@ -126,8 +162,7 @@ function Introduce() {
         longitude <= 180 &&
         !(latitude === 0 && longitude === 0);
 
-    // Chuẩn hóa addressLink
-    // Hỗ trợ cả URL thuần và URL bị lưu dưới dạng Markdown
+    // CHUẨN HÓA ADDRESS LINK
     const rawAddressLink = business.addressLink || "";
 
     const addressLink = rawAddressLink.match(
@@ -135,7 +170,6 @@ function Introduce() {
     )?.[0] || "";
 
     // HÌNH ẢNH QUÁN
-
     const images = Array.isArray(business.images)
         ? business.images
             .map((image, index) => ({
@@ -145,9 +179,7 @@ function Introduce() {
             .filter((image) => image.imageUrl)
         : [];
 
-
     // MỞ GOOGLE MAPS
-
     const handleGetDirections = () => {
         if (addressLink) {
             window.open(
@@ -185,9 +217,15 @@ function Introduce() {
         alert("Quán chưa cập nhật vị trí.");
     };
 
+    const rating = Math.min(
+        5,
+        Math.max(0, Number(business.rating) || 0)
+    );
+
     return (
         <div className="introduce-container">
 
+            {/* THÔNG TIN QUÁN */}
             <div className="introduce-info-branch">
 
                 <h2 className="introduce-title">
@@ -195,33 +233,46 @@ function Introduce() {
                 </h2>
 
                 <div className="introduce-info-list">
-                    {/* Địa chỉ */}
+
                     <div className="introduce-info-row">
-                        <span className="introduce-title-item">Địa chỉ:</span>
-                        <span className="introduce-item">{address}</span>
+                        <span className="introduce-title-item">
+                            Địa chỉ:
+                        </span>
+                        <span className="introduce-item">
+                            {address}
+                        </span>
                     </div>
 
-                    {/* Số điện thoại */}
                     <div className="introduce-info-row">
-                        <span className="introduce-title-item">Số điện thoại:</span>
-                        <span className="introduce-item">{phone}</span>
+                        <span className="introduce-title-item">
+                            Số điện thoại:
+                        </span>
+                        <span className="introduce-item">
+                            {phone}
+                        </span>
                     </div>
 
-                    {/* Email */}
                     <div className="introduce-info-row">
-                        <span className="introduce-title-item">Email:</span>
-                        <span className="introduce-item">{email}</span>
+                        <span className="introduce-title-item">
+                            Email:
+                        </span>
+                        <span className="introduce-item">
+                            {email}
+                        </span>
                     </div>
 
-                    {/* Trạng thái hoạt động */}
                     <div className="introduce-info-row">
-                        <span className="introduce-title-item">Trạng thái hoạt động:</span>
-                        <span className="introduce-item">{openStatus}</span>
+                        <span className="introduce-title-item">
+                            Trạng thái hoạt động:
+                        </span>
+                        <span className="introduce-item">
+                            {openStatus}
+                        </span>
                     </div>
 
                 </div>
 
-                {/* Giới thiệu */}
+                {/* GIỚI THIỆU */}
                 <h2 className="introduce-title">
                     Giới thiệu
                 </h2>
@@ -230,7 +281,7 @@ function Introduce() {
                     {introduce}
                 </span>
 
-                {/* Hình ảnh quán */}
+                {/* HÌNH ẢNH QUÁN */}
                 <div className="introduce-img-container">
 
                     <h2 className="introduce-title">
@@ -257,7 +308,7 @@ function Introduce() {
                     </span>
                 )}
 
-                {/* Modal xem tất cả ảnh */}
+                {/* MODAL XEM TẤT CẢ ẢNH */}
                 {showAllImages && (
                     <BranchImageModal
                         images={images}
@@ -267,43 +318,89 @@ function Introduce() {
 
             </div>
 
-            
-
+            {/* ĐÁNH GIÁ QUÁN */}
             <div className="introduce-info-branch">
 
-                {/* Đánh giá */}
-                <div>
+                <h2 className="introduce-title">
+                    Điểm đánh giá
+                </h2>
 
-                    <h2 className="introduce-title">
-                        Điểm đánh giá
-                    </h2>
+                <div className="introduce-rating-container">
 
-                    <div className="introduce-rating-container">
+                    <h1>
+                        {rating.toFixed(1)}
+                    </h1>
 
-                        <h1>
-                            {Number(
-                                business.averageRating || 0
-                            ).toFixed(1)}
-                        </h1>
+                    <div className="introduce-info-rating">
 
-                        <div className="introduce-info-rating">
+                        <div className="introduce-stars">
 
-                            <span>sao</span>
+                            <div className="introduce-stars-empty">
+                                ★★★★★
+                            </div>
 
-                            <span>
-                                {business.totalReviews || 0} lượt đánh giá
-                            </span>
+                            <div
+                                className="introduce-stars-filled"
+                                style={{
+                                    width: `${(rating / 5) * 100}%`
+                                }}
+                            >
+                                ★★★★★
+                            </div>
 
                         </div>
 
+                        <span>
+                            {business.reviewCount} lượt đánh giá
+                        </span>
+
                     </div>
+
+                </div>
+
+                {/* ĐÁNH GIÁ THEO TIÊU CHÍ */}
+                <div className="introduce-question-summary">
+
+                    <h3>
+                        Đánh giá theo tiêu chí
+                    </h3>
+
+                    {business.ratingDetails.length > 0 ? (
+
+                        business.ratingDetails.map((question) => (
+
+                            <div
+                                className="introduce-question-summary-item"
+                                key={question.questionId}
+                            >
+
+                                <span>
+                                    {question.questionName}
+                                </span>
+
+                                <strong>
+                                    {Number(
+                                        question.averageRating || 0
+                                    ).toFixed(1)}/5
+                                </strong>
+
+                            </div>
+
+                        ))
+
+                    ) : (
+
+                        <span className="introduce-no-rating">
+                            Chưa có tiêu chí đánh giá.
+                        </span>
+
+                    )}
 
                 </div>
 
             </div>
 
             {/* MODAL ĐẶT CHỖ */}
-
             {showDinnerSet && (
                 <DinnerSet
                     businessId={businessId}

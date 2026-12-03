@@ -1,0 +1,710 @@
+
+/* =========================================
+   OVERLAY VÀ MODAL
+========================================= */
+
+.support-form-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.support-form-modal {
+    width: 100%;
+    max-width: 750px;
+    max-height: 90vh;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.support-form-header {
+    flex-shrink: 0;
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+
+.support-form-header h2 {
+    margin: 0 0 5px;
+    font-size: 21px;
+    color: #333;
+}
+
+.support-form-header p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.support-form-header button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #777;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.2s;
+}
+
+.support-form-header button:hover {
+    background: #eee;
+    color: #c23b22;
+}
+
+.support-form-header button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   FORM VÀ BODY
+========================================= */
+
+.support-form-modal form {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    flex: 1;
+}
+
+.support-form-body {
+    padding: 22px 24px;
+    overflow-y: auto;
+    min-height: 0;
+    flex: 1;
+}
+
+.support-form-body::-webkit-scrollbar {
+    width: 6px;
+}
+
+.support-form-body::-webkit-scrollbar-track {
+    background: #f5f5f5;
+}
+
+.support-form-body::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.support-form-body::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* =========================================
+   THÔNG BÁO
+========================================= */
+
+.support-form-notice {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 20px;
+    background: #fff5f2;
+    color: #a63b25;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.support-form-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.support-form-group {
+    margin-bottom: 20px;
+}
+
+.support-form-group > label {
+    display: block;
+    margin-bottom: 9px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #333;
+}
+
+.support-form-group select,
+.support-form-group input[type="text"],
+.support-form-group textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+    font-family: inherit;
+    box-sizing: border-box;
+    background: #fff;
+    color: #333;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.support-form-group select:focus,
+.support-form-group input[type="text"]:focus,
+.support-form-group textarea:focus {
+    border-color: #c23b22;
+    box-shadow: 0 0 0 3px rgba(194, 59, 34, 0.08);
+}
+
+.support-form-group textarea {
+    resize: vertical;
+    min-height: 110px;
+    line-height: 1.6;
+}
+
+.support-form-group small {
+    display: block;
+    margin-top: 6px;
+    color: #999;
+    font-size: 12px;
+}
+
+/* =========================================
+   UPLOAD ẢNH
+========================================= */
+
+.support-form-upload input {
+    display: none;
+}
+
+.support-form-upload label {
+    min-height: 110px;
+    padding: 15px;
+    border: 1px dashed #ccc;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    color: #c23b22;
+    background: #fff;
+    transition: 0.2s;
+    box-sizing: border-box;
+}
+
+.support-form-upload label:hover {
+    border-color: #c23b22;
+    background: #fff8f6;
+}
+
+.support-form-upload label svg {
+    font-size: 23px;
+}
+
+.support-form-upload label span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.support-form-upload label small {
+    color: #999;
+    font-size: 12px;
+}
+
+/* =========================================
+   ẢNH ĐƯỢC CHỌN
+========================================= */
+
+.support-form-images {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.support-form-image {
+    position: relative;
+    min-width: 0;
+}
+
+.support-form-image img {
+    display: block;
+    width: 100%;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 7px;
+    border: 1px solid #eee;
+}
+
+.support-form-image button {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: 0.2s;
+}
+
+.support-form-image button:hover {
+    background: #c23b22;
+}
+
+.support-form-image button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.support-form-image small {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* =========================================
+   THÔNG TIN CHI TIẾT XÁC MINH
+========================================= */
+
+.support-verification-details {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+/* Mỗi khu vực thông tin */
+
+.support-detail-section {
+    padding: 18px;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+}
+
+.support-detail-section h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0 0 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+    font-size: 16px;
+    font-weight: 600;
+    color: #252525;
+}
+
+.support-detail-section h3 svg {
+    flex-shrink: 0;
+    color: #e76b35;
+}
+
+/* =========================================
+   THÔNG TIN ĐƠN HÀNG
+========================================= */
+
+.support-detail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.support-detail-grid > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.support-detail-grid span,
+.support-detail-report > span {
+    color: #777;
+    font-size: 13px;
+}
+
+.support-detail-grid strong,
+.support-detail-report strong {
+    color: #292929;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   CÁC BÊN LIÊN QUAN
+========================================= */
+
+.support-detail-parties {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.support-detail-party {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 13px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    min-width: 0;
+}
+
+.support-detail-party > svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #e76b35;
+    font-size: 18px;
+}
+
+.support-detail-party div {
+    min-width: 0;
+}
+
+.support-detail-party strong {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-size: 13px;
+}
+
+.support-detail-party p {
+    margin: 0 0 4px;
+    color: #222;
+    font-size: 14px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.support-detail-party small {
+    color: #777;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   NỘI DUNG BÁO CÁO BAN ĐẦU
+========================================= */
+
+.support-detail-report {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 18px;
+    padding: 0;
+    background: transparent;
+    border-radius: 0;
+}
+
+.support-detail-report > span {
+    margin-top: 8px;
+}
+
+.support-detail-report strong {
+    padding: 0;
+    color: #292929;
+    font-size: 14px;
+}
+
+.support-detail-report p {
+    margin: 0;
+    padding: 0;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.support-detail-report p {
+    margin: 0;
+    color: #333;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   ẢNH MINH CHỨNG ĐÃ LƯU
+========================================= */
+
+.support-detail-image-group {
+    margin-top: 18px;
+}
+
+.support-detail-image-group h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.support-detail-image-group h4 svg {
+    flex-shrink: 0;
+    color: #e76b35;
+}
+
+.support-detail-attachments {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 120px));
+    gap: 10px;
+}
+
+.support-detail-attachment {
+    display: block;
+    height: 100px;
+    overflow: hidden;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f8f9fa;
+}
+
+.support-detail-attachment img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease;
+}
+
+.support-detail-attachment:hover img {
+    transform: scale(1.06);
+}
+
+.support-detail-empty {
+    margin: 0;
+    color: #999;
+    font-size: 13px;
+}
+
+/* =========================================
+   YÊU CẦU XÁC MINH CỦA ADMIN
+========================================= */
+
+.support-detail-admin {
+    background: #fffaf5;
+    border-color: #f3d5bd;
+}
+
+.support-detail-admin h3 {
+    color: #8b451f;
+}
+
+.support-detail-admin-content {
+    padding: 14px;
+    color: #7b421f;
+    background: #fff1e5;
+    border: 1px solid #f7dfcb;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   THÔNG BÁO CHỈ ĐỌC
+========================================= */
+
+.support-detail-readonly-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    color: #79551c;
+    background: #fff8e8;
+    border: 1px solid #f3dfb3;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.support-detail-readonly-notice svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* =========================================
+   THÔNG BÁO LỖI
+========================================= */
+
+.support-form-error {
+    padding: 11px;
+    background: #fff0ef;
+    border: 1px solid #f1c3be;
+    border-radius: 6px;
+    color: #c0392b;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.support-form-footer {
+    flex-shrink: 0;
+    padding: 16px 24px;
+    border-top: 1px solid #eee;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    background: #fff;
+}
+
+.support-form-footer button {
+    padding: 10px 20px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.support-form-footer button:first-child {
+    background: white;
+    border: 1px solid #ddd;
+    color: #555;
+}
+
+.support-form-footer button:first-child:hover {
+    background: #f5f5f5;
+}
+
+.support-form-footer button:last-child {
+    background: #c23b22;
+    border: 1px solid #c23b22;
+    color: white;
+}
+
+.support-form-footer button:last-child:hover {
+    background: #a82f1b;
+    border-color: #a82f1b;
+}
+
+.support-form-footer button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   RESPONSIVE TABLET VÀ MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+    .support-form-overlay {
+        padding: 12px;
+    }
+
+    .support-form-modal {
+        max-height: 94vh;
+    }
+
+    .support-form-header,
+    .support-form-body {
+        padding: 16px;
+    }
+
+    .support-form-footer {
+        padding: 14px 16px;
+    }
+
+    .support-detail-section {
+        padding: 14px;
+    }
+
+    .support-detail-parties {
+        grid-template-columns: 1fr;
+    }
+
+    .support-form-images {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .support-form-overlay {
+        padding: 8px;
+    }
+
+    .support-form-modal {
+        max-height: 96vh;
+        border-radius: 9px;
+    }
+
+    .support-form-header h2 {
+        font-size: 18px;
+    }
+
+    .support-form-header,
+    .support-form-body {
+        padding: 14px;
+    }
+
+    .support-form-footer {
+        padding: 12px 14px;
+    }
+
+    .support-detail-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .support-detail-parties {
+        grid-template-columns: 1fr;
+    }
+
+    .support-detail-section h3 {
+        font-size: 15px;
+    }
+
+    .support-detail-attachments {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .support-detail-attachment {
+        height: 85px;
+    }
+
+    .support-form-images {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .support-form-image img {
+        height: 80px;
+    }
+
+    .support-form-footer button {
+        flex: 1;
+        padding: 10px 12px;
+    }
+}

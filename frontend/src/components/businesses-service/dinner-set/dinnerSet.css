@@ -1,5 +1,7 @@
 
-/* Nền modal phủ toàn màn hình */
+/* =====================================================
+   NỀN MODAL
+===================================================== */
 .booking-modal-overlay {
     position: fixed;
     inset: 0;
@@ -10,6 +12,7 @@
     align-items: center;
 
     padding: 24px;
+
     background: rgba(0, 0, 0, 0.55);
     backdrop-filter: blur(5px);
     -webkit-backdrop-filter: blur(5px);
@@ -17,23 +20,50 @@
     animation: bookingOverlayFadeIn 0.25s ease;
 }
 
-/* Khung modal */
+/* =====================================================
+   KHUNG MODAL
+===================================================== */
 .booking-modal {
     position: relative;
+
     width: 100%;
     max-width: 900px;
     max-height: 90vh;
+
     overflow-y: auto;
 
     padding: 28px;
+
     border-radius: 14px;
     background: #fff;
+
     box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
 
     animation: bookingModalSlideIn 0.3s ease;
 }
 
-/* Nút đóng modal */
+/* Thanh cuộn */
+.booking-modal::-webkit-scrollbar {
+    width: 7px;
+}
+
+.booking-modal::-webkit-scrollbar-track {
+    background: #f5f5f5;
+    border-radius: 10px;
+}
+
+.booking-modal::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.booking-modal::-webkit-scrollbar-thumb:hover {
+    background: #aaa;
+}
+
+/* =====================================================
+   NÚT ĐÓNG
+===================================================== */
 .booking-modal-close {
     position: absolute;
     top: 14px;
@@ -46,13 +76,16 @@
     width: 38px;
     height: 38px;
     padding: 0;
+
     border: none;
     border-radius: 50%;
 
     background: #f2f2f2;
     color: #333;
+
     font-size: 28px;
     line-height: 1;
+
     cursor: pointer;
 
     transition: background 0.2s ease;
@@ -62,26 +95,33 @@
     background: #e0e0e0;
 }
 
-/* Phần tiêu đề */
+/* =====================================================
+   TIÊU ĐỀ
+===================================================== */
 .booking-modal-header {
-    padding-right: 36px;
-    margin-bottom: 24px;
+    padding-right: 40px;
+    margin-bottom: 25px;
 }
 
 .booking-modal-header h2 {
     margin: 0 0 8px;
+
     color: #c23b22;
     font-size: 26px;
+    font-weight: 700;
 }
 
 .booking-modal-header p {
     margin: 0;
-    color: #666;
+
+    color: #777;
     font-size: 14px;
     line-height: 1.6;
 }
 
-/* Bố cục form */
+/* =====================================================
+   FORM
+===================================================== */
 .booking-form {
     width: 100%;
 }
@@ -95,6 +135,7 @@
 .booking-form-group {
     display: flex;
     flex-direction: column;
+
     min-width: 0;
     gap: 8px;
 }
@@ -103,6 +144,7 @@
     grid-column: 1 / -1;
 }
 
+/* Nhãn */
 .booking-form-group label {
     color: #333;
     font-size: 14px;
@@ -113,21 +155,25 @@
     color: #e53935;
 }
 
+/* Ô nhập liệu */
 .booking-form-group input,
 .booking-form-group select,
 .booking-form-group textarea {
     box-sizing: border-box;
+
     width: 100%;
-    min-height: 44px;
-    padding: 10px 12px;
+    min-height: 45px;
+    padding: 10px 13px;
 
     border: 1px solid #d6d6d6;
     border-radius: 7px;
+
     outline: none;
 
     background: #fff;
     color: #333;
-    font: inherit;
+
+    font-family: inherit;
     font-size: 14px;
 
     transition:
@@ -136,10 +182,11 @@
 }
 
 .booking-form-group textarea {
-    min-height: 90px;
+    min-height: 95px;
     resize: vertical;
 }
 
+/* Khi focus */
 .booking-form-group input:focus,
 .booking-form-group select:focus,
 .booking-form-group textarea:focus {
@@ -147,13 +194,97 @@
     box-shadow: 0 0 0 3px rgba(194, 59, 34, 0.12);
 }
 
+/* Ô bị khóa */
+.booking-form-group input:disabled,
 .booking-form-group select:disabled {
     background: #f5f5f5;
-    color: #777;
+    color: #888;
     cursor: not-allowed;
 }
 
-/* Các nút cuối form */
+/* Ghi chú nhỏ dưới ô nhập */
+.booking-form-group small {
+    color: #777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   PHẦN TIỀN ĐẶT CỌC
+===================================================== */
+.booking-deposit-preview {
+    padding: 16px;
+
+    border: 1px solid #f0d5ca;
+    border-radius: 10px;
+
+    background: #fffaf8;
+}
+
+.booking-deposit-preview label {
+    color: #9f3825;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.booking-deposit-preview input {
+    min-height: 48px;
+
+    border-color: #e8c5b9;
+    background: #fff;
+
+    color: #c23b22;
+    font-size: 17px;
+    font-weight: 700;
+}
+
+/* =====================================================
+   THÔNG BÁO
+===================================================== */
+.booking-message {
+    padding: 25px;
+
+    color: #666;
+    font-size: 14px;
+    text-align: center;
+}
+
+.booking-empty {
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.booking-empty p {
+    margin-bottom: 18px;
+    color: #666;
+}
+
+.booking-error,
+.booking-success {
+    margin-top: 16px;
+    padding: 12px 15px;
+
+    border-radius: 7px;
+
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.booking-error {
+    border: 1px solid #f1b9b9;
+    background: #fff1f1;
+    color: #c62828;
+}
+
+.booking-success {
+    border: 1px solid #b8dfc2;
+    background: #effaf2;
+    color: #218838;
+}
+
+/* =====================================================
+   CÁC NÚT CUỐI FORM
+===================================================== */
 .booking-form-actions {
     display: flex;
     justify-content: flex-end;
@@ -162,6 +293,7 @@
 
     margin-top: 26px;
     padding-top: 20px;
+
     border-top: 1px solid #eee;
 }
 
@@ -169,10 +301,13 @@
 .booking-submit-btn {
     min-height: 44px;
     padding: 11px 20px;
+
     border-radius: 7px;
 
+    font-family: inherit;
     font-size: 14px;
     font-weight: 600;
+
     cursor: pointer;
 
     transition:
@@ -205,23 +340,7 @@
     transform: scale(0.98);
 }
 
-.booking-message {
-    padding: 25px;
-    text-align: center;
-    color: #666;
-    font-size: 14px;
-}
-
-.booking-error {
-    margin-top: 15px;
-    padding: 12px 15px;
-    border: 1px solid #f1b9b9;
-    border-radius: 7px;
-    background: #fff1f1;
-    color: #c62828;
-    font-size: 14px;
-}
-
+/* Trạng thái vô hiệu hóa */
 .booking-submit-btn:disabled,
 .booking-cancel-btn:disabled,
 .booking-modal-close:disabled {
@@ -229,9 +348,9 @@
     cursor: not-allowed;
 }
 
-
-
-/* Hiệu ứng xuất hiện */
+/* =====================================================
+   HIỆU ỨNG
+===================================================== */
 @keyframes bookingOverlayFadeIn {
     from {
         opacity: 0;
@@ -254,7 +373,9 @@
     }
 }
 
-/* Giao diện điện thoại */
+/* =====================================================
+   ĐIỆN THOẠI
+===================================================== */
 @media (max-width: 600px) {
     .booking-modal-overlay {
         align-items: center;
@@ -290,7 +411,9 @@
     }
 }
 
-/* Hạn chế chuyển động nếu người dùng bật tùy chọn này */
+/* =====================================================
+   GIẢM CHUYỂN ĐỘNG
+===================================================== */
 @media (prefers-reduced-motion: reduce) {
     .booking-modal-overlay,
     .booking-modal {

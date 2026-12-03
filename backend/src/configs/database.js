@@ -1,16 +1,18 @@
-const mysql = require('mysql2/promise');
+
+const mysql = require('mysql2/promise');// Sử dụng promise để thực hiện truy vấn bất đồng bộ dễ đọc hơn.
 const dotenv = require('dotenv');
 
 dotenv.config();
 
-// Tạo pool kết nối
+// Tạo một nhóm kết nối đến mysql
 const pool = mysql.createPool({
     host: process.env.DB_HOST,
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_DATABASE,
-    port: process.env.DB_PORT || 3306,
-    connectionLimit: 10, // số kết nối tối đa trong pool
+    port: process.env.DB_PORT,
+    connectionLimit: 10, 
+    // Số kết nối tối đa trong pool. ví dụ có 15 yêu cầu kết nối cùng lúc thì 10 yêu cầu có thể được cấp kết nối còn 5 yêu cầu phải chờ.
 });
 
 // Kiểm tra kết nối theo chuẩn Promise (async/await)

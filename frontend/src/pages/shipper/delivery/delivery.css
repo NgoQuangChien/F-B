@@ -1,0 +1,1476 @@
+
+/* ==========================================
+   1. THIẾT LẬP CHUNG
+========================================== */
+
+.delivery-page {
+    width: 100%;
+    max-width: 100%;
+    padding: 25px;
+    box-sizing: border-box;
+    color: #333;
+    background: #f8f8f8;
+}
+
+.delivery-page * {
+    box-sizing: border-box;
+}
+
+.delivery-page button,
+.delivery-page input,
+.delivery-page select,
+.delivery-page textarea {
+    font-family: inherit;
+}
+
+/* ==========================================
+   2. HEADER
+========================================== */
+
+.delivery-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.delivery-header h2 {
+    margin: 0 0 7px;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.delivery-header p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.delivery-refresh-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-shrink: 0;
+    padding: 10px 16px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    background: #fff;
+    color: #444;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-refresh-btn:hover {
+    background: #f2f2f2;
+}
+
+.delivery-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   3. THANH TÌM KIẾM
+========================================== */
+
+.delivery-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.delivery-search {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    max-width: 550px;
+    padding: 11px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.delivery-search svg {
+    flex-shrink: 0;
+    color: #888;
+}
+
+.delivery-search input {
+    width: 100%;
+    min-width: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #333;
+    font-size: 14px;
+}
+
+.delivery-search input::placeholder {
+    color: #aaa;
+}
+
+.delivery-count {
+    color: #666;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   4. TAB TRẠNG THÁI
+========================================== */
+
+.delivery-status-tabs {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    border-bottom: 1px solid #e5e5e5;
+    scrollbar-width: thin;
+}
+
+.delivery-status-tabs button {
+    position: relative;
+    flex-shrink: 0;
+    padding: 12px 2px;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    color: #777;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color 0.2s;
+}
+
+.delivery-status-tabs button:hover {
+    color: #c23b22;
+    background: transparent;
+}
+
+.delivery-status-tabs button.active {
+    color: #c23b22;
+    background: transparent;
+    font-weight: 600;
+}
+
+.delivery-status-tabs button.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    border-radius: 3px 3px 0 0;
+    background: #c23b22;
+}
+
+.delivery-status-tabs button:focus-visible {
+    outline: 2px solid #c23b22;
+    outline-offset: -2px;
+}
+
+/* ==========================================
+   5. DANH SÁCH ĐƠN HÀNG
+========================================== */
+
+.delivery-list {
+    width: 100%;
+}
+
+.delivery-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+}
+
+/* ==========================================
+   6. CARD ĐƠN HÀNG
+========================================== */
+
+.delivery-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+    width: 100%;
+    min-width: 0;
+    padding: 20px 22px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    transition: box-shadow 0.2s;
+}
+
+.delivery-card:hover {
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+}
+
+.delivery-card-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.delivery-card-header {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #eee;
+}
+
+.delivery-card-header > div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+}
+
+.delivery-card-header strong {
+    overflow-wrap: anywhere;
+    font-size: 15px;
+}
+
+.delivery-card-label {
+    color: #888;
+    font-size: 12px;
+}
+
+/* Thông tin quán */
+
+.delivery-card-info {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 25px;
+    padding-top: 14px;
+}
+
+.delivery-info-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    min-width: 0;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.delivery-info-row svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #c23b22;
+}
+
+.delivery-info-row span {
+    overflow-wrap: anywhere;
+}
+
+/* Phần bên phải card */
+
+.delivery-card-side {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 14px;
+    min-width: 290px;
+    padding-left: 20px;
+    border-left: 1px solid #eee;
+}
+
+.delivery-order-status {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
+}
+
+.delivery-order-status > span {
+    color: #777;
+    font-size: 13px;
+}
+
+.delivery-order-status strong {
+    display: inline-block;
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Màu từng trạng thái */
+
+.delivery-order-status .status-waiting {
+    background: #fff3df;
+    color: #b7791f;
+}
+
+.delivery-order-status .status-assigned {
+    background: #e8f1ff;
+    color: #2763a5;
+}
+
+.delivery-order-status .status-picked_up {
+    background: #e8f1ff;
+    color: #2763a5;
+}
+
+.delivery-order-status .status-delivering {
+    background: #e8f5ff;
+    color: #08749c;
+}
+
+.delivery-order-status .status-failed {
+    background: #fff0ef;
+    color: #c23b22;
+}
+
+.delivery-order-status .status-delivered {
+    background: #e8f7ed;
+    color: #25834a;
+}
+
+.delivery-order-status .status-cancelled {
+    background: #f1f1f1;
+    color: #777;
+}
+
+/* ==========================================
+   7. NÚT TRÊN CARD
+========================================== */
+
+.delivery-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+}
+
+.delivery-detail-btn,
+.delivery-accept-btn,
+.delivery-close-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 13px;
+    border-radius: 7px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+    white-space: nowrap;
+}
+
+.delivery-detail-btn {
+    flex: 1;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #555;
+}
+
+.delivery-detail-btn:hover {
+    background: #f5f5f5;
+}
+
+.delivery-accept-btn {
+    flex: 1;
+    border: none;
+    background: #c23b22;
+    color: #fff;
+    font-weight: 600;
+}
+
+.delivery-accept-btn:hover {
+    background: #a92f1a;
+}
+
+.delivery-detail-btn:disabled,
+.delivery-accept-btn:disabled,
+.delivery-close-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   8. TRẠNG THÁI DANH SÁCH TRỐNG
+========================================== */
+
+.delivery-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    padding: 30px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fff;
+    text-align: center;
+}
+
+.delivery-empty > svg {
+    margin-bottom: 15px;
+    color: #bbb;
+    font-size: 40px;
+}
+
+.delivery-empty h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.delivery-empty p {
+    color: #888;
+    font-size: 14px;
+}
+
+.delivery-empty button {
+    margin-top: 10px;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 6px;
+    background: #c23b22;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ==========================================
+   9. LỚP PHỦ MODAL
+========================================== */
+
+.delivery-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+}
+
+/* ==========================================
+   10. MODAL CHI TIẾT ĐƠN
+========================================== */
+
+.delivery-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+    animation: deliveryModalIn 0.2s ease;
+}
+
+.delivery-loading-modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px;
+    border-radius: 12px;
+    background: #fff;
+    text-align: center;
+}
+
+@keyframes deliveryModalIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header modal */
+
+.delivery-modal-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 15px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #eee;
+    background: #fff;
+}
+
+.delivery-modal-header h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.delivery-modal-header span {
+    color: #888;
+    font-size: 13px;
+}
+
+.delivery-modal-header button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    background: #f5f5f5;
+    color: #555;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-modal-header button:hover {
+    background: #ffe8e3;
+    color: #c23b22;
+}
+
+.delivery-modal-header button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* Nội dung modal */
+
+.delivery-modal-body {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px 22px;
+    overflow-y: auto;
+}
+
+.delivery-detail-section {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #eee;
+}
+
+.delivery-detail-section:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.delivery-detail-section h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ==========================================
+   11. THÔNG TIN CHI TIẾT ĐƠN
+========================================== */
+
+.delivery-detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 11px;
+    font-size: 14px;
+}
+
+.delivery-detail-row:last-child {
+    margin-bottom: 0;
+}
+
+.delivery-detail-row span {
+    color: #777;
+}
+
+.delivery-detail-row strong {
+    max-width: 65%;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.delivery-detail-price {
+    color: #c23b22;
+}
+
+/* Thông tin quán và khách */
+
+.delivery-detail-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 12px;
+    color: #555;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.delivery-detail-info:last-child {
+    margin-bottom: 0;
+}
+
+.delivery-detail-info svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+    color: #c23b22;
+}
+
+.delivery-detail-info span {
+    overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   12. DANH SÁCH MÓN ĂN
+========================================== */
+
+.delivery-item-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.delivery-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 13px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.delivery-item:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.delivery-item-image {
+    width: 68px;
+    height: 68px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+.delivery-item-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    font-size: 14px;
+}
+
+.delivery-item-content strong {
+    overflow-wrap: anywhere;
+}
+
+.delivery-item-content > span,
+.delivery-item-content small {
+    color: #777;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.delivery-item-price {
+    flex-shrink: 0;
+    color: #c23b22;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+/* ==========================================
+   13. THÔNG BÁO
+========================================== */
+
+.delivery-detail-note {
+    padding: 12px;
+    border-radius: 7px;
+    background: #fff8ed;
+    color: #805b25;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* ==========================================
+   14. FOOTER MODAL CHI TIẾT
+========================================== */
+
+.delivery-modal-footer {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    flex-shrink: 0;
+    padding: 15px 22px;
+    border-top: 1px solid #eee;
+    background: #fff;
+}
+
+.delivery-close-btn {
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #555;
+}
+
+.delivery-close-btn:hover {
+    background: #f5f5f5;
+}
+
+/* ==========================================
+   15. CÁC NÚT CẬP NHẬT TRẠNG THÁI
+========================================== */
+
+.delivery-action-btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 14px;
+    border: none;
+    border-radius: 7px;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-action-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.delivery-pickup-btn {
+    background: #2763a5;
+}
+
+.delivery-pickup-btn:hover {
+    background: #1d4f87;
+}
+
+.delivery-start-btn {
+    background: #08749c;
+}
+
+.delivery-start-btn:hover {
+    background: #065e7e;
+}
+
+.delivery-complete-btn {
+    background: #25834a;
+}
+
+.delivery-complete-btn:hover {
+    background: #1b693a;
+}
+
+.delivery-failed-btn {
+    background: #c23b22;
+}
+
+.delivery-failed-btn:hover {
+    background: #a92f1a;
+}
+
+/* ==========================================
+   16. ẢNH XÁC NHẬN NHẬN HÀNG / GIAO HÀNG
+========================================== */
+
+.delivery-image-group {
+    margin-top: 15px;
+}
+
+.delivery-image-group h5 {
+    margin: 0 0 10px;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Khu vực tải ảnh */
+
+.delivery-image-upload-section {
+    margin-top: 15px;
+}
+
+.delivery-image-upload-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.delivery-image-upload-heading h5 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #333;
+    font-size: 14px;
+}
+
+.delivery-image-upload-heading h5 svg {
+    color: #c23b22;
+}
+
+.delivery-image-upload-heading > span {
+    flex-shrink: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+/* Gallery ảnh */
+
+.delivery-image-gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 10px 0;
+}
+
+.delivery-image-item {
+    display: block;
+    width: 110px;
+    height: 110px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f5f5f5;
+}
+
+.delivery-image-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s;
+}
+
+.delivery-image-item:hover img {
+    transform: scale(1.05);
+}
+
+.delivery-no-image {
+    margin: 8px 0;
+    color: #999;
+    font-size: 13px;
+}
+
+/* Nút chọn ảnh */
+
+.delivery-image-select-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border: 1px dashed #c23b22;
+    border-radius: 7px;
+    background: #fff;
+    color: #c23b22;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-image-select-btn:hover {
+    background: #fff5f2;
+    border-style: solid;
+}
+
+/* Danh sách ảnh vừa chọn */
+
+.delivery-selected-images {
+    margin-top: 12px;
+    padding: 13px;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    background: #fafafa;
+}
+
+.delivery-selected-images > p {
+    margin: 0 0 8px;
+    color: #444;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.delivery-selected-image-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 7px 0;
+    color: #555;
+    font-size: 13px;
+}
+
+.delivery-selected-image-item svg {
+    flex-shrink: 0;
+    color: #c23b22;
+}
+
+.delivery-selected-image-item span {
+    overflow-wrap: anywhere;
+    word-break: break-word;
+}
+
+/* Nút tải ảnh và hủy chọn */
+
+.delivery-upload-btn,
+.delivery-remove-selected-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin: 10px 8px 0 0;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-upload-btn {
+    background: #c23b22;
+    color: #fff;
+}
+
+.delivery-upload-btn:hover {
+    background: #a82f1a;
+}
+
+.delivery-remove-selected-btn {
+    background: #eee;
+    color: #444;
+}
+
+.delivery-remove-selected-btn:hover {
+    background: #ddd;
+}
+
+.delivery-upload-btn:disabled,
+.delivery-remove-selected-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Hướng dẫn và giới hạn */
+
+.delivery-image-guide,
+.delivery-image-upload-section small {
+    display: block;
+    margin-top: 10px;
+    color: #777;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.delivery-image-limit {
+    margin-top: 10px;
+    color: #25834a;
+    font-size: 13px;
+}
+
+.delivery-image-divider {
+    margin: 18px 0;
+    border-top: 1px solid #eee;
+}
+
+/* ==========================================
+   17. MODAL BÁO CÁO SỰ CỐ
+========================================== */
+
+.delivery-failure-overlay {
+    z-index: 1100;
+}
+
+.delivery-failure-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 8px 35px rgba(0, 0, 0, 0.18);
+    animation: deliveryModalIn 0.2s ease;
+}
+
+.delivery-failure-body {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px 22px;
+    overflow-y: auto;
+}
+
+.delivery-failure-body > p {
+    margin: 0 0 8px;
+    color: #666;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.delivery-failure-body label {
+    margin-top: 5px;
+    color: #444;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.delivery-failure-body select,
+.delivery-failure-body textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: #333;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.delivery-failure-body select:focus,
+.delivery-failure-body textarea:focus {
+    border-color: #c23b22;
+    box-shadow: 0 0 0 2px rgba(194, 59, 34, 0.08);
+}
+
+.delivery-failure-body select:disabled,
+.delivery-failure-body textarea:disabled {
+    background: #f5f5f5;
+    cursor: not-allowed;
+}
+
+.delivery-failure-body textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+/* Cảnh báo */
+
+.delivery-failure-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 7px;
+    padding: 11px;
+    border-radius: 7px;
+    background: #fff3df;
+    color: #94651e;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.delivery-failure-warning svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+/* Nội dung sự cố ở modal chi tiết */
+
+.delivery-failed-note {
+    background: #fff0ef;
+    color: #a8321c;
+}
+
+.delivery-failed-note strong {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 7px;
+}
+
+.delivery-failed-note p {
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+.delivery-failed-note small {
+    color: #94651e;
+}
+
+/* ==========================================
+   18. RESPONSIVE - TABLET
+========================================== */
+
+@media (max-width: 900px) {
+    .delivery-card {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .delivery-card-side {
+        align-items: stretch;
+        min-width: 0;
+        padding: 14px 0 0;
+        border-top: 1px solid #eee;
+        border-left: none;
+    }
+
+    .delivery-order-status {
+        align-items: flex-start;
+    }
+
+    .delivery-card-actions {
+        max-width: 100%;
+    }
+}
+
+/* ==========================================
+   19. RESPONSIVE - MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+    .delivery-page {
+        padding: 14px;
+    }
+
+    /* Header */
+
+    .delivery-header {
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .delivery-header h2 {
+        font-size: 21px;
+    }
+
+    .delivery-header p {
+        font-size: 13px;
+        line-height: 1.5;
+    }
+
+    .delivery-refresh-btn {
+        padding: 9px 11px;
+        font-size: 12px;
+    }
+
+    /* Tìm kiếm */
+
+    .delivery-toolbar {
+        align-items: stretch;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .delivery-search {
+        max-width: none;
+    }
+
+    .delivery-count {
+        text-align: right;
+    }
+
+    /* Tabs */
+
+    .delivery-status-tabs {
+        gap: 22px;
+        margin-bottom: 16px;
+    }
+
+    .delivery-status-tabs button {
+        padding: 11px 2px;
+        font-size: 12px;
+    }
+
+    /* Card */
+
+    .delivery-card {
+        padding: 15px;
+    }
+
+    .delivery-card-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .delivery-card-actions {
+        flex-direction: column;
+    }
+
+    .delivery-card-actions button {
+        width: 100%;
+    }
+
+    /* Modal */
+
+    .delivery-overlay {
+        align-items: center;
+        padding: 10px;
+    }
+
+    .delivery-modal,
+    .delivery-failure-modal {
+        max-height: 94vh;
+        border-radius: 10px;
+    }
+
+    .delivery-modal-header {
+        padding: 15px;
+    }
+
+    .delivery-modal-header h3 {
+        font-size: 17px;
+    }
+
+    .delivery-modal-body {
+        gap: 16px;
+        padding: 16px 15px;
+    }
+
+    .delivery-modal-footer {
+        flex-direction: column-reverse;
+        align-items: stretch;
+        padding: 13px 15px;
+    }
+
+    .delivery-modal-footer button {
+        width: 100%;
+        min-height: 42px;
+        flex: none;
+    }
+
+    /* Thông tin đơn */
+
+    .delivery-detail-row {
+        gap: 10px;
+        font-size: 13px;
+    }
+
+    .delivery-detail-row strong {
+        max-width: 60%;
+    }
+
+    /* Món ăn */
+
+    .delivery-item {
+        gap: 9px;
+    }
+
+    .delivery-item-image {
+        width: 55px;
+        height: 55px;
+    }
+
+    .delivery-item-content {
+        font-size: 13px;
+    }
+
+    .delivery-item-content > span,
+    .delivery-item-content small {
+        font-size: 12px;
+    }
+
+    .delivery-item-price {
+        font-size: 12px;
+    }
+
+    /* Ảnh */
+
+    .delivery-image-item {
+        width: 95px;
+        height: 95px;
+    }
+
+    .delivery-image-upload-heading {
+        align-items: flex-start;
+    }
+
+    .delivery-image-upload-heading h5 {
+        font-size: 13px;
+    }
+
+    .delivery-image-select-btn {
+        width: 100%;
+    }
+
+    .delivery-upload-btn,
+    .delivery-remove-selected-btn {
+        width: 100%;
+        margin-right: 0;
+    }
+
+    /* Modal sự cố */
+
+    .delivery-failure-body {
+        padding: 16px;
+    }
+}
+
+/* ==========================================
+   20. RESPONSIVE - MÀN HÌNH RẤT NHỎ
+========================================== */
+
+@media (max-width: 380px) {
+    .delivery-header {
+        flex-direction: column;
+    }
+
+    .delivery-refresh-btn {
+        align-self: flex-end;
+    }
+
+    .delivery-card {
+        padding: 12px;
+    }
+
+    .delivery-image-item {
+        width: 85px;
+        height: 85px;
+    }
+
+    .delivery-detail-row {
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .delivery-detail-row strong {
+        max-width: 100%;
+        text-align: left;
+    }
+}
+
+
+/* ==========================================
+   ĐỊA CHỈ VÀ NÚT CHỈ ĐƯỜNG
+========================================== */
+
+.delivery-address-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+}
+
+.delivery-address-text {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+/* NÚT CHỈ ĐƯỜNG */
+
+.delivery-direction-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+
+    flex-shrink: 0;
+
+    padding: 7px 11px;
+
+    border: 1px solid #c23b22;
+    border-radius: 6px;
+
+    background: #fff;
+    color: #c23b22;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    white-space: nowrap;
+
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.delivery-direction-btn:hover:not(:disabled) {
+    background: #c23b22;
+    color: #fff;
+}
+
+.delivery-direction-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 576px) {
+    .delivery-address-row {
+        flex-wrap: wrap;
+    }
+
+    .delivery-address-text {
+        flex-basis: calc(100% - 35px);
+    }
+
+    .delivery-direction-btn {
+        margin-left: 28px;
+    }
+}
+
+
+/* NÚT BÁO CÁO SỰ CỐ HỖ TRỢ */
+
+.delivery-support-btn {
+    background: #fff;
+    color: #c23b22;
+    border: 1px solid #c23b22;
+}
+
+.delivery-support-btn:hover {
+    background: #c23b22;
+    color: #fff;
+}
+
+/* SỐ LƯỢNG YÊU CẦU XÁC MINH */
+
+.verification-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 20px;
+    height: 20px;
+    margin-left: 7px;
+    padding: 0 5px;
+    border-radius: 20px;
+    background: #c23b22;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* NỘI DUNG YÊU CẦU XÁC MINH */
+
+.delivery-verification-content {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}

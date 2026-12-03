@@ -544,8 +544,8 @@
 }
 
 .booking-status--cancelled {
-  background: #f0f1f4;
-  color: #777d8a;
+  background: #ffebeb;
+  color: #d13c3c;
 }
 
 /* Row actions */
@@ -597,6 +597,25 @@
   border-color: #f5caca;
 }
 
+
+.booking-action-button.complete {
+    color: #ffffff;
+    background: #16a34a;
+    border: 1px solid #16a34a;
+}
+
+.booking-action-button.complete:hover {
+    background: #15803d;
+    border-color: #15803d;
+}
+
+.booking-modal__accept {
+    background: #16a34a;
+}
+
+.booking-modal__accept:hover {
+    background: #15803d;
+}
 /* Empty state and footer */
 
 .booking-empty {
@@ -997,6 +1016,18 @@
 }
 
 
+/* Nội dung yêu cầu tài nguyên */
+.booking-resource-selected__info strong {
+    display: block;
+    font-size: 13px;
+}
+
+
+.booking-resource-card__select {
+  font-size: 13px;
+  color: #ff0202;
+  font-weight: 600;
+}
 
 
 .booking-resource-legend {
@@ -1175,3 +1206,397 @@
     }
 }
 
+
+
+/* =====================================================
+   NÚT LÀM MỚI DANH SÁCH
+===================================================== */
+
+.booking-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: #fff;
+    color: #444;
+    cursor: pointer;
+}
+
+.booking-refresh-button:hover {
+    background: #f5f5f5;
+}
+
+.booking-refresh-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   TRẠNG THÁI HOÀN TIỀN TRONG BẢNG
+===================================================== */
+
+.booking-refund-status {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    margin-top: 7px;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.booking-refund-status--pending {
+    background: #fff7ed;
+    color: #c2410c;
+}
+
+.booking-refund-status--processing {
+    background: #eff6ff;
+    color: #1d4ed8;
+}
+
+.booking-refund-status--unknown {
+    background: #fffbeb;
+    color: #b45309;
+}
+
+.booking-refund-status--completed {
+    background: #f0fdf4;
+    color: #15803d;
+}
+
+.booking-refund-status--failed {
+    background: #fef2f2;
+    color: #dc2626;
+}
+
+/* =====================================================
+   KHU VỰC THÔNG TIN HOÀN TIỀN
+===================================================== */
+
+.booking-refund-detail {
+    margin-top: 22px;
+    padding: 16px;
+    border: 1px solid #e5e7eb;
+    border-radius: 9px;
+    background: #fff;
+}
+
+.booking-refund-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.booking-refund-header h3 {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+}
+
+.booking-refund-header h3 svg {
+    color: #c23b22;
+}
+
+.booking-refund-header button {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #fff;
+    color: #444;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.booking-refund-header button:hover {
+    background: #f5f5f5;
+}
+
+.booking-refund-header button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* =====================================================
+   CẢNH BÁO HOÀN TIỀN
+===================================================== */
+
+.booking-refund-warning {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    margin-top: 13px;
+    padding: 13px;
+    border: 1px solid #fecaca;
+    border-radius: 7px;
+    background: #fef2f2;
+    color: #b91c1c;
+}
+
+.booking-refund-warning > svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.booking-refund-warning strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.booking-refund-warning p {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.booking-refund-warning.unknown {
+    border-color: #fde68a;
+    background: #fffbeb;
+    color: #92400e;
+}
+
+/* =====================================================
+   THÔNG BÁO ĐANG XỬ LÝ
+===================================================== */
+
+.booking-refund-info {
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+/* =====================================================
+   HOÀN TIỀN THÀNH CÔNG
+===================================================== */
+
+.booking-refund-success {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-top: 13px;
+    padding: 12px;
+    border-radius: 7px;
+    background: #f0fdf4;
+    color: #15803d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* =====================================================
+   LỊCH SỬ HOÀN TIỀN
+===================================================== */
+
+.booking-refund-history {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.booking-refund-history h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 13px;
+    color: #333;
+}
+
+.booking-refund-history__list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.booking-refund-history__item {
+    padding: 13px;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    background: #fafafa;
+}
+
+.booking-refund-history__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.booking-refund-history__reason {
+    margin: 9px 0 0;
+    padding-top: 9px;
+    border-top: 1px solid #e5e7eb;
+    color: #666;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.booking-refund-empty {
+    color: #888;
+    font-size: 13px;
+}
+
+/* =====================================================
+   HIỆU ỨNG LÀM MỚI
+===================================================== */
+
+.booking-spin {
+    animation: booking-spin 1s linear infinite;
+}
+
+@keyframes booking-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 600px) {
+    .booking-refund-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .booking-refund-history__top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+/* =====================================================
+   MODAL NHẬP LÝ DO TỪ CHỐI BOOKING
+===================================================== */
+
+.booking-reject-modal {
+    max-width: 550px;
+}
+
+.booking-reject-description {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #fff7ed;
+    color: #9a3412;
+}
+
+.booking-reject-description svg {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.booking-reject-description p {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.booking-reject-label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.booking-reject-label span {
+    color: #dc2626;
+    margin-left: 4px;
+}
+
+.booking-reject-textarea {
+    display: block;
+    width: 100%;
+    min-height: 120px;
+    padding: 12px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    resize: vertical;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    box-sizing: border-box;
+}
+
+.booking-reject-textarea:focus {
+    border-color: #c23b22;
+    box-shadow: 0 0 0 3px rgba(194, 59, 34, 0.1);
+}
+
+.booking-reject-textarea:disabled {
+    background: #f3f4f6;
+    cursor: not-allowed;
+}
+
+.booking-reject-count {
+    margin-top: 6px;
+    text-align: right;
+    color: #777;
+    font-size: 12px;
+}
+
+
+.booking-reject-modal .booking-modal__reject:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+@media (max-width: 576px) {
+    .booking-reject-modal {
+        width: calc(100% - 24px);
+        max-width: none;
+        margin: 12px;
+    }
+}
+
+
+/* =====================================================
+   THỜI GIAN ĐẾM NGƯỢC XÁC NHẬN BOOKING
+===================================================== */
+
+.booking-countdown {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 7px;
+    color: #39b31a;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.booking-countdown--warning {
+    color: #d97706;
+}
+
+.booking-countdown--expired {
+    color: #dc2626;
+}
+
+.booking-countdown--unknown {
+    color: #6b7280;
+}

@@ -1,0 +1,211 @@
+
+/* Khung chứa bảng giao dịch */
+.transaction-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* Bảng giao dịch */
+.transaction-table {
+    width: 100%;
+    min-width: 950px;
+    border-collapse: collapse;
+    color: #455a64;
+    font-size: 13px;
+}
+
+/* Tiêu đề các cột */
+.transaction-table thead {
+    background: #f5f8fa;
+}
+
+.transaction-table th {
+    padding: 15px 13px;
+    border-bottom: 1px solid #e5eaf0;
+    color: #546e7a;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+/* Nội dung từng dòng */
+.transaction-table td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #edf0f2;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+
+.transaction-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.transaction-table tbody tr:hover {
+    background: #fafcfb;
+}
+
+/* Mã giao dịch */
+.transaction-id {
+    color: #546e7a;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Nội dung giao dịch */
+.transaction-description {
+    display: inline-block;
+    max-width: 230px;
+    color: #455a64;
+    overflow-wrap: anywhere;
+}
+
+/* Số tiền giao dịch */
+.transaction-amount {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.transaction-amount svg {
+    font-size: 12px;
+}
+
+/* Tiền đi vào ví */
+.transaction-amount-in {
+    color: #16866a;
+}
+
+/* Tiền đi ra khỏi ví */
+.transaction-amount-out {
+    color: #e05252;
+}
+
+/* Trạng thái giao dịch */
+.transaction-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #eceff1;
+    color: #607d8b;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Giao dịch thành công */
+.transaction-status-success {
+    background: #d1fae5;
+    color: #047857;
+}
+
+/* Giao dịch đang chờ hoặc đang xử lý */
+.transaction-status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+/* Giao dịch thất bại, đã hủy hoặc đảo ngược */
+.transaction-status-failed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+/* Nút xem chi tiết giao dịch */
+.transaction-detail-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border: 1px solid #c8e6dc;
+    border-radius: 6px;
+    background: #f0faf6;
+    color: #16866a;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.transaction-detail-button:hover:not(:disabled) {
+    border-color: #16866a;
+    background: #16866a;
+    color: #fff;
+}
+
+.transaction-detail-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Trạng thái đang tải dữ liệu */
+.transaction-table-loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 160px;
+    padding: 20px;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    background: #fff;
+    color: #78909c;
+    font-size: 14px;
+}
+
+/* Trạng thái chưa có giao dịch */
+.transaction-table-empty {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 180px;
+    padding: 24px;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    background: #fff;
+    color: #90a4ae;
+    text-align: center;
+}
+
+.transaction-table-empty svg {
+    margin-bottom: 12px;
+    font-size: 30px;
+}
+
+.transaction-table-empty p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Giao diện máy tính bảng */
+@media (max-width: 768px) {
+    .transaction-table {
+        min-width: 850px;
+    }
+
+    .transaction-table th,
+    .transaction-table td {
+        padding: 12px 10px;
+    }
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 480px) {
+    .transaction-table-loading,
+    .transaction-table-empty {
+        min-height: 140px;
+    }
+
+    .transaction-table-empty svg {
+        font-size: 26px;
+    }
+}

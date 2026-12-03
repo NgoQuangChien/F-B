@@ -1,0 +1,438 @@
+
+/* Khu vực tổng thể của trang lịch sử rút tiền */
+.withdraw-history-page {
+    width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+    color: #263238;
+}
+
+/* Tiêu đề trang và nút làm mới */
+.withdraw-history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.withdraw-history-header h2 {
+    margin: 18px 0 8px;
+    color: #263238;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.withdraw-history-header p {
+    margin: 0;
+    color: #78909c;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Nút quay lại ví tiền */
+.withdraw-back-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    background: #fff;
+    color: #455a64;
+    font-size: 13px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.withdraw-back-btn:hover {
+    background: #f1f5f9;
+    border-color: #b0bec5;
+}
+
+/* Nút làm mới danh sách */
+.withdraw-refresh-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: none;
+    border-radius: 8px;
+    background: #f24747;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.withdraw-refresh-btn:hover:not(:disabled) {
+    background: #dc2121;
+}
+
+.withdraw-refresh-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* Khu vực tìm kiếm và lọc trạng thái */
+.withdraw-history-filter {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 17px;
+    margin-bottom: 20px;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+.withdraw-history-filter form {
+    flex: 1;
+    min-width: 0;
+}
+
+/* Ô tìm kiếm mã yêu cầu */
+.withdraw-search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 500px;
+    min-height: 42px;
+    padding: 0 10px;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    background: #fff;
+}
+
+.withdraw-search-box > svg {
+    flex-shrink: 0;
+    color: #90a4ae;
+}
+
+.withdraw-search-box input {
+    flex: 1;
+    width: 100%;
+    min-width: 0;
+    border: none;
+    outline: none;
+    color: #263238;
+    font-size: 13px;
+}
+
+.withdraw-search-box input::placeholder {
+    color: #b0bec5;
+}
+
+.withdraw-search-box button {
+    flex-shrink: 0;
+    padding: 8px 13px;
+    border: none;
+    border-radius: 6px;
+    background: #f75656;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.withdraw-search-box button:hover {
+    background: #d72222;
+}
+
+/* Bộ lọc trạng thái */
+.withdraw-history-filter select {
+    width: 190px;
+    min-height: 42px;
+    padding: 8px 12px;
+    border: 1px solid #dce3e8;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #455a64;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.withdraw-history-filter select:focus {
+    border-color: #16866a;
+}
+
+/* Thông báo lỗi khi tải dữ liệu */
+.withdraw-history-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 15px;
+    margin-bottom: 18px;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    background: #fff5f5;
+    color: #c62828;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.withdraw-history-error > svg {
+    flex-shrink: 0;
+}
+
+.withdraw-history-error span {
+    flex: 1;
+}
+
+.withdraw-history-error button {
+    flex-shrink: 0;
+    padding: 7px 12px;
+    border: 1px solid #ef9a9a;
+    border-radius: 6px;
+    background: #fff;
+    color: #c62828;
+    cursor: pointer;
+}
+
+.withdraw-history-error button:hover {
+    background: #ffebee;
+}
+
+/* Khung chứa bảng, cho phép cuộn ngang trên màn hình nhỏ */
+.withdraw-history-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    background: #fff;
+}
+
+/* Bảng lịch sử rút tiền */
+.withdraw-history-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.withdraw-history-table thead {
+    background: #f5f8fa;
+}
+
+.withdraw-history-table th {
+    padding: 15px 13px;
+    border-bottom: 1px solid #e5eaf0;
+    color: #546e7a;
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.withdraw-history-table td {
+    padding: 14px 13px;
+    border-bottom: 1px solid #edf0f2;
+    color: #455a64;
+    vertical-align: middle;
+    line-height: 1.5;
+}
+
+.withdraw-history-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.withdraw-history-table tbody tr:hover {
+    background: #fafcfb;
+}
+
+/* Số tiền rút */
+.withdraw-amount {
+    color: #d97706 !important;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Trạng thái yêu cầu rút tiền */
+.withdraw-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.withdraw-status-pending {
+    background: #fff3cd;
+    color: #856404;
+}
+
+.withdraw-status-approved {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.withdraw-status-processing {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.withdraw-status-completed {
+    background: #d1fae5;
+    color: #047857;
+}
+
+.withdraw-status-rejected,
+.withdraw-status-failed {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.withdraw-status-cancelled {
+    background: #eceff1;
+    color: #607d8b;
+}
+
+/* Trạng thái bảng đang tải hoặc không có dữ liệu */
+.withdraw-table-empty {
+    height: 150px;
+    color: #90a4ae !important;
+    text-align: center;
+    vertical-align: middle !important;
+}
+
+.withdraw-table-empty > svg {
+    display: block;
+    margin: 0 auto 10px;
+    font-size: 25px;
+}
+
+.withdraw-table-empty p {
+    margin: 0;
+}
+
+.wallet-loading-icon {
+    animation: withdraw-spin 1s linear infinite;
+}
+
+@keyframes withdraw-spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Khu vực phân trang */
+.withdraw-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 16px 4px;
+    color: #78909c;
+    font-size: 13px;
+}
+
+.withdraw-pagination > div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.withdraw-pagination button {
+    min-height: 34px;
+    padding: 7px 12px;
+    border: 1px solid #dce3e8;
+    border-radius: 7px;
+    background: #fff;
+    color: #455a64;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.withdraw-pagination button:hover:not(:disabled) {
+    border-color: #16866a;
+    color: #16866a;
+}
+
+.withdraw-pagination button:disabled {
+    background: #f5f7f8;
+    color: #b0bec5;
+    cursor: not-allowed;
+}
+
+.withdraw-pagination span {
+    white-space: nowrap;
+}
+
+/* Giao diện máy tính bảng */
+@media (max-width: 768px) {
+    .withdraw-history-page {
+        padding: 18px;
+    }
+
+    .withdraw-history-header {
+        flex-wrap: wrap;
+    }
+
+    .withdraw-history-filter {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .withdraw-search-box {
+        max-width: none;
+    }
+
+    .withdraw-history-filter select {
+        width: 100%;
+    }
+}
+
+/* Giao diện điện thoại */
+@media (max-width: 480px) {
+    .withdraw-history-page {
+        padding: 12px;
+    }
+
+    .withdraw-history-header h2 {
+        font-size: 21px;
+    }
+
+    .withdraw-history-header p {
+        font-size: 12px;
+    }
+
+    .withdraw-refresh-btn {
+        width: 100%;
+    }
+
+    .withdraw-history-filter {
+        padding: 12px;
+    }
+
+    .withdraw-search-box {
+        gap: 7px;
+        padding: 0 8px;
+    }
+
+    .withdraw-search-box button {
+        padding: 8px;
+    }
+
+    .withdraw-pagination {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .withdraw-pagination > div {
+        width: 100%;
+        justify-content: space-between;
+    }
+}

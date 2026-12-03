@@ -1,0 +1,345 @@
+
+.paypal-account {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    color: #292929;
+}
+
+.paypal-account-header {
+    margin-bottom: 22px;
+}
+
+.paypal-account-header h2 {
+    padding-top: 20px;
+    margin: 0 0 8px;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+.paypal-account-header p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.paypal-account-card {
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.04);
+}
+
+.paypal-account-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 22px 24px;
+    border-bottom: 1px solid #eee;
+}
+
+.paypal-brand {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.paypal-logo {
+    width: 48px;
+    height: 48px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    background: #003087;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 800;
+    font-style: italic;
+}
+
+.paypal-brand h3 {
+    margin: 0 0 5px;
+    font-size: 17px;
+}
+
+.paypal-brand p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.paypal-status {
+    padding: 7px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.paypal-status.not-linked,
+.paypal-status.revoked {
+    color: #666;
+    background: #eee;
+}
+
+.paypal-status.pending {
+    color: #9a6700;
+    background: #fff1c2;
+}
+
+.paypal-status.linked {
+    color: #168044;
+    background: #e4f7ec;
+}
+
+.paypal-status.restricted {
+    color: #c0392b;
+    background: #fde8e6;
+}
+
+.paypal-account-body {
+    padding: 24px;
+}
+
+.paypal-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 14px 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.paypal-info-row:first-child {
+    padding-top: 0;
+}
+
+.paypal-info-row:last-child {
+    padding-bottom: 0;
+    border-bottom: none;
+}
+
+.paypal-info-row span {
+    color: #777;
+    font-size: 14px;
+}
+
+.paypal-info-row strong {
+    font-size: 14px;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.receive-yes {
+    color: #168044;
+}
+
+.receive-no {
+    color: #d97706;
+}
+
+.paypal-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 18px 10px;
+}
+
+.paypal-empty-icon {
+    width: 65px;
+    height: 65px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 15px;
+    border-radius: 50%;
+    background: #f0f5ff;
+    color: #003087;
+    font-size: 32px;
+}
+
+.paypal-empty h3 {
+    margin: 0 0 9px;
+    font-size: 17px;
+}
+
+.paypal-empty p {
+    max-width: 430px;
+    margin: 0;
+    color: #888;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.paypal-account-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    padding: 18px 24px;
+    background: #fafafa;
+    border-top: 1px solid #eee;
+}
+
+.paypal-footer-note {
+    color: #777;
+    font-size: 13px;
+}
+
+.paypal-link-btn,
+.paypal-unlink-btn {
+    padding: 11px 18px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.paypal-link-btn {
+    color: #fff;
+    background: #0070ba;
+}
+
+.paypal-link-btn:hover {
+    background: #005ea6;
+}
+
+.paypal-unlink-btn {
+    color: #d64545;
+    background: #fff;
+    border: 1px solid #e5bcbc;
+}
+
+.paypal-unlink-btn:hover {
+    background: #fff0f0;
+}
+
+.paypal-link-btn:disabled,
+.paypal-unlink-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.paypal-message {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.pending-message {
+    color: #9a6700;
+    background: #fff5d6;
+}
+
+.restricted-message {
+    color: #c0392b;
+    background: #fde8e6;
+}
+
+.paypal-account-guide {
+    margin-top: 20px;
+    padding: 20px 24px;
+    background: #f8faff;
+    border: 1px solid #e6edfa;
+    border-radius: 10px;
+}
+
+.paypal-account-guide h3 {
+    margin: 0 0 12px;
+    font-size: 15px;
+}
+
+.paypal-account-guide ul {
+    margin: 0;
+    padding-left: 20px;
+}
+
+.paypal-account-guide li {
+    margin-bottom: 9px;
+    color: #666;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.paypal-account-guide li:last-child {
+    margin-bottom: 0;
+}
+
+
+.paypal-account-header {
+    margin-bottom: 22px;
+}
+
+.paypal-account-header h2 {
+    margin: 0 0 8px;
+    font-size: 23px;
+}
+
+.paypal-account-header p {
+    margin: 0;
+    color: #777;
+    font-size: 14px;
+}
+
+.paypal-account-loading {
+    padding: 30px;
+    text-align: center;
+    color: #777;
+}
+
+.paypal-error {
+    margin-top: 15px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    color: #c0392b;
+    background: #fde8e6;
+    font-size: 14px;
+}
+
+.paypal-link-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+
+@media (max-width: 600px) {
+    .paypal-account-top {
+        padding: 17px;
+        align-items: flex-start;
+    }
+
+    .paypal-account-body {
+        padding: 18px;
+    }
+
+    .paypal-account-footer {
+        padding: 16px;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .paypal-link-btn,
+    .paypal-unlink-btn {
+        width: 100%;
+    }
+
+    .paypal-info-row {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .paypal-info-row strong {
+        text-align: left;
+    }
+}

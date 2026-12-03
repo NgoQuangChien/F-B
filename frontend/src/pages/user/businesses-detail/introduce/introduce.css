@@ -28,6 +28,7 @@
 
 /* Tiêu đề chính */
 .introduce-title {
+    font-size: 24px;
     color: #C23B22;
     margin: 10px 0;
 }
@@ -98,10 +99,8 @@
 .introduce-rating-container {
     display: flex;
     align-items: center;
-    border: 1px solid #000000;
-    border-radius: 10px;
     gap: 5px;
-    padding: 10px;
+    padding: 10px 0px;
 }
 
 .introduce-info-rating {
@@ -194,4 +193,84 @@
     .introduce-item {
         font-size: 16px;
     }
+}
+
+.introduce-rating-container {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.introduce-rating-container h1 {
+    margin: 0;
+    font-size: 50px;
+}
+
+.introduce-info-rating {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.introduce-stars {
+    position: relative;
+    display: inline-block;
+    width: fit-content;
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: 3px;
+}
+
+.introduce-stars-empty {
+    color: #d0d0d0;
+}
+
+.introduce-stars-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    color: #ffc107;
+    white-space: nowrap;
+}
+
+.introduce-info-rating span {
+    font-size: 14px;
+    color: #666;
+}
+
+/* Đánh giá theo tiêu chí */
+.introduce-question-summary {
+    margin-top: 25px;
+}
+
+.introduce-question-summary h3 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #C23B22;
+}
+
+.introduce-question-summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 12px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.introduce-question-summary-item span {
+    font-size: 16px;
+    color: #262626;
+}
+
+.introduce-question-summary-item strong {
+    font-size: 14px;
+    color: #333;
+    white-space: nowrap;
+}
+
+.introduce-no-rating {
+    font-size: 14px;
+    color: #888;
 }

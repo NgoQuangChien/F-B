@@ -1,0 +1,52 @@
+.statistical {
+    width: 100%;
+    padding: 24px;
+    box-sizing: border-box;
+}
+
+.statistical h2 {
+    margin: 0 0 24px 0;
+}
+
+.statistical-total {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 24px;
+}
+
+.statistical-chart {
+    width: 100%;
+    box-sizing: border-box;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.chart-header {
+    width: 100%;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.chart-header h3 {
+    margin: 0;
+}
+
+.chart-header select {
+    padding: 9px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.chart-canvas {
+    width: 100%;
+    height: 400px;
+}

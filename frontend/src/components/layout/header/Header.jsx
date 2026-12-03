@@ -1,12 +1,17 @@
 
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { FaBell, FaRightFromBracket } from "react-icons/fa6";
+import {
+    FaBell,
+    FaRightFromBracket,
+    FaCartShopping
+} from "react-icons/fa6";
 import { toast } from 'react-toastify';
 
 import Login from '../../auth/login/Login';
 import Register from '../../auth/register/Register';
 import employeeApi from '../../../api/employeeApi';
+import useCart from '../../../stores/useCart';
 
 import Logo from '../../../assets/image/logo-1.png';
 import Avatar from '../../../assets/image/avatar.png';
@@ -18,9 +23,12 @@ function Header() {
     const [openUserDropdown, setOpenUserDropdown] = useState(false);
     const [openAuth, setOpenAuth] = useState(null);
 
+    // Lấy tổng số lượng món trong giỏ hàng
+    const { totalQuantity } = useCart();
+
     const [user, setUser] = useState(() => {
         try {
-            return JSON.parse(localStorage.getItem("user")) || null;
+            return JSON.parse(sessionStorage.getItem("user")) || null;
         } catch (error) {
             return null;
         }
@@ -66,87 +74,105 @@ function Header() {
 
         if (!isConfirmed) return;
 
-        localStorage.removeItem("user");
-        localStorage.removeItem("accessToken");
+        sessionStorage.removeItem("user");
+        sessionStorage.removeItem("accessToken");
+        
 
         setUser(null);
         setOpenUserDropdown(false);
         setOpenAuth(null);
-
         navigate("/", { replace: true });
+
+        localStorage.removeItem("shoppingCart_guest");
+
+        cartStore.reloadCart();
+
+        
 
         toast.success("Đăng xuất thành công!");
     };
 
     // Xử lý sau khi đăng nhập thành công
     const handleLoginSuccess = async (userData) => {
-      if (!userData) {
-          toast.error("Không nhận được thông tin tài khoản!");
-          return;
-      }
+        if (!userData) {
+            toast.error("Không nhận được thông tin tài khoản!");
+            return;
+        }
 
-      let updatedUser = { ...userData };
+        let updatedUser = { ...userData };
 
-      const isManager = userData.roles?.some(
-          (role) => role.roleName === "manage"
-      );
+        const isManager = userData.roles?.some(
+            (role) => role.roleName === "manage"
+        );
 
-      if (isManager) {
-          try {
-              // Lấy thông tin quán được phân công
-              const result = await employeeApi.getMyBusiness();
+        if (isManager) {
+            try {
+                // Lấy thông tin quán được phân công
+                const result = await employeeApi.getMyBusiness();
 
-              console.log("Thông tin quán API trả về:", result.data);
+                console.log("Thông tin quán API trả về:", result.data);
 
-              const businessId = result.data?.data?.businessId;
+                const businessId = result.data?.data?.businessId;
 
-              if (!businessId) {
-                  toast.error("Tài khoản chưa được phân công quán!");
-                  return;
-              }
+                if (!businessId) {
+                    toast.error("Tài khoản chưa được phân công quán!");
+                    return;
+                }
 
-              updatedUser.businessId = businessId;
+                updatedUser.businessId = businessId;
 
-          } catch (error) {
-              console.error("Lỗi lấy thông tin quán:", error);
+            } catch (error) {
+                console.error("Lỗi lấy thông tin quán:", error);
 
-              toast.error(
-                  error.response?.data?.message ||
-                  "Không thể lấy thông tin quán!"
-              );
+                toast.error(
+                    error.response?.data?.message ||
+                    "Không thể lấy thông tin quán!"
+                );
 
-              return;
-          }
-      }
+                return;
+            }
+        }
 
-      // Chỉ lưu sau khi đã lấy được businessId
-      setUser(updatedUser);
+        // Chỉ lưu sau khi đã lấy được businessId
+        setUser(updatedUser);
 
-      localStorage.setItem(
-          "user",
-          JSON.stringify(updatedUser)
-      );
+        sessionStorage.setItem(
+            "user",
+            JSON.stringify(updatedUser)
+        );
 
-      setOpenAuth(null);
-      setOpenUserDropdown(false);
+        setOpenAuth(null);
+        setOpenUserDropdown(false);
 
-      if (isManager) {
-          navigate(`/thong-tin-quan/${updatedUser.businessId}`, {
-              replace: true
-          });
-      }
-  };
+        if (isManager) {
+            navigate(`/thong-tin-quan/${updatedUser.businessId}`, {
+                replace: true
+            });
+        }
+    };
+
+    // Điều hướng đến giỏ hàng
+    const handleOpenCart = () => {
+        navigate("/gio-hang");
+        setOpenUserDropdown(false);
+    };
 
     return (
         <header className='header'>
 
-            <img src={Logo} alt="Logo" className="logo" />
+            {/* Logo */}
+            <img
+                src={Logo}
+                alt="Logo"
+                className="logo"
+                onClick={() => navigate("/")}
+                style={{ cursor: "pointer" }}
+            />
 
+            {/* Menu điều hướng */}
             <div className="nav-links">
-                <NavLink
-                    to="/"
-                    className="nav-item"
-                >
+
+                <NavLink to="/" className="nav-item">
                     Trang chủ
                 </NavLink>
 
@@ -172,16 +198,41 @@ function Header() {
                 >
                     Yêu thích
                 </NavLink>
+
             </div>
 
+            {/* Khu vực bên phải */}
             <div className="header-right">
 
-                <div className="nav-item">
+                {/* Giỏ hàng */}
+                <button
+                    type="button"
+                    className="header-cart-btn"
+                    onClick={handleOpenCart}
+                    title="Giỏ hàng"
+                >
+                    <FaCartShopping className="cart-icon" />
+
+                    {totalQuantity > 0 && (
+                        <span className="cart-count">
+                            {totalQuantity > 99
+                                ? "99+"
+                                : totalQuantity}
+                        </span>
+                    )}
+                </button>
+
+                {/* Thông báo */}
+                <div className="nav-item notification-btn">
                     <FaBell className="bell-icon" />
                 </div>
 
+                {/* Người dùng đã đăng nhập */}
                 {user ? (
-                    <div className="user-info" ref={userInfoRef}>
+                    <div
+                        className="user-info"
+                        ref={userInfoRef}
+                    >
 
                         <img
                             src={Avatar}
@@ -196,15 +247,15 @@ function Header() {
                             <div className="user-dropdown">
 
                                 {!hasRole("manage") && (
-                                  <div>
-                                    <NavLink
-                                        to="/"
-                                        className="user-dropdown-item"
-                                        onClick={handleNavigate}
-                                    >
-                                        Trang chủ
-                                    </NavLink>
-                                </div>
+                                    <div>
+                                        <NavLink
+                                            to="/"
+                                            className="user-dropdown-item"
+                                            onClick={handleNavigate}
+                                        >
+                                            Trang chủ
+                                        </NavLink>
+                                    </div>
                                 )}
 
                                 {/* Chủ quán */}
@@ -246,6 +297,31 @@ function Header() {
                                     </div>
                                 )}
 
+                                {/* {(hasRole("shipper")||hasRole("owner")) && (
+                                    <div>
+                                        <NavLink
+                                            to="/vi-cua-toi"
+                                            className="user-dropdown-item"
+                                            onClick={handleNavigate}
+                                        >
+                                            Ví của tôi
+                                        </NavLink>
+                                    </div>
+                                )} */}
+
+
+                                {hasRole("shipper") && (
+                                    <div>
+                                        <NavLink
+                                            to="/lien-ket-pay-pal"
+                                            className="user-dropdown-item"
+                                            onClick={handleNavigate}
+                                        >
+                                            Liên kết tài khoản PayPal
+                                        </NavLink>
+                                    </div>
+                                )}
+
                                 {/* Người dùng */}
                                 {hasRole("user") && (
                                     <>
@@ -273,19 +349,19 @@ function Header() {
 
                                 {/* Đăng ký hồ sơ giao hàng */}
                                 {!hasRole("owner") &&
-                                 !hasRole("manage") &&
-                                 !hasRole("admin") &&
-                                 !hasRole("shipper") && (
-                                    <div>
-                                        <NavLink
-                                            to="/dang-ky-ho-so-giao-hang"
-                                            className="user-dropdown-item"
-                                            onClick={handleNavigate}
-                                        >
-                                            Đăng ký hồ sơ giao hàng
-                                        </NavLink>
-                                    </div>
-                                )}
+                                    !hasRole("manage") &&
+                                    !hasRole("admin") &&
+                                    !hasRole("shipper") && (
+                                        <div>
+                                            <NavLink
+                                                to="/dang-ky-ho-so-giao-hang"
+                                                className="user-dropdown-item"
+                                                onClick={handleNavigate}
+                                            >
+                                                Đăng ký hồ sơ giao hàng
+                                            </NavLink>
+                                        </div>
+                                    )}
 
                                 {/* Quản trị viên */}
                                 {hasRole("admin") && (
@@ -300,8 +376,33 @@ function Header() {
                                     </div>
                                 )}
 
+                                {hasRole("admin") && (
+                                    <div>
+                                        <NavLink
+                                            to="/quan-tri-he-thong/quan-ly-ho-tro"
+                                            className="user-dropdown-item"
+                                            onClick={handleNavigate}
+                                        >
+                                            Quản lý hỗ trợ
+                                        </NavLink>
+                                    </div>
+                                )}
+
+                                {hasRole("admin") && (
+                                    <div>
+                                        <NavLink
+                                            to="/quan-tri-he-thong/thong-ke"
+                                            className="user-dropdown-item"
+                                            onClick={handleNavigate}
+                                        >
+                                            Thống kê
+                                        </NavLink>
+                                    </div>
+                                )}
+
                                 <hr className="user-dropdown-line" />
 
+                                {/* Đăng xuất */}
                                 <div
                                     className='logout-btn'
                                     onClick={handleLogout}
@@ -314,7 +415,10 @@ function Header() {
                         )}
                     </div>
                 ) : (
+
+                    /* Chưa đăng nhập */
                     <div className="auth-btn">
+
                         <button
                             className="login-btn"
                             onClick={() => setOpenAuth('login')}
@@ -328,6 +432,7 @@ function Header() {
                         >
                             Đăng ký
                         </button>
+
                     </div>
                 )}
             </div>

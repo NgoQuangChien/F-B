@@ -8,6 +8,8 @@ const authMiddleware = require("../middlewares/auth");
 // =====================================================
 // 1. DỊCH VỤ CỦA QUÁN
 // =====================================================
+
+// Lấy danh sách dịch vụ theo quán
 router.get(
     "/services/:businessId",
     bookingController.getServicesByBusiness
@@ -24,37 +26,40 @@ router.post(
     bookingController.createBooking
 );
 
-// Xem danh sách đặt chỗ của mình
+
+// Lấy danh sách đặt chỗ của khách hàng
 router.get(
     "/myBookings",
     authMiddleware,
     bookingController.getMyBookings
 );
 
-// Xem chi tiết đặt chỗ của mình
+// Lấy chi tiết một lượt đặt chỗ
 router.get(
     "/myBookings/:bookingId",
     authMiddleware,
     bookingController.getMyBookingDetail
 );
 
-// Hủy đặt chỗ
+// Hủy lượt đặt chỗ
 router.put(
     "/cancelBooking/:bookingId",
     authMiddleware,
     bookingController.cancelBooking
 );
 
+// =====================================================
+// 3. QUÁN QUẢN LÝ ĐẶT CHỖ
+// =====================================================
 
-// QUẢN LÝ ĐẶT CHỖ CỦA QUÁN
-// Xem danh sách đặt chỗ
+// Lấy danh sách đặt chỗ của quán
 router.get(
     "/business/:businessId",
     authMiddleware,
     bookingController.getBookingsByBusiness
 );
 
-// Xem chi tiết đặt chỗ
+// Lấy chi tiết lượt đặt chỗ
 router.get(
     "/business/:businessId/:bookingId",
     authMiddleware,
@@ -68,18 +73,29 @@ router.get(
     bookingController.getResourcesByBooking
 );
 
-// Xác nhận đặt chỗ và phân tài nguyên
+// Xác nhận đặt chỗ và phân bổ tài nguyên
 router.put(
     "/business/:businessId/confirm/:bookingId",
     authMiddleware,
     bookingController.confirmBooking
 );
 
-// Từ chối đặt chỗ
+// Từ chối yêu cầu đặt chỗ
 router.put(
     "/business/:businessId/reject/:bookingId",
     authMiddleware,
     bookingController.rejectBooking
+);
+
+// =====================================================
+// 4. TIỀN CỌC
+// =====================================================
+
+// Khách hàng xem số tiền cọc của lượt đặt chỗ
+router.get(
+    "/:bookingId/deposit",
+    authMiddleware,
+    bookingController.calculateBookingDeposit
 );
 
 module.exports = router;

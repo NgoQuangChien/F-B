@@ -1,8 +1,15 @@
+
 import CardMenu from "../card-menu/CardMenu";
 import "./menuList.css";
 
-function MenuList({ dishes = [], onOrder }) {
-    if (dishes.length === 0) {
+function MenuList({
+    dishes = [],
+    mode = "business",
+    onOrder,
+    onOrderNow,
+    onAddToCart
+}) {
+    if (!dishes.length) {
         return (
             <div className="menu-list-empty">
                 Không tìm thấy món ăn phù hợp.
@@ -17,7 +24,10 @@ function MenuList({ dishes = [], onOrder }) {
                     <CardMenu
                         key={dish.dishId}
                         dish={dish}
+                        mode={mode}
                         onOrder={onOrder}
+                        onOrderNow={onOrderNow}
+                        onAddToCart={onAddToCart}
                     />
                 ))}
             </div>

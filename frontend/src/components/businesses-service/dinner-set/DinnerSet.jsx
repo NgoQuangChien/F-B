@@ -1,22 +1,13 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { toast } from "react-toastify";
 import bookingApi from "../../../api/bookingApi";
+import bookingPaymentApi from "../../../api/bookingPaymentApi";
 import "./dinnerSet.css";
 
-// Các giờ bắt đầu từ 08:00 đến 22:00
-const startTimes = Array.from({ length: 15 }, (_, index) =>
-    `${String(index + 8).padStart(2, "0")}:00`
-);
-
-// Thời lượng
-const durations = [
-    { value: "1", label: "1 giờ" },
-    { value: "2", label: "2 giờ" },
-    { value: "3", label: "3 giờ" },
-    { value: "4", label: "4 giờ" }
-];
-
-// Lấy ngày hiện tại theo múi giờ Việt Nam
+// =====================================================
+// LẤY NGÀY HIỆN TẠI THEO MÚI GIỜ VIỆT NAM
+// =====================================================
 function getToday() {
     const parts = new Intl.DateTimeFormat("en-CA", {
         timeZone: "Asia/Ho_Chi_Minh",
@@ -32,7 +23,9 @@ function getToday() {
     return `${values.year}-${values.month}-${values.day}`;
 }
 
-// Lấy giờ hiện tại theo múi giờ Việt Nam
+// =====================================================
+// LẤY GIỜ HIỆN TẠI THEO MÚI GIỜ VIỆT NAM
+// =====================================================
 function getCurrentTime() {
     const parts = new Intl.DateTimeFormat("en-GB", {
         timeZone: "Asia/Ho_Chi_Minh",
@@ -48,44 +41,77 @@ function getCurrentTime() {
     return `${values.hour}:${values.minute}`;
 }
 
-// Lọc giờ bắt đầu hợp lệ
-function getAvailableStartTimes(bookingDate) {
-    if (!bookingDate) return [];
-
-    const today = getToday();
-
-    // Ngày trong quá khứ
-    if (bookingDate < today) {
-        return [];
-    }
-
-    // Ngày tương lai: hiển thị tất cả giờ
-    if (bookingDate > today) {
-        return startTimes;
-    }
-
-    // Ngày hôm nay: chỉ hiển thị giờ chưa qua
-    const currentTime = getCurrentTime();
-
-    return startTimes.filter(time => time > currentTime);
+// =====================================================
+// GIỜ BẮT ĐẦU SỚM NHẤT
+// =====================================================
+function getMinStartTime(bookingDate) {
+    return bookingDate === getToday() ? getCurrentTime() : "00:00";
 }
 
-// Tính giờ kết thúc
+// =====================================================
+// KIỂM TRA GIỜ BẮT ĐẦU
+// =====================================================
+function isValidStartTime(bookingDate, startTime) {
+    if (!bookingDate || !startTime) return false;
+    if (bookingDate < getToday()) return false;
+
+    if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(startTime)) {
+        return false;
+    }
+
+    if (bookingDate === getToday()) {
+        return startTime >= getCurrentTime();
+    }
+
+    return true;
+}
+
+// =====================================================
+// TÍNH GIỜ KẾT THÚC DỰ KIẾN
+// =====================================================
 function calculateEndTime(startTime, duration) {
-    if (!startTime || !duration) return "";
+    if (!startTime || duration === "") return "";
 
-    const [hours, minutes] = startTime.split(":").map(Number);
-    const totalMinutes =
-        hours * 60 + minutes + Number(duration) * 60;
+    const hours = Number(duration);
 
-    if (totalMinutes >= 1440) return "";
+    if (!Number.isFinite(hours) || hours <= 0 || hours > 24) {
+        return "";
+    }
+
+    const [hour, minute] = startTime.split(":").map(Number);
+    const totalMinutes = hour * 60 + minute + Math.round(hours * 60);
+
+    const endHour = Math.floor(totalMinutes / 60) % 24;
+    const endMinute = totalMinutes % 60;
 
     return (
-        `${String(Math.floor(totalMinutes / 60)).padStart(2, "0")}:` +
-        `${String(totalMinutes % 60).padStart(2, "0")}`
+        `${String(endHour).padStart(2, "0")}:` +
+        `${String(endMinute).padStart(2, "0")}`
     );
 }
 
+// =====================================================
+// ĐỊNH DẠNG TIỀN VIỆT NAM
+// =====================================================
+function formatVND(amount) {
+    return new Intl.NumberFormat("vi-VN").format(amount) + " VNĐ";
+}
+
+// =====================================================
+// CHUYỂN GIÁ TRỊ BOOLEAN TỪ DATABASE
+// =====================================================
+function toBoolean(value) {
+    return (
+        value === true ||
+        value === 1 ||
+        value === "1" ||
+        value === "true"
+    );
+}
+
+// =====================================================
+// FORM MẶC ĐỊNH
+// =====================================================
 const initialForm = {
     serviceId: "",
     customerName: "",
@@ -96,6 +122,7 @@ const initialForm = {
     serviceOption: "",
     areaPreference: "",
     numberOfPeople: "2",
+    requestedResourceQuantity: "1",
     customerNote: ""
 };
 
@@ -103,28 +130,23 @@ function DinnerSet({ businessId, onClose }) {
     const [services, setServices] = useState([]);
     const [loadingServices, setLoadingServices] = useState(true);
     const [submitting, setSubmitting] = useState(false);
-
-    const [error, setError] = useState("");
-    const [success, setSuccess] = useState("");
-
     const [formData, setFormData] = useState(initialForm);
 
-    console.log("Business ID nhận được:", businessId);
-
-    // Lấy dịch vụ của quán
+    // =================================================
+    // 1. LẤY DANH SÁCH DỊCH VỤ
+    // =================================================
     useEffect(() => {
         let isMounted = true;
 
         const fetchServices = async () => {
             if (!businessId || !Number.isInteger(Number(businessId))) {
-                setError("Không tìm thấy mã quán hợp lệ.");
+                toast.error("Không tìm thấy mã quán hợp lệ.");
                 setLoadingServices(false);
                 return;
             }
 
             try {
                 setLoadingServices(true);
-                setError("");
 
                 const response =
                     await bookingApi.getServicesByBusinessId(businessId);
@@ -155,7 +177,7 @@ function DinnerSet({ businessId, onClose }) {
                 console.error("Lỗi lấy dịch vụ:", err);
 
                 if (isMounted) {
-                    setError(
+                    toast.error(
                         err.response?.data?.message ||
                         err.message ||
                         "Không thể tải danh sách dịch vụ."
@@ -175,7 +197,9 @@ function DinnerSet({ businessId, onClose }) {
         };
     }, [businessId]);
 
-    // Dịch vụ được chọn
+    // =================================================
+    // 2. DỊCH VỤ ĐƯỢC CHỌN
+    // =================================================
     const selectedService = useMemo(() => {
         return services.find(
             service =>
@@ -189,33 +213,238 @@ function DinnerSet({ businessId, onClose }) {
         selectedService?.billingType
     );
 
-    const supportsPeople =
-        Number(selectedService?.supportsPeople) === 1;
+    const supportsPeople = toBoolean(selectedService?.supportsPeople);
+    const requiresResource = toBoolean(selectedService?.requiresResource);
+    const supportsDuration = toBoolean(selectedService?.supportsDuration);
 
-    const endTime = isHourly
+    const hasDuration = isHourly || supportsDuration;
+
+    // =================================================
+    // 3. XÁC ĐỊNH Ô SỐ LƯỢNG CẦN HIỂN THỊ
+    // =================================================
+    const showPeopleInput = supportsPeople;
+
+    const showResourceQuantityInput =
+        requiresResource && !supportsPeople;
+
+    const resourceUnitName =
+        selectedService?.resourceUnitName?.trim() || "tài nguyên";
+
+    const resourceQuantityLabel =
+        `Số lượng ${resourceUnitName.toLowerCase()}`;
+
+    // =================================================
+    // 4. TÍNH GIỜ KẾT THÚC DỰ KIẾN
+    // =================================================
+    const endTime = hasDuration
         ? calculateEndTime(formData.startTime, formData.duration)
-        : null;
+        : "";
 
-    // Danh sách giờ hợp lệ theo ngày đã chọn
-    const availableStartTimes = useMemo(() => {
-        return getAvailableStartTimes(formData.bookingDate);
-    }, [formData.bookingDate]);
+    // =================================================
+    // 5. CẤU HÌNH TIỀN ĐẶT CỌC
+    // =================================================
+    const depositUnit = selectedService?.depositUnit;
+    const depositValue = Number(selectedService?.depositValue ?? 0);
 
-    // Tự động chọn giờ hợp lệ khi đổi ngày hoặc dịch vụ
-    useEffect(() => {
-        if (!hasStartTime || !formData.bookingDate) {
+    // =================================================
+    // 6. TÍNH TIỀN ĐẶT CỌC DỰ KIẾN
+    // =================================================
+    const depositEstimate = useMemo(() => {
+        if (!selectedService) {
+            return {
+                amount: null,
+                message: "Vui lòng chọn dịch vụ."
+            };
+        }
+
+        if (!depositUnit || selectedService.depositValue == null) {
+            return {
+                amount: null,
+                message: "Dịch vụ chưa có cấu hình tiền đặt cọc."
+            };
+        }
+
+        if (!Number.isFinite(depositValue) || depositValue < 0) {
+            return {
+                amount: null,
+                message: "Cấu hình tiền đặt cọc không hợp lệ."
+            };
+        }
+
+        if (depositValue === 0) {
+            return {
+                amount: 0,
+                message: "Dịch vụ không yêu cầu đặt cọc."
+            };
+        }
+
+        switch (depositUnit) {
+            case "FIXED":
+                return {
+                    amount: depositValue,
+                    message: ""
+                };
+
+            case "PERSON": {
+                const people = supportsPeople
+                    ? Number(formData.numberOfPeople)
+                    : 1;
+
+                if (
+                    !Number.isInteger(people) ||
+                    people < 1 ||
+                    people > 1000
+                ) {
+                    return {
+                        amount: null,
+                        message: "Vui lòng nhập số lượng người hợp lệ."
+                    };
+                }
+
+                return {
+                    amount: depositValue * people,
+                    message: ""
+                };
+            }
+
+            case "HOUR": {
+                if (!hasDuration) {
+                    return {
+                        amount: null,
+                        message: "Dịch vụ chưa hỗ trợ chọn thời lượng."
+                    };
+                }
+
+                const hours = Number(formData.duration);
+
+                if (
+                    !Number.isFinite(hours) ||
+                    hours <= 0 ||
+                    hours > 24
+                ) {
+                    return {
+                        amount: null,
+                        message: "Vui lòng chọn thời lượng hợp lệ."
+                    };
+                }
+
+                return {
+                    amount: depositValue * hours,
+                    message: ""
+                };
+            }
+
+            case "RESOURCE":
+                return {
+                    amount: null,
+                    message: "Quán sẽ xác định tiền cọc sau khi phân bổ tài nguyên."
+                };
+
+            default:
+                return {
+                    amount: null,
+                    message: "Không xác định được cách tính tiền đặt cọc."
+                };
+        }
+    }, [
+        selectedService,
+        depositUnit,
+        depositValue,
+        supportsPeople,
+        hasDuration,
+        formData.numberOfPeople,
+        formData.duration
+    ]);
+
+    // =================================================
+    // 7. ĐỔI DỊCH VỤ
+    // =================================================
+    const handleServiceChange = event => {
+        const { value } = event.target;
+
+        setFormData(previous => ({
+            ...previous,
+            serviceId: value,
+            startTime: "",
+            duration: "1",
+            numberOfPeople: "2",
+            requestedResourceQuantity: "1",
+            serviceOption: "",
+            areaPreference: ""
+        }));
+    };
+
+    // =================================================
+    // 8. CẬP NHẬT FORM
+    // =================================================
+    const handleChange = event => {
+        const { name, value } = event.target;
+
+        if (name === "bookingDate") {
+            if (value && value < getToday()) {
+                toast.error("Không thể chọn ngày đã qua.");
+
+                setFormData(previous => ({
+                    ...previous,
+                    bookingDate: "",
+                    startTime: ""
+                }));
+
+                return;
+            }
+
+            setFormData(previous => {
+                const next = {
+                    ...previous,
+                    bookingDate: value
+                };
+
+                if (
+                    value === getToday() &&
+                    previous.startTime &&
+                    previous.startTime < getCurrentTime()
+                ) {
+                    next.startTime = "";
+                }
+
+                return next;
+            });
+
             return;
         }
 
         setFormData(previous => ({
             ...previous,
-            startTime: availableStartTimes.includes(previous.startTime)
-                ? previous.startTime
-                : availableStartTimes[0] || ""
+            [name]: value
         }));
-    }, [hasStartTime, formData.bookingDate, availableStartTimes]);
+    };
 
-    // Khóa cuộn và xử lý phím ESC
+    // =================================================
+    // 9. KIỂM TRA GIỜ KHI RỜI KHỎI INPUT
+    // =================================================
+    const handleStartTimeBlur = () => {
+        if (!formData.startTime) return;
+
+        if (
+            !isValidStartTime(
+                formData.bookingDate,
+                formData.startTime
+            )
+        ) {
+            toast.error(
+                "Giờ bắt đầu không hợp lệ hoặc đã qua. Vui lòng chọn giờ khác."
+            );
+
+            setFormData(previous => ({
+                ...previous,
+                startTime: ""
+            }));
+        }
+    };
+
+    // =================================================
+    // 10. KHÓA CUỘN VÀ XỬ LÝ PHÍM ESC
+    // =================================================
     useEffect(() => {
         const previousOverflow = document.body.style.overflow;
 
@@ -235,86 +464,137 @@ function DinnerSet({ businessId, onClose }) {
         };
     }, [onClose, submitting]);
 
-    // Đóng modal
+    // =================================================
+    // 11. ĐÓNG MODAL
+    // =================================================
     const handleClose = () => {
         if (!submitting) {
             onClose?.();
         }
     };
 
-    // Cập nhật dữ liệu form
-    const handleChange = event => {
-        const { name, value } = event.target;
-
-        setFormData(previous => ({
-            ...previous,
-            [name]: value
-        }));
-
-        setError("");
-        setSuccess("");
-    };
-
-    // Gửi yêu cầu đặt chỗ
+    // =================================================
+    // 12. TẠO BOOKING VÀ CHUYỂN SANG PAYPAL
+    // =================================================
     const handleSubmit = async event => {
         event.preventDefault();
 
+        if (submitting) return;
+
         if (!selectedService) {
-            setError("Vui lòng chọn dịch vụ.");
+            toast.error("Vui lòng chọn dịch vụ.");
             return;
         }
 
         if (!formData.customerName.trim()) {
-            setError("Vui lòng nhập họ và tên.");
+            toast.error("Vui lòng nhập họ và tên.");
             return;
         }
 
-        if (!/^[0-9+\s.-]{9,15}$/.test(formData.customerPhone.trim())) {
-            setError("Số điện thoại không hợp lệ.");
+        if (
+            !/^[0-9+\s.-]{9,15}$/.test(formData.customerPhone.trim())
+        ) {
+            toast.error("Số điện thoại không hợp lệ.");
             return;
         }
 
         if (!formData.bookingDate) {
-            setError("Vui lòng chọn ngày đặt.");
+            toast.error("Vui lòng chọn ngày đặt.");
             return;
         }
 
-        const today = getToday();
-
-        if (formData.bookingDate < today) {
-            setError("Ngày đặt không được ở trong quá khứ.");
+        if (formData.bookingDate < getToday()) {
+            toast.error("Ngày đặt không được ở trong quá khứ.");
             return;
         }
 
-        // Kiểm tra lại giờ tại thời điểm gửi form
         if (hasStartTime) {
-            const currentAvailableTimes =
-                getAvailableStartTimes(formData.bookingDate);
+            if (!formData.startTime) {
+                toast.error("Vui lòng chọn giờ bắt đầu.");
+                return;
+            }
 
             if (
-                !formData.startTime ||
-                !currentAvailableTimes.includes(formData.startTime)
+                !isValidStartTime(
+                    formData.bookingDate,
+                    formData.startTime
+                )
             ) {
-                setError(
-                    "Giờ bắt đầu đã qua hoặc không hợp lệ. Vui lòng chọn giờ khác."
+                toast.error("Giờ bắt đầu không hợp lệ hoặc đã qua.");
+                return;
+            }
+        }
+
+        // Kiểm tra thời lượng
+        if (hasDuration) {
+            const duration = Number(formData.duration);
+
+            if (
+                !Number.isFinite(duration) ||
+                duration < 0.5 ||
+                duration > 24
+            ) {
+                toast.error(
+                    "Vui lòng nhập thời gian sử dụng từ 0.5 đến 24 giờ."
+                );
+                return;
+            }
+
+            if (!endTime) {
+                toast.error("Không thể tính giờ kết thúc dự kiến.");
+                return;
+            }
+        }
+
+        // Kiểm tra số người
+        if (showPeopleInput) {
+            const people = Number(formData.numberOfPeople);
+
+            if (
+                !Number.isInteger(people) ||
+                people < 1 ||
+                people > 1000
+            ) {
+                toast.error("Số lượng người không hợp lệ.");
+                return;
+            }
+        }
+
+        // Kiểm tra số lượng tài nguyên
+        if (showResourceQuantityInput) {
+            const quantity = Number(
+                formData.requestedResourceQuantity
+            );
+
+            if (
+                !Number.isInteger(quantity) ||
+                quantity < 1 ||
+                quantity > 1000
+            ) {
+                toast.error(
+                    `Số lượng ${resourceUnitName} không hợp lệ.`
                 );
                 return;
             }
         }
 
-        if (isHourly && !endTime) {
-            setError("Thời gian kết thúc không hợp lệ.");
+        // Chỉ cho phép tiếp tục khi đã có cách tính tiền cọc.
+        // RESOURCE được backend tính dựa trên tài nguyên thực tế.
+        if (
+            depositEstimate.amount === null &&
+            depositUnit !== "RESOURCE"
+        ) {
+            toast.error(
+                depositEstimate.message ||
+                "Không xác định được tiền đặt cọc."
+            );
             return;
         }
 
-        if (
-            supportsPeople &&
-            (
-                !Number.isInteger(Number(formData.numberOfPeople)) ||
-                Number(formData.numberOfPeople) < 1
-            )
-        ) {
-            setError("Số lượng người không hợp lệ.");
+        if (depositEstimate.amount === 0) {
+            toast.error(
+                "Dịch vụ này không có tiền đặt cọc. Vui lòng kiểm tra cấu hình đặt cọc của quán."
+            );
             return;
         }
 
@@ -325,21 +605,26 @@ function DinnerSet({ businessId, onClose }) {
             customerName: formData.customerName.trim(),
             customerPhone: formData.customerPhone.trim(),
 
-            // Giữ nguyên chuỗi YYYY-MM-DD, không chuyển qua Date hoặc UTC
             bookingDate: formData.bookingDate,
 
             startTime: hasStartTime
                 ? formData.startTime
                 : null,
 
-            endTime: isHourly ? endTime : null,
+            endTime: hasDuration
+                ? endTime
+                : null,
 
-            duration: isHourly
+            duration: hasDuration
                 ? Number(formData.duration)
                 : null,
 
-            numberOfPeople: supportsPeople
+            numberOfPeople: showPeopleInput
                 ? Number(formData.numberOfPeople)
+                : null,
+
+            requestedResourceQuantity: showResourceQuantityInput
+                ? Number(formData.requestedResourceQuantity)
                 : 1,
 
             serviceOption:
@@ -354,36 +639,98 @@ function DinnerSet({ businessId, onClose }) {
 
         try {
             setSubmitting(true);
-            setError("");
 
-            const response =
+            // BƯỚC 1: TẠO BOOKING
+            // Backend phải tạo Booking với trạng thái pending_payment.
+            const bookingResponse =
                 await bookingApi.createBooking(bookingData);
 
-            if (!response.data?.success) {
+            if (!bookingResponse.data?.success) {
                 throw new Error(
-                    response.data?.message || "Đặt dịch vụ thất bại."
+                    bookingResponse.data?.message ||
+                    "Không thể tạo yêu cầu đặt dịch vụ."
                 );
             }
 
-            setSuccess("Gửi yêu cầu đặt dịch vụ thành công!");
+            const bookingResult = bookingResponse.data.data;
 
-            setTimeout(() => {
+            const bookingId =
+                bookingResult?.bookingId ??
+                bookingResult?.booking?.bookingId;
+
+            if (!bookingId || !Number.isInteger(Number(bookingId))) {
+                throw new Error(
+                    "Không nhận được mã Booking từ máy chủ."
+                );
+            }
+
+            // BƯỚC 2: TẠO PAYPAL ORDER CHO BOOKING
+            const paymentResponse =
+                await bookingPaymentApi.createPayment({
+                    bookingId: Number(bookingId)
+                });
+
+            if (!paymentResponse.data?.success) {
+                throw new Error(
+                    paymentResponse.data?.message ||
+                    "Không thể tạo giao dịch thanh toán."
+                );
+            }
+
+            const paymentResult = paymentResponse.data.data;
+
+            // Nếu backend trả về trạng thái đã được duyệt,
+            // gọi Capture để backend kiểm tra giao dịch.
+            if (
+                paymentResult?.shouldCapture === true &&
+                paymentResult?.paymentId
+            ) {
+                const captureResponse =
+                    await bookingPaymentApi.capturePayment({
+                        paymentId: paymentResult.paymentId
+                    });
+
+                if (!captureResponse.data?.success) {
+                    throw new Error(
+                        captureResponse.data?.message ||
+                        "Không thể xác nhận thanh toán."
+                    );
+                }
+
+                toast.success("Thanh toán tiền đặt cọc thành công!");
+
                 onClose?.();
-            }, 1000);
+                return;
+            }
+
+            // BƯỚC 3: CHUYỂN KHÁCH SANG PAYPAL
+            const approveUrl = paymentResult?.approveUrl;
+
+            if (!approveUrl) {
+                throw new Error(
+                    "Không nhận được đường dẫn thanh toán PayPal."
+                );
+            }
+
+            // Chuyển trang sang PayPal Sandbox.
+            window.location.href = approveUrl;
 
         } catch (err) {
-            console.error("Lỗi tạo yêu cầu đặt chỗ:", err);
+            console.error("Lỗi tạo Booking hoặc thanh toán:", err);
 
-            setError(
+            toast.error(
                 err.response?.data?.message ||
                 err.message ||
-                "Không thể gửi yêu cầu đặt dịch vụ."
+                "Không thể thực hiện thanh toán tiền đặt cọc."
             );
-        } finally {
+
             setSubmitting(false);
         }
     };
 
+    // =================================================
+    // 13. GIAO DIỆN
+    // =================================================
     return (
         <div
             className="booking-modal-overlay"
@@ -412,7 +759,7 @@ function DinnerSet({ businessId, onClose }) {
                 <div className="booking-modal-header">
                     <h2 id="booking-modal-title">Đặt dịch vụ</h2>
                     <p>
-                        Điền thông tin để gửi yêu cầu đặt dịch vụ đến quán.
+                        Vui lòng điền thông tin và chọn thời gian phù hợp.
                     </p>
                 </div>
 
@@ -423,10 +770,6 @@ function DinnerSet({ businessId, onClose }) {
                 ) : services.length === 0 ? (
                     <div className="booking-empty">
                         <p>Quán hiện chưa cung cấp dịch vụ đặt chỗ.</p>
-
-                        {error && (
-                            <p className="booking-error">{error}</p>
-                        )}
 
                         <button
                             type="button"
@@ -445,7 +788,7 @@ function DinnerSet({ businessId, onClose }) {
 
                             <div className="booking-form-group">
                                 <label htmlFor="customerName">
-                                    Họ và tên <span>*</span>
+                                    Tên khách hàng
                                 </label>
 
                                 <input
@@ -461,7 +804,7 @@ function DinnerSet({ businessId, onClose }) {
 
                             <div className="booking-form-group">
                                 <label htmlFor="customerPhone">
-                                    Số điện thoại <span>*</span>
+                                    Số điện thoại
                                 </label>
 
                                 <input
@@ -471,21 +814,21 @@ function DinnerSet({ businessId, onClose }) {
                                     value={formData.customerPhone}
                                     onChange={handleChange}
                                     placeholder="Nhập số điện thoại"
-                                    pattern="[0-9+\s.-]{9,15}"
+                                    pattern="[0-9+\\s.\\-]{9,15}"
                                     required
                                 />
                             </div>
 
                             <div className="booking-form-group">
                                 <label htmlFor="serviceId">
-                                    Loại dịch vụ <span>*</span>
+                                    Loại dịch vụ
                                 </label>
 
                                 <select
                                     id="serviceId"
                                     name="serviceId"
                                     value={formData.serviceId}
-                                    onChange={handleChange}
+                                    onChange={handleServiceChange}
                                     disabled={services.length === 1}
                                     required
                                 >
@@ -502,7 +845,7 @@ function DinnerSet({ businessId, onClose }) {
 
                             <div className="booking-form-group">
                                 <label htmlFor="bookingDate">
-                                    Ngày đặt <span>*</span>
+                                    Ngày đặt
                                 </label>
 
                                 <input
@@ -519,89 +862,125 @@ function DinnerSet({ businessId, onClose }) {
                             {hasStartTime && (
                                 <div className="booking-form-group">
                                     <label htmlFor="startTime">
-                                        Giờ bắt đầu <span>*</span>
+                                        Giờ bắt đầu
                                     </label>
 
-                                    <select
+                                    <input
                                         id="startTime"
+                                        type="time"
                                         name="startTime"
                                         value={formData.startTime}
                                         onChange={handleChange}
+                                        onBlur={handleStartTimeBlur}
+                                        min={getMinStartTime(formData.bookingDate)}
+                                        step="60"
                                         required
-                                        disabled={!formData.bookingDate || availableStartTimes.length === 0}
-                                    >
-                                        {availableStartTimes.length === 0 ? (
-                                            <option value="">
-                                                Không còn giờ phù hợp
-                                            </option>
-                                        ) : (
-                                            <>
-                                                <option value="">
-                                                    -- Chọn giờ bắt đầu --
-                                                </option>
+                                        disabled={!formData.bookingDate}
+                                    />
 
-                                                {availableStartTimes.map(time => (
-                                                    <option
-                                                        key={time}
-                                                        value={time}
-                                                    >
-                                                        {time}
-                                                    </option>
-                                                ))}
-                                            </>
-                                        )}
-                                    </select>
+                                    <small>
+                                        {formData.bookingDate === getToday()
+                                            ? "Chỉ được chọn giờ từ thời điểm hiện tại trở đi."
+                                            : "Bạn có thể chọn giờ bắt đầu phù hợp."}
+                                    </small>
+                                </div>
+                            )}
 
-                                    {formData.bookingDate === getToday() && (
+                            {hasDuration && (
+                                <div className="booking-form-group">
+                                    <label htmlFor="duration">
+                                        Thời gian sử dụng (giờ)
+                                    </label>
+
+                                    <input
+                                        id="duration"
+                                        type="number"
+                                        name="duration"
+                                        value={formData.duration}
+                                        onChange={handleChange}
+                                        min="0.5"
+                                        max="24"
+                                        step="0.5"
+                                        placeholder="Ví dụ: 1.5, 2.5, 3.5"
+                                        required
+                                    />
+
+                                    <small>
+                                        Có thể nhập thời gian từ 0.5 đến 24 giờ.
+                                    </small>
+                                </div>
+                            )}
+
+                            {hasDuration && (
+                                <div className="booking-form-group">
+                                    <label htmlFor="endTime">
+                                        Giờ kết thúc dự kiến
+                                    </label>
+
+                                    <input
+                                        id="endTime"
+                                        type="text"
+                                        value={endTime || "Chưa xác định"}
+                                        readOnly
+                                    />
+                                </div>
+                            )}
+
+                            {showPeopleInput && (
+                                <div className="booking-form-group">
+                                    <label htmlFor="numberOfPeople">
+                                        Số lượng người
+                                    </label>
+
+                                    <input
+                                        id="numberOfPeople"
+                                        type="number"
+                                        name="numberOfPeople"
+                                        value={formData.numberOfPeople}
+                                        onChange={handleChange}
+                                        min="1"
+                                        max="1000"
+                                        step="1"
+                                        placeholder="Nhập số người"
+                                        required
+                                    />
+
+                                    {requiresResource && (
                                         <small>
-                                            Chỉ hiển thị các giờ chưa qua.
+                                            Quán sẽ tự phân bổ bàn, phòng hoặc tài nguyên phù hợp với số người.
                                         </small>
                                     )}
                                 </div>
                             )}
 
-                            {isHourly && (
-                                <>
-                                    <div className="booking-form-group">
-                                        <label htmlFor="duration">
-                                            Thời lượng <span>*</span>
-                                        </label>
+                            {showResourceQuantityInput && (
+                                <div className="booking-form-group">
+                                    <label htmlFor="requestedResourceQuantity">
+                                        {resourceQuantityLabel}
+                                    </label>
 
-                                        <select
-                                            id="duration"
-                                            name="duration"
-                                            value={formData.duration}
-                                            onChange={handleChange}
-                                            required
-                                        >
-                                            {durations.map(item => (
-                                                <option
-                                                    key={item.value}
-                                                    value={item.value}
-                                                >
-                                                    {item.label}
-                                                </option>
-                                            ))}
-                                        </select>
-                                    </div>
+                                    <input
+                                        id="requestedResourceQuantity"
+                                        type="number"
+                                        name="requestedResourceQuantity"
+                                        value={formData.requestedResourceQuantity}
+                                        onChange={handleChange}
+                                        min="1"
+                                        max="1000"
+                                        step="1"
+                                        placeholder={`Nhập số lượng ${resourceUnitName}`}
+                                        required
+                                    />
 
-                                    <div className="booking-form-group">
-                                        <label htmlFor="endTime">
-                                            Giờ kết thúc dự kiến
-                                        </label>
-
-                                        <input
-                                            id="endTime"
-                                            value={endTime || "Không hợp lệ"}
-                                            readOnly
-                                        />
-                                    </div>
-                                </>
+                                    <small>
+                                        Quán sẽ phân bổ {resourceUnitName} cụ thể sau khi xác nhận đặt chỗ.
+                                    </small>
+                                </div>
                             )}
 
                             <div className="booking-form-group">
                                 <label htmlFor="serviceOption">
-                                    Loại bàn / phòng / sân
+                                    Yêu cầu loại tài nguyên (không bắt buộc)
                                 </label>
 
                                 <input
@@ -609,7 +988,7 @@ function DinnerSet({ businessId, onClose }) {
                                     name="serviceOption"
                                     value={formData.serviceOption}
                                     onChange={handleChange}
-                                    placeholder="Ví dụ: Bàn VIP, phòng thường..."
+                                    placeholder="Ví dụ: VIP, loại cao cấp..."
                                     maxLength={150}
                                 />
                             </div>
@@ -629,24 +1008,26 @@ function DinnerSet({ businessId, onClose }) {
                                 />
                             </div>
 
-                            {supportsPeople && (
-                                <div className="booking-form-group">
-                                    <label htmlFor="numberOfPeople">
-                                        Số lượng người <span>*</span>
-                                    </label>
+                            <div className="booking-form-group booking-form-group-full booking-deposit-preview">
+                                <label htmlFor="depositAmount">
+                                    Tiền đặt cọc dự kiến
+                                </label>
 
-                                    <input
-                                        id="numberOfPeople"
-                                        type="number"
-                                        name="numberOfPeople"
-                                        value={formData.numberOfPeople}
-                                        onChange={handleChange}
-                                        min="1"
-                                        max="1000"
-                                        required
-                                    />
-                                </div>
-                            )}
+                                <input
+                                    id="depositAmount"
+                                    type="text"
+                                    value={
+                                        depositEstimate.amount !== null
+                                            ? formatVND(depositEstimate.amount)
+                                            : depositEstimate.message
+                                    }
+                                    readOnly
+                                />
+
+                                <small>
+                                    Số tiền chính thức được backend tính lại theo cấu hình đặt cọc của quán trước khi tạo giao dịch.
+                                </small>
+                            </div>
 
                             <div className="booking-form-group booking-form-group-full">
                                 <label htmlFor="customerNote">
@@ -665,18 +1046,6 @@ function DinnerSet({ businessId, onClose }) {
                             </div>
                         </div>
 
-                        {error && (
-                            <div className="booking-error">
-                                {error}
-                            </div>
-                        )}
-
-                        {success && (
-                            <div className="booking-success">
-                                {success}
-                            </div>
-                        )}
-
                         <div className="booking-form-actions">
                             <button
                                 type="button"
@@ -690,17 +1059,11 @@ function DinnerSet({ businessId, onClose }) {
                             <button
                                 type="submit"
                                 className="booking-submit-btn"
-                                disabled={
-                                    submitting ||
-                                    (
-                                        hasStartTime &&
-                                        availableStartTimes.length === 0
-                                    )
-                                }
+                                disabled={submitting}
                             >
                                 {submitting
-                                    ? "Đang gửi..."
-                                    : "Gửi yêu cầu đặt dịch vụ"}
+                                    ? "Đang chuyển đến PayPal..."
+                                    : "Thanh toán tiền đặt cọc"}
                             </button>
                         </div>
                     </form>

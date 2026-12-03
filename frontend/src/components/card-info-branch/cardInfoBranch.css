@@ -1,19 +1,17 @@
-.card-info-branch-link-container{
-    margin-left: 8px;
-}
+
 
 .card-info-branch-container {
-    width: 230px;
+    width: 245px;
     height: 340px;
     border: 1px solid #000000;
     border-radius: 15px;
-    padding: 5px;
+    padding: 3px;
     object-fit: cover;
     cursor: pointer;
 }
 
 .img-card-info-branch {
-    width: 230px;
+    width: 245px;
     height: 230px;
     border-radius: 15px 15px 0 0;
 }
@@ -45,4 +43,59 @@
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+/* Khu vực đánh giá */
+.branch-rating {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Nội dung đánh giá */
+.branch-rating-content {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+}
+
+/* Khung 5 sao */
+.branch-stars {
+    position: relative;
+    display: inline-block;
+    font-size: 20px;
+    line-height: 1;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+/* Sao chưa được tô */
+.branch-stars-empty {
+    color: #d5d5d5;
+}
+
+/* Sao được tô màu */
+.branch-stars-filled {
+    position: absolute;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+    width: 0;
+    color: #ffc107;
+    white-space: nowrap;
+}
+
+/* Điểm đánh giá */
+.branch-rating-score {
+    color: #333;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Số lượt đánh giá */
+.branch-review-count {
+    color: #2f2f2f;
+    font-size: 13px;
 }

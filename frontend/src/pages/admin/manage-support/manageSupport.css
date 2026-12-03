@@ -1,0 +1,577 @@
+
+.manage-support {
+    padding: 24px;
+    color: #333;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.manage-support * {
+    box-sizing: border-box;
+}
+
+.manage-support__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.manage-support__header h2 {
+    margin: 0 0 8px;
+    font-size: 24px;
+}
+
+.manage-support__header p {
+    margin: 0;
+    color: #777;
+}
+
+.manage-support__refresh,
+.manage-support__view-btn,
+.manage-support__primary-btn,
+.manage-support__decision-btn {
+    border: none;
+    border-radius: 6px;
+    padding: 10px 15px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 14px;
+}
+
+.manage-support__refresh {
+    background: #eee;
+    color: #333;
+}
+
+.manage-support__refresh:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* THỐNG KÊ */
+
+.manage-support__stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.manage-support__stat {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.manage-support__stat > svg {
+    font-size: 25px;
+    color: #c23b22;
+}
+
+.manage-support__stat div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.manage-support__stat span {
+    color: #777;
+    font-size: 13px;
+}
+
+.manage-support__stat strong {
+    font-size: 22px;
+}
+
+/* BỘ LỌC */
+
+.manage-support__filter {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.manage-support__search {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: white;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 0 12px;
+}
+
+.manage-support__search svg {
+    color: #888;
+}
+
+.manage-support__search input {
+    border: none;
+    outline: none;
+    width: 100%;
+    padding: 12px 0;
+    font-size: 14px;
+}
+
+.manage-support__filter select {
+    min-width: 190px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background: white;
+}
+
+/* BẢNG */
+
+.manage-support__table-wrapper {
+    background: white;
+    border: 1px solid #eee;
+    border-radius: 8px;
+    overflow-x: auto;
+}
+
+.manage-support__table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 950px;
+}
+
+.manage-support__table th,
+.manage-support__table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #eee;
+    text-align: left;
+    font-size: 13px;
+}
+
+.manage-support__table th {
+    background: #f8f8f8;
+    color: #555;
+    white-space: nowrap;
+}
+
+.manage-support__table td small {
+    color: #888;
+}
+
+.manage-support__empty {
+    text-align: center !important;
+    padding: 35px !important;
+    color: #888;
+}
+
+.manage-support__view-btn {
+    background: #fff0ec;
+    color: #c23b22;
+}
+
+/* TRẠNG THÁI */
+
+.manage-support__status {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #eee;
+    color: #555;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.manage-support__status--pending {
+    background: #fff2d9;
+    color: #a56b00;
+}
+
+.manage-support__status--verifying {
+    background: #e8f1ff;
+    color: #2463a6;
+}
+
+.manage-support__status--refunding {
+    background: #f0e9ff;
+    color: #7141a5;
+}
+
+.manage-support__status--refund_failed {
+    background: #ffe7e7;
+    color: #c62828;
+}
+
+.manage-support__status--resolved {
+    background: #e5f6eb;
+    color: #218348;
+}
+
+.manage-support__status--cancelled {
+    background: #eee;
+    color: #777;
+}
+
+.manage-support__status--submitted {
+    background: #e5f6eb;
+    color: #218348;
+}
+
+/* MODAL */
+
+.manage-support__overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.manage-support__modal {
+    width: 900px;
+    max-width: 100%;
+    max-height: 90vh;
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.manage-support__form-modal {
+    width: 520px;
+    max-width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: white;
+    border-radius: 10px;
+}
+
+.manage-support__modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 17px 20px;
+    border-bottom: 1px solid #eee;
+}
+
+.manage-support__modal-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.manage-support__modal-header button {
+    border: none;
+    background: transparent;
+    font-size: 18px;
+    cursor: pointer;
+    color: #777;
+}
+
+.manage-support__modal-body {
+    padding: 20px;
+    overflow-y: auto;
+}
+
+.manage-support__section {
+    border-bottom: 1px solid #eee;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+}
+
+.manage-support__section h4 {
+    margin: 0 0 15px;
+    font-size: 16px;
+}
+
+.manage-support__section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.manage-support__section-heading h4 {
+    margin-bottom: 15px;
+}
+
+.manage-support__info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.manage-support__info-grid div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.manage-support__info-grid label,
+.manage-support__field-label {
+    color: #888;
+    font-size: 13px;
+}
+
+.manage-support__info-grid strong {
+    font-size: 14px;
+}
+
+.manage-support__content {
+    background: #f8f8f8;
+    padding: 12px;
+    border-radius: 6px;
+    white-space: pre-wrap;
+    line-height: 1.6;
+    font-size: 14px;
+    margin: 8px 0 15px;
+}
+
+.manage-support__images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.manage-support__images a {
+    width: 110px;
+    height: 110px;
+    border: 1px solid #eee;
+    border-radius: 6px;
+    overflow: hidden;
+}
+
+.manage-support__images img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.manage-support__muted {
+    color: #888;
+    font-size: 14px;
+}
+
+/* XÁC MINH */
+
+.manage-support__verification {
+    border: 1px solid #eee;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 12px;
+}
+
+.manage-support__verification-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.manage-support__verification p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* QUYẾT ĐỊNH */
+
+.manage-support__decision {
+    background: #f8f8f8;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.manage-support__decision p {
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.manage-support__primary-btn {
+    background: #c23b22;
+    color: white;
+}
+
+.manage-support__primary-btn:hover {
+    background: #a82e19;
+}
+
+.manage-support__decision-btn {
+    background: #333;
+    color: white;
+    margin-top: 10px;
+}
+
+.manage-support__decision-btn:hover {
+    background: #111;
+}
+
+/* HOÀN TIỀN */
+
+.manage-support__refund {
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: 20px;
+}
+
+.manage-support__refund > label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.manage-support__refund-control {
+    display: flex;
+    gap: 10px;
+}
+
+.manage-support__refund-control select {
+    flex: 1;
+    min-width: 0;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+}
+
+.manage-support__refund-control button {
+    border: none;
+    border-radius: 6px;
+    background: #c23b22;
+    color: white;
+    padding: 0 18px;
+    cursor: pointer;
+}
+
+.manage-support__refund small {
+    display: block;
+    margin-top: 10px;
+    color: #a56b00;
+    line-height: 1.5;
+}
+
+/* FORM */
+
+.manage-support__form-body {
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.manage-support__form-body label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+.manage-support__form-body input,
+.manage-support__form-body select,
+.manage-support__form-body textarea {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 11px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.manage-support__form-body input:focus,
+.manage-support__form-body select:focus,
+.manage-support__form-body textarea:focus {
+    border-color: #c23b22;
+}
+
+.manage-support__form-body textarea {
+    resize: vertical;
+}
+
+.manage-support__form-body button {
+    margin-top: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .manage-support {
+        padding: 15px;
+    }
+
+    .manage-support__header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .manage-support__stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .manage-support__filter {
+        flex-direction: column;
+    }
+
+    .manage-support__filter select {
+        width: 100%;
+    }
+
+    .manage-support__info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .manage-support__modal-body {
+        padding: 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .manage-support__stats {
+        grid-template-columns: 1fr;
+    }
+
+    .manage-support__refund-control {
+        flex-direction: column;
+    }
+
+    .manage-support__refund-control button {
+        padding: 12px;
+    }
+}
+
+
+
+.manage-support__reporter {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 150px;
+}
+
+.manage-support__reporter strong {
+    color: #292929;
+    font-size: 14px;
+}
+
+.manage-support__reporter span {
+    color: #666;
+    font-size: 12px;
+}
+
+.manage-support__reporter small {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #777;
+    font-size: 12px;
+}

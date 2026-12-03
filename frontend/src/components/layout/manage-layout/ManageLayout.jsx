@@ -55,6 +55,12 @@ function ManageLayout() {
           </NavLink>
         )}
 
+        {hasRole("owner") && (
+          <NavLink to="lien-ket-pay-pal" className="manager-navbar-item">
+            Liên kết tài khoản PayPal
+          </NavLink>
+        )}
+
         {hasRole("admin") && (
           <NavLink to="" className="manager-navbar-item">
             Kiểm duyệt hồ sơ

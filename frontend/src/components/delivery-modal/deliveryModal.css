@@ -1,0 +1,384 @@
+/* ==========================================
+   OVERLAY
+========================================== */
+.delivery-image-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.55);
+    animation: deliveryModalFadeIn 0.2s ease;
+}
+
+/* ==========================================
+   MODAL
+========================================== */
+.delivery-image-modal {
+    width: 100%;
+    max-width: 560px;
+    max-height: 90vh;
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: deliveryModalSlideIn 0.25s ease;
+}
+
+/* ==========================================
+   HEADER
+========================================== */
+.delivery-image-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px 22px;
+    border-bottom: 1px solid #eee;
+}
+
+.delivery-image-modal-header h3 {
+    margin: 0 0 6px;
+    color: #222;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.delivery-image-modal-header p {
+    margin: 0;
+    color: #777;
+    font-size: 13px;
+}
+
+.delivery-image-modal-header > button {
+    width: 34px;
+    height: 34px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 50%;
+    background: #f3f3f3;
+    color: #555;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-image-modal-header > button:hover {
+    background: #ffe5e0;
+    color: #c23b22;
+}
+
+.delivery-image-modal-header button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   BODY
+========================================== */
+.delivery-image-modal-body {
+    padding: 20px 22px;
+    overflow-y: auto;
+}
+
+.delivery-image-modal-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background: #fff5f2;
+    color: #9f321e;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.delivery-image-modal-info svg {
+    flex-shrink: 0;
+    margin-top: 2px;
+    font-size: 17px;
+}
+
+/* ==========================================
+   EXISTING IMAGES
+========================================== */
+.delivery-image-modal-existing {
+    margin-bottom: 20px;
+}
+
+.delivery-image-modal-existing h4,
+.delivery-image-modal-selected h4 {
+    margin: 0 0 12px;
+    color: #333;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.delivery-image-modal-existing > p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+.delivery-image-modal-gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.delivery-image-modal-gallery a {
+    display: block;
+    height: 145px;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #eee;
+    background: #f7f7f7;
+}
+
+.delivery-image-modal-gallery img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform 0.25s ease;
+}
+
+.delivery-image-modal-gallery a:hover img {
+    transform: scale(1.05);
+}
+
+/* ==========================================
+   CAMERA / GALLERY ACTIONS
+========================================== */
+.delivery-image-modal-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.delivery-image-modal-option {
+    min-height: 115px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    padding: 15px;
+    border: 1px dashed #d6a49a;
+    border-radius: 9px;
+    background: #fffaf8;
+    color: #c23b22;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-image-modal-option:hover {
+    border-color: #c23b22;
+    background: #fff0eb;
+}
+
+.delivery-image-modal-option svg {
+    font-size: 25px;
+}
+
+.delivery-image-modal-option span {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.delivery-image-modal-option small {
+    color: #888;
+    font-size: 11px;
+}
+
+/* ==========================================
+   SELECTED FILES
+========================================== */
+.delivery-image-modal-selected {
+    margin-bottom: 15px;
+}
+
+.delivery-image-modal-file {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    border: 1px solid #eee;
+    border-radius: 7px;
+    background: #fafafa;
+}
+
+.delivery-image-modal-file > svg {
+    flex-shrink: 0;
+    color: #c23b22;
+    font-size: 17px;
+}
+
+.delivery-image-modal-file span {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    color: #444;
+    font-size: 13px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.delivery-image-modal-file button {
+    width: 30px;
+    height: 30px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: none;
+    border-radius: 6px;
+    background: #fff0ed;
+    color: #c23b22;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-image-modal-file button:hover {
+    background: #c23b22;
+    color: #fff;
+}
+
+.delivery-image-modal-file button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ==========================================
+   IMAGE LIMIT
+========================================== */
+.delivery-image-modal-limit {
+    margin: 12px 0 0;
+    color: #777;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* ==========================================
+   FOOTER
+========================================== */
+.delivery-image-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    padding: 15px 22px;
+    border-top: 1px solid #eee;
+    background: #fff;
+}
+
+.delivery-image-modal-footer button {
+    min-height: 40px;
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    padding: 0 16px;
+    border: none;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.delivery-image-modal-footer button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.delivery-close-btn {
+    background: #eee;
+    color: #555;
+}
+
+.delivery-close-btn:hover:not(:disabled) {
+    background: #ddd;
+}
+
+.delivery-image-modal-upload {
+    background: #c23b22;
+    color: #fff;
+}
+
+.delivery-image-modal-upload:hover:not(:disabled) {
+    background: #a82f19;
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+@keyframes deliveryModalFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes deliveryModalSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 576px) {
+    .delivery-image-modal-overlay {
+        padding: 10px;
+    }
+
+    .delivery-image-modal {
+        max-height: 95vh;
+        border-radius: 10px;
+    }
+
+    .delivery-image-modal-header {
+        padding: 15px;
+    }
+
+    .delivery-image-modal-body {
+        padding: 15px;
+    }
+
+    .delivery-image-modal-footer {
+        padding: 12px 15px;
+    }
+
+    .delivery-image-modal-gallery a {
+        height: 115px;
+    }
+
+    .delivery-image-modal-option {
+        min-height: 100px;
+        padding: 10px;
+    }
+
+    .delivery-image-modal-footer button {
+        flex: 1;
+        padding: 0 10px;
+    }
+}

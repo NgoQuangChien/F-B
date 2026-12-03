@@ -1,0 +1,307 @@
+
+/* ==========================================
+   TRANG GIỎ HÀNG
+========================================== */
+.cart-page {
+    min-height: 70vh;
+    padding: 35px 5%;
+    background: #f7f7f7;
+}
+
+.cart-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ==========================================
+   TIÊU ĐỀ
+========================================== */
+.cart-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.cart-title h2 {
+    margin: 0 0 8px;
+    font-size: 26px;
+    color: #222;
+}
+
+.cart-title p {
+    margin: 0;
+    color: #777;
+}
+
+.cart-clear-btn {
+    border: none;
+    background: transparent;
+    color: #e53935;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* ==========================================
+   DANH SÁCH GIỎ HÀNG
+========================================== */
+.cart-business-list {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+/* Khung chung của mỗi quán */
+.cart-business-card {
+    background: #fff;
+    border: 1px solid #eaeaea;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* ==========================================
+   THÔNG TIN QUÁN
+========================================== */
+.cart-business-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 22px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+}
+
+.cart-business-header h3 {
+    margin: 0 0 5px;
+    font-size: 18px;
+    color: #222;
+}
+
+.cart-business-header span {
+    color: #888;
+    font-size: 13px;
+}
+
+.cart-remove-business {
+    padding: 7px 12px;
+    border: 1px solid #f2caca;
+    border-radius: 6px;
+    background: #fff;
+    color: #e53935;
+    cursor: pointer;
+    font-weight: 500;
+}
+
+.cart-remove-business:hover {
+    background: #fff3f3;
+}
+
+/* ==========================================
+   NỘI DUNG CỦA MỘT QUÁN
+========================================== */
+.cart-business-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 300px;
+    gap: 22px;
+    padding: 20px;
+    align-items: start;
+}
+
+/* ==========================================
+   DANH SÁCH MÓN
+========================================== */
+.cart-list {
+    min-width: 0;
+}
+
+/* ==========================================
+   THÔNG TIN ĐƠN HÀNG
+========================================== */
+.cart-summary {
+    position: sticky;
+    top: 100px;
+    padding: 20px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fafafa;
+}
+
+.cart-summary h4 {
+    margin: 0 0 20px;
+    font-size: 18px;
+    color: #222;
+}
+
+.cart-summary-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+    color: #666;
+    font-size: 14px;
+}
+
+.cart-summary-row strong {
+    color: #333;
+}
+
+.cart-summary-total {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-top: 17px;
+    margin-bottom: 18px;
+    border-top: 1px solid #e5e5e5;
+    color: #222;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cart-summary-total strong {
+    color: #e53935;
+    font-size: 20px;
+}
+
+/* ==========================================
+   NÚT ĐẶT HÀNG
+========================================== */
+.cart-checkout-btn,
+.cart-continue-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.cart-checkout-btn {
+    border: none;
+    background: #e53935;
+    color: #fff;
+}
+
+.cart-checkout-btn:hover {
+    background: #c62828;
+}
+
+.cart-continue-btn {
+    margin-top: 10px;
+    border: 1px solid #ddd;
+    background: #fff;
+    color: #444;
+}
+
+.cart-continue-btn:hover {
+    background: #f3f3f3;
+}
+
+/* ==========================================
+   TỔNG TIỀN TẤT CẢ GIỎ HÀNG
+========================================== */
+.cart-summary-total-all {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 22px;
+    padding: 20px 22px;
+    border: 1px solid #eee;
+    border-radius: 10px;
+    background: #fff;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.cart-summary-total-all strong {
+    color: #e53935;
+    font-size: 22px;
+}
+
+/* ==========================================
+   GIỎ HÀNG TRỐNG
+========================================== */
+.cart-empty {
+    max-width: 500px;
+    margin: 70px auto;
+    padding: 40px 25px;
+    background: #fff;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.cart-empty-icon {
+    margin-bottom: 15px;
+    font-size: 55px;
+}
+
+.cart-empty h2 {
+    margin-bottom: 10px;
+    font-size: 22px;
+}
+
+.cart-empty p {
+    color: #777;
+    line-height: 1.6;
+}
+
+.cart-empty button {
+    margin-top: 15px;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    background: #e53935;
+    color: #fff;
+    cursor: pointer;
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+@media (max-width: 900px) {
+    .cart-business-content {
+        grid-template-columns: 1fr;
+    }
+
+    .cart-summary {
+        position: static;
+    }
+}
+
+@media (max-width: 550px) {
+    .cart-page {
+        padding: 20px 12px;
+    }
+
+    .cart-title {
+        align-items: flex-start;
+        gap: 15px;
+    }
+
+    .cart-title h2 {
+        font-size: 21px;
+    }
+
+    .cart-business-header {
+        padding: 15px;
+    }
+
+    .cart-business-content {
+        padding: 12px;
+        gap: 15px;
+    }
+
+    .cart-summary {
+        padding: 15px;
+    }
+
+    .cart-summary-total-all {
+        padding: 16px;
+        font-size: 14px;
+    }
+
+    .cart-summary-total-all strong {
+        font-size: 18px;
+    }
+}

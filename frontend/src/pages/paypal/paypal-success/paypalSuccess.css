@@ -1,0 +1,94 @@
+
+.paypal-success {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    background: #f5f6f8;
+}
+
+.paypal-success__content {
+    width: 100%;
+    max-width: 480px;
+    padding: 40px 32px;
+    background: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    animation: paypalFadeIn 0.35s ease;
+}
+
+.paypal-success__content h2 {
+    margin: 0 0 18px;
+    color: #252525;
+    font-size: 25px;
+    font-weight: 700;
+}
+
+.paypal-success__content p {
+    margin: 12px 0;
+    color: #666666;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+/* Nút thao tác */
+.paypal-success__content button {
+    min-width: 190px;
+    margin-top: 24px;
+    padding: 13px 24px;
+    border: none;
+    border-radius: 8px;
+    background: #c23b22;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.paypal-success__content button:hover {
+    background: #a82f1b;
+    transform: translateY(-2px);
+}
+
+.paypal-success__content button:active {
+    transform: translateY(0);
+}
+
+/* Hiệu ứng xuất hiện */
+@keyframes paypalFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive */
+@media (max-width: 576px) {
+    .paypal-success {
+        padding: 16px;
+    }
+
+    .paypal-success__content {
+        padding: 32px 22px;
+    }
+
+    .paypal-success__content h2 {
+        font-size: 21px;
+    }
+
+    .paypal-success__content p {
+        font-size: 14px;
+    }
+
+    .paypal-success__content button {
+        width: 100%;
+    }
+}

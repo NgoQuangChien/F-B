@@ -375,9 +375,6 @@ function ManageMenu() {
             {/* Tiêu đề */}
             <div className="manage-menu-header">
                 <div>
-                    <p className="manage-menu-eyebrow">
-                        KHÔNG GIAN CHỦ QUÁN
-                    </p>
                     <h1>Quản lý thực đơn</h1>
                 </div>
 
@@ -414,7 +411,7 @@ function ManageMenu() {
                     <span>{dishes.length}</span>
                 </button>
 
-                <button
+                {/* <button
                     type="button"
                     className={
                         activeTab === "promotions" ? "active" : ""
@@ -423,7 +420,7 @@ function ManageMenu() {
                 >
                     Khuyến mãi
                     <span>{promotions.length}</span>
-                </button>
+                </button> */}
             </div>
 
             {/* Nội dung thực đơn */}

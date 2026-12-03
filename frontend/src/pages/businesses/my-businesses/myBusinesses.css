@@ -103,3 +103,411 @@
 .mybus-table tbody tr:hover {
     background-color: #fffafa;
 }
+
+
+/* =====================================================
+   STATUS
+===================================================== */
+
+.mybus-status {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.mybus-status-approved {
+    color: #16834a;
+    background: #e7f7ee;
+}
+
+.mybus-status-pending {
+    color: #a66a00;
+    background: #fff4d8;
+}
+
+.mybus-status-rejected {
+    color: #d43838;
+    background: #ffebeb;
+}
+
+/* =====================================================
+   ACTION BUTTONS
+===================================================== */
+
+.mybus-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.mybus-btn-view,
+.mybus-btn-manage {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px 11px;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.mybus-btn-view {
+    color: #2563eb;
+    background: #eff6ff;
+}
+
+.mybus-btn-view:hover {
+    background: #dbeafe;
+}
+
+.mybus-btn-manage {
+    color: #fff;
+    background: #16a34a;
+}
+
+.mybus-btn-manage:hover {
+    background: #15803d;
+}
+
+/* =====================================================
+   MODAL
+===================================================== */
+
+.mybus-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(15, 23, 42, 0.58);
+    backdrop-filter: blur(4px);
+}
+
+.mybus-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 950px;
+    max-height: 92vh;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.2);
+}
+
+.mybus-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 24px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.mybus-modal-header h3 {
+    margin: 0;
+    color: #1f2937;
+    font-size: 19px;
+}
+
+.mybus-modal-header p {
+    margin: 6px 0 0;
+    color: #7b8490;
+    font-size: 13px;
+}
+
+.mybus-modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: none;
+    border-radius: 50%;
+    color: #64748b;
+    background: #f1f5f9;
+    cursor: pointer;
+}
+
+.mybus-modal-close:hover {
+    color: #dc2626;
+    background: #fee2e2;
+}
+
+.mybus-modal-body {
+    padding: 22px 24px;
+    overflow-y: auto;
+}
+
+.mybus-modal-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 15px 24px;
+    border-top: 1px solid #e5e7eb;
+}
+
+.mybus-btn-cancel,
+.mybus-btn-edit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.mybus-btn-cancel {
+    color: #475569;
+    background: #f1f5f9;
+}
+
+.mybus-btn-edit {
+    color: #fff;
+    background: #2563eb;
+}
+
+.mybus-btn-edit:hover {
+    background: #1d4ed8;
+}
+
+/* =====================================================
+   PROFILE STATUS
+===================================================== */
+
+.mybus-profile-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 15px;
+    margin-bottom: 22px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #f8fafc;
+}
+
+.mybus-profile-status > div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* =====================================================
+   REJECTION REASON
+===================================================== */
+
+.mybus-rejection-box {
+    padding: 15px 17px;
+    margin-bottom: 22px;
+    border: 1px solid #fecaca;
+    border-left: 4px solid #dc2626;
+    border-radius: 7px;
+    background: #fff7f7;
+}
+
+.mybus-rejection-box h4 {
+    margin: 0 0 8px;
+    color: #b91c1c;
+    font-size: 14px;
+}
+
+.mybus-rejection-box p {
+    margin: 0;
+    color: #7f1d1d;
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+/* =====================================================
+   DETAIL SECTIONS
+===================================================== */
+
+.mybus-detail-section {
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.mybus-detail-section h4 {
+    margin: 0 0 17px;
+    color: #1f2937;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.mybus-detail-section h5 {
+    margin: 20px 0 12px;
+    color: #334155;
+    font-size: 13px;
+}
+
+.mybus-info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px 25px;
+}
+
+.mybus-info-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.mybus-info-label {
+    color: #7b8490;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.mybus-info-value {
+    color: #242a31;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =====================================================
+   DOCUMENT IMAGES
+===================================================== */
+
+.mybus-document-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+    margin-top: 18px;
+}
+
+.mybus-document-item {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #64748b;
+    font-size: 12px;
+}
+
+.mybus-document-item a {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #2563eb;
+    text-decoration: none;
+}
+
+.mybus-document-item img {
+    width: 100%;
+    height: 155px;
+    object-fit: contain;
+    border: 1px solid #e5e7eb;
+    border-radius: 7px;
+    background: #f8fafc;
+}
+
+.mybus-document-item p,
+.mybus-empty {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+/* =====================================================
+   BUSINESS IMAGES
+===================================================== */
+
+.mybus-main-image {
+    width: 220px;
+    height: 145px;
+    overflow: hidden;
+    border-radius: 8px;
+    border: 1px solid #e5e7eb;
+}
+
+.mybus-main-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.mybus-gallery {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.mybus-gallery a {
+    display: block;
+    height: 115px;
+    overflow: hidden;
+    border-radius: 7px;
+}
+
+.mybus-gallery img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.2s;
+}
+
+.mybus-gallery img:hover {
+    transform: scale(1.05);
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 768px) {
+    .mybus-modal-overlay {
+        padding: 10px;
+    }
+
+    .mybus-modal {
+        max-height: 95vh;
+    }
+
+    .mybus-modal-header,
+    .mybus-modal-body {
+        padding: 16px;
+    }
+
+    .mybus-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mybus-document-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mybus-gallery {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .mybus-profile-status {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .mybus-modal-footer {
+        padding: 12px 16px;
+    }
+}

@@ -1,5 +1,6 @@
 import React from 'react'
 import {useState} from 'react'
+import {useNavigate } from 'react-router-dom';
 import {FaRegEyeSlash, FaRegEye} from "react-icons/fa6";
 
 import { toast } from 'react-toastify';
@@ -14,6 +15,7 @@ function Login ({ onClose, onSwitchToRegister, onLoginSuccess }) {
     const [email, setEmail] = useState('')
     const [password, setPassword] = useState('')
     const [showPassword, setShowPassword] = useState(false)
+    const navigate = useNavigate();
 
     const handleSubmit = async (e) => {
         e.preventDefault()
@@ -22,6 +24,7 @@ function Login ({ onClose, onSwitchToRegister, onLoginSuccess }) {
             toast.warning("Vui lòng nhập đầy đủ thông tin!");
             return;
         }
+
         
         try{
             const authData = {
@@ -32,16 +35,37 @@ function Login ({ onClose, onSwitchToRegister, onLoginSuccess }) {
             const resultLogin = await authApi.login(authData);
 
             // Lưu token
-            localStorage.setItem(
+            sessionStorage.setItem(
                 "accessToken",
                 resultLogin.data.accessToken
             );
 
             // Lưu thông tin người dùng
-            localStorage.setItem(
+            sessionStorage.setItem(
                 "user",
                 JSON.stringify(resultLogin.data.user)
             );
+
+            // Lấy danh sách vai trò của tài khoản
+            const user = resultLogin.data.user;
+
+            // Lấy danh sách vai trò của người dùng
+            const roles = (user.roles || []).map(role =>
+                role.roleName.toLowerCase()
+            );
+
+            // Xác định trang cần chuyển đến theo vai trò
+            if (roles.includes("admin")) {
+                navigate("/quan-tri-he-thong");
+            } else if (roles.includes("owner")) {
+                navigate("/quan-cua-toi");
+            }else if (roles.includes("manage")) {
+                navigate("/quan-ly-thuc-don");
+            } else if (roles.includes("shipper")) {
+                navigate("/giao-hang");
+            } else {
+                navigate("/");
+            }
 
             toast.success(
                 resultLogin.data.message || "Đăng nhập thành công!"
